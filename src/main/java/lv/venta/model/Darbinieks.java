@@ -6,7 +6,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -43,9 +44,13 @@ public class Darbinieks {
 	@Column(name = "Uzvards")
 	private String uzvards;
 	
-	@ManyToMany
+	@ManyToOne
 	@JoinColumn(name = "idNodalas")
 	private Nodalas idNodala;
+	
+	@OneToMany(mappedBy = "darbinieks")
+	@ToString.Exclude
+	private Projekts projekts;
 
 	public Darbinieks(String vards, String uzvards, Nodalas idNodala) {
 		setVards(vards);
