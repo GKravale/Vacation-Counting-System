@@ -1,5 +1,7 @@
 package lv.venta.model;
 
+import java.util.Collection;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -48,9 +50,13 @@ public class Darbinieks {
 	@JoinColumn(name = "idNodalas")
 	private Nodalas idNodala;
 	
-	@OneToMany(mappedBy = "darbinieks")
+	@OneToMany(mappedBy = "idDarbinieks")
 	@ToString.Exclude
-	private Projekts projekts;
+	private Collection<Projekts> projekts;
+	
+	@ManyToOne
+	@JoinColumn(name = "idProjekti_Darbinieki")
+	private Projekti_Darbinieki idProjekti_Darbinieki;
 
 	public Darbinieks(String vards, String uzvards, Nodalas idNodala) {
 		setVards(vards);

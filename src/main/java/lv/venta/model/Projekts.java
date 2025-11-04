@@ -56,5 +56,19 @@ public class Projekts {
 	@ManyToOne
 	@JoinColumn(name = "idDarbinieks")
 	private Darbinieks idDarbinieks;
+	
+	@ManyToOne
+	@JoinColumn(name = "idProjekti_Darbinieki")
+	private Projekti_Darbinieki idProjekti_Darbinieki;
+
+	public Projekts(String nosaukums, String numurs, LocalDate sakumaDatums, LocalDate beiguDatums, Darbinieks idDarbinieks) {
+		setNosaukums(nosaukums);
+		setNumurs(numurs);
+		setSakumaDatums(sakumaDatums);
+		setBeiguDatums(beiguDatums);
+		setIdDarbinieks(idDarbinieks);
+	}
+	
+	
 
 }

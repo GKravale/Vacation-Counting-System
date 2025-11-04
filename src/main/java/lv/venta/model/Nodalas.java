@@ -38,7 +38,7 @@ public class Nodalas {
 	@Column(name = "Nosaukums")
 	private String nosaukums;
 	
-	@OneToMany(mappedBy = "nodalas")
+	@OneToMany(mappedBy = "idNodala")
 	@ToString.Exclude
 	private Collection<Darbinieks> darbinieks;
 
