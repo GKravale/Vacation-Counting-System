@@ -1,10 +1,13 @@
 package lv.venta.model;
 
+import java.util.Collection;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -34,6 +37,10 @@ public class Nodalas {
 	@Size(min = 3, max = 30)
 	@Column(name = "Nosaukums")
 	private String nosaukums;
+	
+	@OneToMany(mappedBy = "nodalas")
+	@ToString.Exclude
+	private Collection<Darbinieks> darbinieks;
 
 	public Nodalas(String nosaukums) {
 		setNosaukums(nosaukums);
