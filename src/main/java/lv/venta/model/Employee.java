@@ -24,44 +24,46 @@ import lombok.ToString;
 @Getter
 @NoArgsConstructor
 @ToString
-@Table(name = "Darbinieks")
+@Table(name = "employee")
 @Entity
-public class Darbinieks {
+public class Employee {
+
+    // DARBINIEKS
 	
 	@Setter(value = AccessLevel.NONE)
 	@Id
-	@Column(name = "idDarbinieks")
+	@Column(name = "id_employee")
 	@GeneratedValue(strategy = GenerationType.AUTO)
-	private int idDarbinieks;
+	private int idEmployee;
 	
 	@NotNull
 	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅ]{1}[a-zēūīļķģšāžčņ]+")
 	@Size(min = 3, max = 20)
-	@Column(name = "Vards")
-	private String vards;
+	@Column(name = "name")
+	private String name;
 	
 	@NotNull
 	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅ]{1}[a-zēūīļķģšāžčņ]+")
 	@Size(min = 3, max = 20)
-	@Column(name = "Uzvards")
-	private String uzvards;
-	
-	@ManyToOne
-	@JoinColumn(name = "idNodalas")
-	private Nodalas idNodala;
-	
-	@OneToMany(mappedBy = "idDarbinieks")
-	@ToString.Exclude
-	private Collection<Projekts> projekts;
-	
-	@ManyToOne
-	@JoinColumn(name = "idProjekti_Darbinieki")
-	private Projekti_Darbinieki idProjekti_Darbinieki;
+	@Column(name = "surname")
+	private String surname;
 
-	public Darbinieks(String vards, String uzvards, Nodalas idNodala) {
-		setVards(vards);
-		setUzvards(uzvards);
-		setIdNodala(idNodala);
+    @ManyToOne
+    @JoinColumn(name = "id_department")
+    private Department department;
+	
+	@OneToMany(mappedBy = "id_employee")
+	@ToString.Exclude
+	private Collection<Project> projects;
+	
+	@ManyToOne
+	@JoinColumn(name = "employee")
+	private ProjectEmployee projectEmployees;
+
+	public Employee(String name, String surname, Department department) {
+		setName(name);
+		setSurname(surname);
+		setDepartment(department);
 	}
 	
 	

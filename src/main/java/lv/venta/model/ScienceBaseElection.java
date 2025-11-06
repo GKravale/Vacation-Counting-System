@@ -19,33 +19,33 @@ import lombok.ToString;
 @Getter
 @NoArgsConstructor
 @ToString
-@Table(name = "ZinatnesBazesIevelesana")
+@Table(name = "science_base_election")
 @Entity
-public class ZinatnesBazesIevelesana {
+public class ScienceBaseElection {
 	
 	@Setter(value = AccessLevel.NONE)
 	@Id
-	@Column(name = "idZinatnesBazesIevelesana")
+	@Column(name = "id_science_base_election")
 	@GeneratedValue(strategy = GenerationType.AUTO)
-	private int idZinatnesBazesIevelesana;
+	private int idScienceBaseElection;
 	
-	private ZinatnesBaze idZinatnesBaze;
+	private ScienceBase scienceBase;
 	
-	private Darbinieks idDarbinieks;
+	private Employee employee;
 	
-	@Column(name = "SakumaLaiks")
+	@Column(name = "start_date")
 	@NotNull
-	private LocalDate sakumaLaiks;
+	private LocalDate startDate;
 
-	@Column(name = "BeiguLaiks")
+	@Column(name = "end_date")
 	@NotNull
-	private LocalDate beiguLaiks;
+	private LocalDate endDate;
 
-	public ZinatnesBazesIevelesana(ZinatnesBaze idZinatnesBaze, Darbinieks idDarbinieks, LocalDate sakumaLaiks, LocalDate beiguLaiks) {
-		setIdZinatnesBaze(idZinatnesBaze);
-		setIdDarbinieks(idDarbinieks);
-		setSakumaLaiks(sakumaLaiks);
-		setBeiguLaiks(beiguLaiks);
+	public ScienceBaseElection(ScienceBase scienceBase, Employee employee, LocalDate startDate, LocalDate endDate) {
+		setScienceBase(scienceBase);
+		setEmployee(employee);
+		setStartDate(startDate);
+		setEndDate(endDate);
 	}
 	
 	

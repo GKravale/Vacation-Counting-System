@@ -22,28 +22,30 @@ import lombok.ToString;
 @Getter
 @NoArgsConstructor
 @ToString
-@Table(name = "Nodalas")
+@Table(name = "department")
 @Entity
-public class Nodalas {
+public class Department {
+
+    // NODAĻA
 	
 	@Setter(value = AccessLevel.NONE)
 	@Id
-	@Column(name = "idNodalas")
+	@Column(name = "id_department")
 	@GeneratedValue(strategy = GenerationType.AUTO)
-	private int idNodalas;
+	private int idDepartment;
 	
 	@NotNull
 	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅa-zēūīļķģšāžčņ ]+")
 	@Size(min = 3, max = 30)
-	@Column(name = "Nosaukums")
-	private String nosaukums;
-	
-	@OneToMany(mappedBy = "idNodala")
-	@ToString.Exclude
-	private Collection<Darbinieks> darbinieks;
+	@Column(name = "title")
+	private String title;
 
-	public Nodalas(String nosaukums) {
-		setNosaukums(nosaukums);
+	@OneToMany(mappedBy = "department")
+	@ToString.Exclude
+	private Collection<Employee> employees;
+
+	public Department(String title) {
+		setTitle(title);
 	}
 	
 	
