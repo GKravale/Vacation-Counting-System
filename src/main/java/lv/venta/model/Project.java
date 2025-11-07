@@ -17,7 +17,7 @@ import lombok.ToString;
 @Getter
 @NoArgsConstructor
 @ToString
-@Table(name = "Project")
+@Table(name = "project")
 @Entity
 public class Project {
 	
