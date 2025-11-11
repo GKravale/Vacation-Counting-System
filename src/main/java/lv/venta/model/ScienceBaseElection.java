@@ -1,13 +1,9 @@
 package lv.venta.model;
 
 import java.time.LocalDate;
+import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -22,7 +18,7 @@ import lombok.ToString;
 @Table(name = "science_base_election")
 @Entity
 public class ScienceBaseElection {
-	
+
 	@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_science_base_election")
@@ -40,6 +36,9 @@ public class ScienceBaseElection {
 	@Column(name = "end_date")
 	@NotNull
 	private LocalDate endDate;
+
+    @OneToMany(mappedBy = "id_science_base_election")
+    private List<SBLeaveCalculation> sbLeaveCalculationList;
 
 	public ScienceBaseElection(ScienceBase scienceBase, Employee employee, LocalDate startDate, LocalDate endDate) {
 		setScienceBase(scienceBase);

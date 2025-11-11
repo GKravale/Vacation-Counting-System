@@ -1,6 +1,7 @@
 package lv.venta.model;
 
 import java.util.Collection;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -59,6 +60,18 @@ public class Employee {
 	@ManyToOne
 	@JoinColumn(name = "employee")
 	private ProjectEmployee projectEmployees;
+
+    @OneToMany(mappedBy = "id_employee")
+    @ToString.Exclude
+    private List<LeaveApplication> leaveApplications;
+
+    @OneToMany(mappedBy = "id_employee")
+    @ToString.Exclude
+    private List<LeaveApplicationApproval> leaveApplicationApprovalList;
+
+    @OneToMany(mappedBy = "id_employee")
+    @ToString.Exclude
+    private List<SBLeaveApplicationApproval> sbLeaveApplicationApprovalList;
 
 	public Employee(String name, String surname, Department department) {
 		setName(name);

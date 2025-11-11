@@ -57,6 +57,9 @@ public class ProjectEmployee {
     @OneToMany(mappedBy = "project_employee", cascade = CascadeType.ALL)
     private List<ProjectLeaveOrder> projectLeaveOrderList;
 
+    @OneToMany(mappedBy = "project_employee", cascade = CascadeType.ALL)
+    private List<LeaveApplicationApproval> leaveApplicationApprovalList;
+
 
     public ProjectEmployee(Employee employee, Project project, String position,
                            LocalDate startDate, LocalDate endDate) {

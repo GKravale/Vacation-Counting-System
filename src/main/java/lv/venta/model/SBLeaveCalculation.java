@@ -1,0 +1,47 @@
+package lv.venta.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@ToString
+@Entity
+@Table(name = "science_base_leave_calculation")
+public class SBLeaveCalculation {
+
+    // ATVAĻINĀJUMU_APRĒĶINS_ZIN_BĀZEI
+
+    @Setter(value = AccessLevel.NONE)
+    @Id
+    @Column(name = "id_science_base_leave_calculation")
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private int idSBLeaveCalculation;
+
+    @NotNull
+    @Min(0)
+    @Max(100)
+    @Column(name = "total_leave_days")
+    private int totalLeaveDays;
+
+    @NotNull
+    @Min(0)
+    @Max(100)
+    @Column(name = "remaining_leave_days")
+    private int remainingLeaveDays;
+
+    @ManyToOne
+    @JoinColumn(name = "id_science_base_election")
+    private ScienceBaseElection scienceBaseElection;
+
+    public SBLeaveCalculation(int totalLeaveDays, int remainingLeaveDays, ScienceBaseElection scienceBaseElection) {
+        setTotalLeaveDays(totalLeaveDays);
+        setRemainingLeaveDays(remainingLeaveDays);
+        setScienceBaseElection(scienceBaseElection);
+    }
+
+}
