@@ -14,6 +14,8 @@ import java.time.LocalDate;
 @Table(name = "project_leave_order")
 public class ProjectLeaveOrder {
 
+    // ATVAĻINĀJUMU_RĪKOJUMS_PROJEKTIEM
+
     @Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_project_leave_order")

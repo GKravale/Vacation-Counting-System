@@ -2,6 +2,7 @@ package lv.venta.model;
 
 import java.time.LocalDate;
 import java.util.Collection;
+import java.util.List;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
@@ -53,7 +54,11 @@ public class ProjectEmployee {
 	@NotNull
 	private LocalDate endDate;
 
-	public ProjectEmployee(Employee employee, Project project, String position,
+    @OneToMany(mappedBy = "project_employee", cascade = CascadeType.ALL)
+    private List<ProjectLeaveOrder> projectLeaveOrderList;
+
+
+    public ProjectEmployee(Employee employee, Project project, String position,
                            LocalDate startDate, LocalDate endDate) {
 		setEmployee(employee);
 		setProject(project);
