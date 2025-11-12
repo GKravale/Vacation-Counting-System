@@ -53,7 +53,7 @@ public class Employee {
     @JoinColumn(name = "id_department")
     private Department department;
 	
-	@OneToMany(mappedBy = "id_employee")
+	@OneToMany(mappedBy = "leaveApprover")
 	@ToString.Exclude
 	private Collection<Project> projects;
 	
@@ -72,6 +72,14 @@ public class Employee {
     @OneToMany(mappedBy = "id_employee")
     @ToString.Exclude
     private List<SBLeaveApplicationApproval> sbLeaveApplicationApprovalList;
+    
+    @OneToMany(mappedBy = "approver")
+    @ToString.Exclude
+    private Collection<ScienceBase> scienceBase;
+    
+    @OneToMany(mappedBy = "employee")
+    @ToString.Exclude
+    private Collection<ScienceBaseElection> scienceBaseElection;
 
 	public Employee(String name, String surname, Department department) {
 		setName(name);

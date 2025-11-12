@@ -1,5 +1,7 @@
 package lv.venta.model;
 
+import java.util.Collection;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -7,6 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -41,11 +44,18 @@ public class ScienceBase {
 	@JoinColumn(name = "id_structural_unit")
 	private StructuralUnit structuralUnit;
 	
-	private Employee employee;
+	@ManyToOne
+	@JoinColumn(name = "id_approver")
+	private Employee approver;
+	
+	@OneToMany(mappedBy = "scienceBase")
+	@ToString.Exclude
+	private Collection<ScienceBaseElection> scienceBaseElection;
 
-	public ScienceBase(String positionTitle, StructuralUnit structuralUnit) {
+	public ScienceBase(String positionTitle, StructuralUnit structuralUnit, Employee approver) {
 		setPositionTitle(positionTitle);
 		setStructuralUnit(structuralUnit);
+		setApprover(approver);
 	}
 	
 	

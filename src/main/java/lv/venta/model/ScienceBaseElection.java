@@ -25,8 +25,12 @@ public class ScienceBaseElection {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private int idScienceBaseElection;
 	
+	@ManyToOne
+	@JoinColumn(name = "id_science_base")
 	private ScienceBase scienceBase;
 	
+	@ManyToOne
+	@JoinColumn(name = "id_employee")
 	private Employee employee;
 	
 	@Column(name = "start_date")

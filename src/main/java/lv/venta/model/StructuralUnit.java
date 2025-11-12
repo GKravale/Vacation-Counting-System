@@ -1,5 +1,7 @@
 package lv.venta.model;
 
+import java.util.Collection;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -23,28 +25,25 @@ import lombok.ToString;
 @Table(name = "structural_unit")
 @Entity
 public class StructuralUnit {
-	
+
 	@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_structural_unit")
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private int idStructuralUnit;
-	
+
 	@NotNull
 	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪa-zāčēģīķļņšū ]+")
 	@Size(min = 3, max = 20)
 	@Column(name = "Title")
 	private String title;
-	
-	@OneToMany(mappedBy = "id_structural_unit")
-	@ToString.Exclude
-	private ScienceBase scienceBase;
 
-	public StructuralUnit(String title
-    ) {
+	@OneToMany(mappedBy = "structuralUnit")
+	@ToString.Exclude
+	private Collection<ScienceBase> scienceBase;
+
+	public StructuralUnit(String title) {
 		setTitle(title);
 	}
-	
-	
 
 }
