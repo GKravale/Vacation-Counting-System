@@ -31,7 +31,7 @@ public class SBLeaveApplicationApproval {
     private boolean isApproved;
 
     @ManyToOne
-    @JoinColumn(name = "id_approver")
+    @JoinColumn(name = "id_employee")
     private Employee approver;
 
     @OneToOne // TODO japarliecinas vai tiesam OneToOne vai ManyToOne

@@ -53,10 +53,10 @@ public class ProjectEmployee {
 	@NotNull
 	private LocalDate endDate;
 
-    @OneToMany(mappedBy = "project_employee", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
     private List<ProjectLeaveOrder> projectLeaveOrderList;
 
-    @OneToMany(mappedBy = "project_employee", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
     private List<LeaveApplicationApproval> leaveApplicationApprovalList;
 
 

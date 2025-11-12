@@ -61,15 +61,15 @@ public class Employee {
 	@JoinColumn(name = "employee")
 	private ProjectEmployee projectEmployees;
 
-    @OneToMany(mappedBy = "id_employee")
+    @OneToMany(mappedBy = "employee")
     @ToString.Exclude
     private List<LeaveApplication> leaveApplications;
 
-    @OneToMany(mappedBy = "id_employee")
+    @OneToMany(mappedBy = "approver")
     @ToString.Exclude
     private List<LeaveApplicationApproval> leaveApplicationApprovalList;
 
-    @OneToMany(mappedBy = "id_employee")
+    @OneToMany(mappedBy = "approver")
     @ToString.Exclude
     private List<SBLeaveApplicationApproval> sbLeaveApplicationApprovalList;
     

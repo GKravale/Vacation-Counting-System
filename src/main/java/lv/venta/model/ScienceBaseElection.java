@@ -41,7 +41,7 @@ public class ScienceBaseElection {
 	@NotNull
 	private LocalDate endDate;
 
-    @OneToMany(mappedBy = "id_science_base_election")
+    @OneToMany(mappedBy = "scienceBaseElection")
     private List<SBLeaveCalculation> sbLeaveCalculationList;
 
 	public ScienceBaseElection(ScienceBase scienceBase, Employee employee, LocalDate startDate, LocalDate endDate) {

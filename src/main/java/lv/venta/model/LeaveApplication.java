@@ -42,10 +42,10 @@ public class LeaveApplication {
     @JoinColumn(name = "id_employee")
     private Employee employee;
 
-    @OneToOne(mappedBy = "leave_application")
+    @OneToOne(mappedBy = "leaveApplication")
     private LeaveApplicationApproval leaveApplicationApproval;
 
-    @OneToOne(mappedBy = "science_base_leave_application")
+    @OneToOne(mappedBy = "leaveApplication")
     private SBLeaveApplicationApproval sBleaveApplicationApproval;
 
     public LeaveApplication(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate, boolean isApprovedByAll, Employee employee) {
