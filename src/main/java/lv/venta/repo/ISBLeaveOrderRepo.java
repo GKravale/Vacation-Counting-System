@@ -1,0 +1,7 @@
+package lv.venta.repo;
+
+import lv.venta.model.SBLeaveOrder;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ISBLeaveOrderRepo extends JpaRepository<SBLeaveOrder, Integer> {
+}
