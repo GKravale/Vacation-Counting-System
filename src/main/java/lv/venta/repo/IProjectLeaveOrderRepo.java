@@ -1,6 +1,7 @@
 package lv.venta.repo;
 
+import lv.venta.model.ProjectLeaveOrder;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface IProjectLeaveOrderRepo extends JpaRepository<IProjectLeaveOrderRepo, Integer> {
+public interface IProjectLeaveOrderRepo extends JpaRepository<ProjectLeaveOrder, Integer> {
 }
