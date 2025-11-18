@@ -26,19 +26,19 @@ public class SBLeaveCalculation {
     @Min(0)
     @Max(100)
     @Column(name = "total_leave_days")
-    private int totalLeaveDays;
+    private float totalLeaveDays;
 
     @NotNull
     @Min(0)
     @Max(100)
     @Column(name = "remaining_leave_days")
-    private int remainingLeaveDays;
+    private float remainingLeaveDays;
 
     @ManyToOne
     @JoinColumn(name = "id_science_base_election")
     private ScienceBaseElection scienceBaseElection;
 
-    public SBLeaveCalculation(int totalLeaveDays, int remainingLeaveDays, ScienceBaseElection scienceBaseElection) {
+    public SBLeaveCalculation(float totalLeaveDays, float remainingLeaveDays, ScienceBaseElection scienceBaseElection) {
         setTotalLeaveDays(totalLeaveDays);
         setRemainingLeaveDays(remainingLeaveDays);
         setScienceBaseElection(scienceBaseElection);
