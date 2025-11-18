@@ -23,13 +23,13 @@ public class ProjectLeaveCalculation {
     @Min(0)
     @Max(100)
     @Column(name = "total_leave_days")
-    private int totalLeaveDays;
+    private float totalLeaveDays;
 
     @NotNull
     @Min(0)
     @Max(100)
     @Column(name = "remaining_leave_days")
-    private int remainingLeaveDays;
+    private float remainingLeaveDays;
 
     @ManyToOne
     @JoinColumn(name = "project_employee")
