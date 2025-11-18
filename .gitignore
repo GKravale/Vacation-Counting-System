@@ -40,3 +40,4 @@ build/
 
 # Spring Boot config files with sensitive info
 /src/main/resources/application.properties
+src/main/resources/application.properties
