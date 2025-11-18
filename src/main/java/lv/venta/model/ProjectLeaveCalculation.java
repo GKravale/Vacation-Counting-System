@@ -35,7 +35,7 @@ public class ProjectLeaveCalculation {
     @JoinColumn(name = "project_employee")
     private ProjectEmployee projectEmployee;
 
-    public ProjectLeaveCalculation(int totalLeaveDays, int remainingLeaveDays, ProjectEmployee projectEmployee) {
+    public ProjectLeaveCalculation(float totalLeaveDays, float remainingLeaveDays, ProjectEmployee projectEmployee) {
         setTotalLeaveDays(totalLeaveDays);
         setRemainingLeaveDays(remainingLeaveDays);
         setProjectEmployee(projectEmployee);
