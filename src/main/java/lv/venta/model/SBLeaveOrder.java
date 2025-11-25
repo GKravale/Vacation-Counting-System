@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -25,7 +26,7 @@ public class SBLeaveOrder {
     private int idProjectLeaveOrder;
 
     @NotNull
-    //TODO @Pattern(regexp = "")
+    @Pattern(regexp = "[A-Z/0-9\\-]")
     @Min(3)
     @Max(10)
     @Column(name = "order_nr")
