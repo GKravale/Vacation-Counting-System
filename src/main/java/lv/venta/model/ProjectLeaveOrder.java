@@ -23,7 +23,6 @@ public class ProjectLeaveOrder {
     private int idProjectLeaveOrder;
 
     @NotNull
-    @Pattern(regexp = "[A-Z/0-9\\-]")
     @Min(3)
     @Max(10)
     @Column(name = "order_nr")
