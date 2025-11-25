@@ -23,7 +23,7 @@ public class SBLeaveOrder {
     @Id
     @Column(name = "id_science_base_leave_order")
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int idProjectLeaveOrder;
+    private int idSBLeaveOrder;
 
     @NotNull
     @Pattern(regexp = "[A-Z/0-9\\-]")
