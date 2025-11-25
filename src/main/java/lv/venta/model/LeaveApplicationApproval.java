@@ -34,7 +34,7 @@ public class LeaveApplicationApproval {
     @JoinColumn(name = "id_employee")
     private Employee approver;
 
-    @OneToOne // TODO japarliecinas vai tiesam OneToOne vai ManyToOne
+    @ManyToOne
     @JoinColumn(name = "id_leave_application")
     private LeaveApplication leaveApplication;
 
