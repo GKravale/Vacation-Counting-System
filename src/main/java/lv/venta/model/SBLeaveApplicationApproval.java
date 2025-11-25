@@ -34,18 +34,19 @@ public class SBLeaveApplicationApproval {
     @JoinColumn(name = "id_employee")
     private Employee approver;
 
-    @OneToOne // TODO japarliecinas vai tiesam OneToOne vai ManyToOne
+    @ManyToOne
     @JoinColumn(name = "id_leave_application")
     private LeaveApplication leaveApplication;
 
-    // TODO OneToMany?
-    // TODO iDZinātnesBāzesIevēlēšana
+    @ManyToOne
+    @JoinColumn(name = "id_science_base_election")
+    private ScienceBaseElection scienceBaseElection;
 
-
-    public SBLeaveApplicationApproval(LocalDate approvalDate, boolean isApproved, Employee approver, LeaveApplication leaveApplication) {
+    public SBLeaveApplicationApproval(LocalDate approvalDate, boolean isApproved, Employee approver, LeaveApplication leaveApplication, ScienceBaseElection scienceBaseElection) {
         setApprovalDate(approvalDate);
         setApproved(isApproved);
         setApprover(approver);
         setLeaveApplication(leaveApplication);
+        setScienceBaseElection(scienceBaseElection);
     }
 }
