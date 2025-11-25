@@ -76,7 +76,7 @@ public class VacationCountingSystemApplication {
                 SBLeaveOrder sBLO1 = new SBLeaveOrder(23422, LocalDate.now(), 2.0f, LocalDate.now(), LocalDate.now(), sBE1);
                 sBLeaveOrderRepo.save(sBLO1);
 
-                SBLeaveApplicationApproval sBLAppA1 = new SBLeaveApplicationApproval(LocalDate.now(), false, e1, lApp1);
+                SBLeaveApplicationApproval sBLAppA1 = new SBLeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, sBE1);
                 sBLeaveApplicationApprovalRepo.save(sBLAppA1);
 
             }
