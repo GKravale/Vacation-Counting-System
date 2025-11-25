@@ -44,6 +44,9 @@ public class ScienceBaseElection {
     @OneToMany(mappedBy = "scienceBaseElection")
     private List<SBLeaveCalculation> sbLeaveCalculationList;
 
+    @OneToMany(mappedBy = "scienceBaseElection", cascade = CascadeType.ALL)
+    private List<SBLeaveApplicationApproval> sBLeaveApplicationApprovalList;
+
 	public ScienceBaseElection(ScienceBase scienceBase, Employee employee, LocalDate startDate, LocalDate endDate) {
 		setScienceBase(scienceBase);
 		setEmployee(employee);
