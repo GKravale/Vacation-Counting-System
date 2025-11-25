@@ -37,7 +37,7 @@ public class SBLeaveOrder {
 
     @NotNull
     @Min(1)
-    @Max(20) // japarliecinas cik daudz var iznemt vienaa reizee
+    @Max(56)
     @Column(name = "leave_days")
     private float leaveDays;
 
