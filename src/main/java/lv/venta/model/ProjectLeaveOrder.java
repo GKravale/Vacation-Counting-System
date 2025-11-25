@@ -23,7 +23,7 @@ public class ProjectLeaveOrder {
     private int idProjectLeaveOrder;
 
     @NotNull
-    //TODO @Pattern(regexp = "")
+    @Pattern(regexp = "[A-Z/0-9\\-]")
     @Min(3)
     @Max(10)
     @Column(name = "order_nr")
@@ -35,7 +35,7 @@ public class ProjectLeaveOrder {
 
     @NotNull
     @Min(1)
-    @Max(20) // japarliecinas cik daudz var iznemt vienaa reizee
+    @Max(56)
     @Column(name = "leave_days")
     private float leaveDays;
 
