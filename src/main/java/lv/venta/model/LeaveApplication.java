@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Setter
 @Getter
@@ -42,11 +43,11 @@ public class LeaveApplication {
     @JoinColumn(name = "id_employee")
     private Employee employee;
 
-    @OneToOne(mappedBy = "leaveApplication")
-    private LeaveApplicationApproval leaveApplicationApproval;
+    @OneToMany(mappedBy = "leaveApplication", cascade = CascadeType.ALL)
+    private List<LeaveApplicationApproval> leaveApplicationApprovalList;
 
-    @OneToOne(mappedBy = "leaveApplication")
-    private SBLeaveApplicationApproval sBleaveApplicationApproval;
+    @OneToMany(mappedBy = "leaveApplication", cascade = CascadeType.ALL)
+    private List<SBLeaveApplicationApproval> sBLeaveApplicationApprovalList;
 
     public LeaveApplication(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate, boolean isApprovedByAll, Employee employee) {
         setLeaveStartDate(leaveStartDate);
@@ -55,4 +56,5 @@ public class LeaveApplication {
         setApprovedByAll(isApprovedByAll);
         setEmployee(employee);
     }
+
 }
