@@ -63,7 +63,7 @@ public class LeaveApplicationService implements ILeaveApplicationService {
         leaveApplication.setLeaveStartDate(leaveStartDate);
         leaveApplication.setLeaveEndDate(leaveEndDate);
 
-        //TODO vai iesnieguma datumam arī vajadzētu būt updeitotam?
+        //TODO iesnieguma datumam arī vajadzētu būt updeitotam
 
         leaveApplicationRepo.save(leaveApplication);
 
@@ -78,7 +78,7 @@ public class LeaveApplicationService implements ILeaveApplicationService {
 
         LeaveApplication leaveApplication = retrieveById(idLeaveApplication);
 
-        //TODO vai var izdzēst iesniegumu, kurš jau ir apstiprināts?
+        //TODO  nevar izdzēst iesniegumu, kurš jau ir apstiprināts, soft delete
 
         leaveApplicationRepo.delete(leaveApplication);
     }
