@@ -19,7 +19,7 @@ import lv.venta.service.ICRUDProjectService;
 import lv.venta.service.ICRUDEmployeeService;
 
 @Controller
-@RequestMapping("project/CRUD")//localhost:8081/project/CRUD
+@RequestMapping("/project/CRUD")//localhost:8081/project/CRUD
 public class ProjectCRUDController {
 
     @Autowired
@@ -40,6 +40,8 @@ public class ProjectCRUDController {
             BindingResult result,
             Model model) {
 
+    	System.out.println(project);
+    	
         if (project == null) {
             model.addAttribute("package", "The Project object is not provided");
             return "show-error-page";
@@ -94,8 +96,8 @@ public class ProjectCRUDController {
     }
 
 
-    @GetMapping("/update/{id}")
-    public String getControllerUpdateProjectById(@PathVariable("id") int id, Model model) {
+    @GetMapping("/update/{id}/{leaveApproverId}")
+    public String getControllerUpdateProjectById(@PathVariable("id") int id, @PathVariable("leaveApproverId") int leaveApproverId, Model model) {
         try {
             Project foundProject = projectService.retrieveById(id);
             model.addAttribute("project", foundProject);
@@ -107,25 +109,27 @@ public class ProjectCRUDController {
         }
     }
 
-    @PostMapping("/update/{id}")
+    @PostMapping("/update/{id}/{leaveApproverId}")
     public String postControllerUpdateProjectById(
             @Valid Project project,
             BindingResult result,
-            @RequestParam("leaveApproverId") int leaveApproverId,
+            @PathVariable("leaveApproverId") int leaveApproverId,
             @PathVariable("id") int id,
             Model model) throws Exception {
-
+    	
+    	System.out.println(project);
+    	
         if (result.hasErrors()) {
             model.addAttribute("employees", employeeService.retrieveAll());
             return "update-project-page";
         }
 
         try {
-            // Pārvēršam ID par Employee objektu
+            
             Employee leaveApprover = employeeService.retrieveById(leaveApproverId);
             project.setLeaveApprover(leaveApprover);
 
-            // Update datu bāzē
+           
             projectService.updateById(
                     id,
                     project.getTitle(),

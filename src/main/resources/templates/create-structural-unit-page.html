@@ -1,21 +1,20 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
+    <p> Enter information about the structural unit! </p>
 
-<h2>Create Structural Unit</h2>
-
-<form th:action="@{/structuralUnit/CRUD/create}" method="post" th:object="${structuralUnit}">
-
-    <!-- TITLE -->
-    <label>Title:</label>
-    <input type="text" th:field="*{title}" />
-    <div th:if="${#fields.hasErrors('title')}" style="color:red;">
-        <span th:errors="*{title}"></span>
-    </div>
-    <br><br>
-
-    <button type="submit">Create</button>
-    <a th:href="@{/structuralUnit/CRUD/all}">Cancel</a>
-</form>
-
+    <form action="#" th:action="@{/structuralUnit/CRUD/create}" th:object="${structuralUnit}" method="post">
+        <table>
+            <tr>
+                <td>Title: </td>
+                <td><input type="text" th:field="*{title}" /></td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <button type="submit">Save</button>
+                    <a th:href="@{/structuralUnit/CRUD/all}">Cancel</a>
+                </td>
+            </tr>
+        </table>
+    </form>
 </body>
 </html>

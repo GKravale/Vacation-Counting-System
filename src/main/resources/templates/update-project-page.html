@@ -6,7 +6,7 @@
 <body>
     <h1>Update Project</h1>
 
-    <form th:action="@{/project/CRUD/update/{id}(id=${project.idProject})}" 
+    <form th:action="@{/project/CRUD/update/__${id}__/__${leaveApproverId}__}" 
           th:object="${project}" method="post">
 
         <label>Title:</label>
@@ -20,7 +20,8 @@
 
         <label>End Date:</label>
         <input type="date" th:field="*{endDate}" /><br/>
-
+		
+		<label>Leave Approver:</label>
 		<option th:each="emp : ${employees}" 
 		        th:value="${emp.idEmployee}" 
 		        th:text="${emp.name}" 

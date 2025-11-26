@@ -3,16 +3,33 @@
 
 <h2>Update Structural Unit</h2>
 
-<form th:action="@{/structuralUnit/CRUD/update/{id}(id=${structuralUnit.idStructuralUnit})}" 
-      method="post" th:object="${structuralUnit}">
+<form th:action="@{|/structuralUnit/CRUD/update/${structuralUnit.idStructuralUnit}|}" 
+      th:object="${structuralUnit}" 
+      method="post">
 
-    <!-- TITLE -->
-    <label>Title:</label>
-    <input type="text" th:field="*{title}" />
+    <table>
+        <tr>
+            <th>ID:</th>
+            <td>
+                <!-- Neļaujam labot ID, tikai rādām -->
+                <input th:field="*{idStructuralUnit}" readonly="readonly" />
+            </td>
+        </tr>
+
+        <tr>
+            <th>Title:</th>
+            <td>
+                <input th:field="*{title}" />
+            </td>
+        </tr>
+    </table>
+
+    <!-- Validācijas kļūdas -->
     <div th:if="${#fields.hasErrors('title')}" style="color:red;">
-        <span th:errors="*{title}"></span>
+        <p th:errors="*{title}"></p>
     </div>
-    <br><br>
+
+    <br />
 
     <button type="submit">Update</button>
     <a th:href="@{/structuralUnit/CRUD/all}">Cancel</a>

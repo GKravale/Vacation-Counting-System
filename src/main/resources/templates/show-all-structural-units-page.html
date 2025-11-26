@@ -1,31 +1,19 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
+    <p>Information about Structural Units:</p>
 
-<h2>All Structural Units</h2>
-<a th:href="@{/structuralUnit/CRUD/create}">Add New</a>
-<br><br>
-
-<table border="1" cellpadding="5">
-    <thead>
+    <table border="1" cellpadding="5" cellspacing="0">
         <tr>
             <th>ID</th>
             <th>Title</th>
-            <th>Actions</th>
         </tr>
-    </thead>
-    <tbody>
         <tr th:each="unit : ${structuralUnits}">
             <td th:text="${unit.idStructuralUnit}"></td>
             <td th:text="${unit.title}"></td>
-            <td>
-                <a th:href="@{/structuralUnit/CRUD/all/{id}(id=${unit.idStructuralUnit})}">View</a> |
-                <a th:href="@{/structuralUnit/CRUD/update/{id}(id=${unit.idStructuralUnit})}">Edit</a> |
-                <a th:href="@{/structuralUnit/CRUD/delete/{id}(id=${unit.idStructuralUnit})}" 
-                   onclick="return confirm('Are you sure?');">Delete</a>
-            </td>
         </tr>
-    </tbody>
-</table>
+    </table>
 
+    <br>
+    <a th:href="@{/structuralUnit/CRUD/create}">Add New Structural Unit</a>
 </body>
 </html>
