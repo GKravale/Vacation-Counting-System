@@ -26,7 +26,7 @@ public class SBLeaveOrder {
     private int idSBLeaveOrder;
 
     @NotNull
-    @Pattern(regexp = "[A-Z/0-9\\-]")
+    //TODO @Pattern(regexp = "[A-Z/0-9\\-]")
     @Min(3)
     @Max(10)
     @Column(name = "order_nr")
