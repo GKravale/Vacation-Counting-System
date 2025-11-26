@@ -20,8 +20,9 @@ public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
     public void create(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
                        LocalDate periodEndDate, ProjectEmployee projectEmployee) throws Exception {
 
-        //TODO leaveDays nevajadzētu aprēķināt pēc datumiem un manuāli nemaz nevajadzētu ievadīt?
-
+        //TODO leaveDays nevajadzētu aprēķināt pēc datumiem un manuāli nemaz nevajadzētu ievadīt
+        // aprekinat starpibu
+// ja pietiek laiks, aprekinat pec gramatveza kalandera
         if (orderDate == null || periodStartDate == null || periodEndDate == null || projectEmployee == null || orderNr <= 0 || leaveDays < 3) {
 
             throw new Exception("Ievades parametri nav pareizi vai tie nevar būt tukši.");
@@ -81,7 +82,7 @@ public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
         ProjectLeaveOrder projectLeaveOrder = retrieveById(idProjectLeaveOrder);
 
         //TODO vai var izdzēst, ja ir piesaistīts darbiniekam? tas pats kas ProjectLeaveCalculationService
-
+// nevar
         projectLeaveOrderRepo.delete(projectLeaveOrder);
     }
 
