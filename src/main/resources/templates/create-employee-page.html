@@ -1,0 +1,37 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Create Employee</h2>
+
+<form th:action="@{/employee/CRUD/create}" method="post" th:object="${employee}">
+
+    <!-- NAME -->
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" />
+    <div th:if="${#fields.hasErrors('name')}" style="color:red;">
+        <span th:errors="*{name}"></span>
+    </div>
+    <br><br>
+
+    <!-- SURNAME -->
+    <label>Surname:</label>
+    <input type="text" th:field="*{surname}" />
+    <div th:if="${#fields.hasErrors('surname')}" style="color:red;">
+        <span th:errors="*{surname}"></span>
+    </div>
+    <br><br>
+
+    <!-- DEPARTMENT ID -->
+    <label>Department ID:</label>
+    <input type="number" name="departmentId" />
+    <!-- manuāli pieliekam validāciju -->
+    <div th:if="${departmentError != null}" style="color:red;">
+        <span th:text="${departmentError}"></span>
+    </div>
+    <br><br>
+
+    <button type="submit">Create</button>
+</form>
+
+</body>
+</html>

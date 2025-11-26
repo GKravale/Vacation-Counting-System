@@ -1,0 +1,24 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<body>
+	
+	<p>Information about Departments:</p>
+	
+	<table border="1px" border-collapse="collapse">
+		<tr>
+			<th>ID</th>
+			<th>Title</th>
+			
+		</tr>
+		<tr th:each = "temp : ${departments}">
+			<td th:text="${temp.getIdDepartment()}" ></td>
+			<td th:text="${temp.getTitle()}" ></td>
+		</tr>
+		
+		
+	</table>
+	
+
+</body>
+</html> 

@@ -1,0 +1,58 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Create Project Employee</h2>
+
+<form th:action="@{/projectEmployee/CRUD/create}" method="post" th:object="${projectEmployee}">
+
+    <!-- EMPLOYEE -->
+    <label>Employee:</label>
+    <select th:field="*{employee}">
+        <option th:each="emp : ${employees}" th:value="${emp}" 
+                th:text="${emp.name + ' ' + emp.surname}"></option>
+    </select>
+    <div th:if="${#fields.hasErrors('employee')}" style="color:red;">
+        <span th:errors="*{employee}"></span>
+    </div>
+    <br><br>
+
+    <!-- PROJECT -->
+    <label>Project:</label>
+    <select th:field="*{project}">
+        <option th:each="proj : ${projects}" th:value="${proj}" th:text="${proj.title}"></option>
+    </select>
+    <div th:if="${#fields.hasErrors('project')}" style="color:red;">
+        <span th:errors="*{project}"></span>
+    </div>
+    <br><br>
+
+    <!-- POSITION -->
+    <label>Position:</label>
+    <input type="text" th:field="*{position}" />
+    <div th:if="${#fields.hasErrors('position')}" style="color:red;">
+        <span th:errors="*{position}"></span>
+    </div>
+    <br><br>
+
+    <!-- START DATE -->
+    <label>Start Date:</label>
+    <input type="date" th:field="*{startDate}" />
+    <div th:if="${#fields.hasErrors('startDate')}" style="color:red;">
+        <span th:errors="*{startDate}"></span>
+    </div>
+    <br><br>
+
+    <!-- END DATE -->
+    <label>End Date:</label>
+    <input type="date" th:field="*{endDate}" />
+    <div th:if="${#fields.hasErrors('endDate')}" style="color:red;">
+        <span th:errors="*{endDate}"></span>
+    </div>
+    <br><br>
+
+    <button type="submit">Create</button>
+    <a th:href="@{/projectEmployee/CRUD/all}">Cancel</a>
+</form>
+
+</body>
+</html>

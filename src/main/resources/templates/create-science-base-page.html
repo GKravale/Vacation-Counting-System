@@ -1,0 +1,42 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Create Science Base</h2>
+
+<form th:action="@{/scienceBase/CRUD/create}" method="post" th:object="${scienceBase}">
+
+    <!-- POSITION TITLE -->
+    <label>Position Title:</label>
+    <input type="text" th:field="*{positionTitle}" />
+    <div th:if="${#fields.hasErrors('positionTitle')}" style="color:red;">
+        <span th:errors="*{positionTitle}"></span>
+    </div>
+    <br><br>
+
+    <!-- STRUCTURAL UNIT -->
+    <label>Structural Unit:</label>
+    <select th:field="*{structuralUnit}">
+        <option th:each="unit : ${structuralUnits}" th:value="${unit.idStructuralUnit}" th:text="${unit.name}"></option>
+    </select>
+    <div th:if="${structuralUnitError != null}" style="color:red;">
+        <span th:text="${structuralUnitError}"></span>
+    </div>
+    <br><br>
+
+    <!-- APPROVER -->
+    <label>Approver:</label>
+    <select th:field="*{approver}">
+        <option th:each="emp : ${employees}" th:value="${emp.idEmployee}" 
+                th:text="${emp.name + ' ' + emp.surname}"></option>
+    </select>
+    <div th:if="${approverError != null}" style="color:red;">
+        <span th:text="${approverError}"></span>
+    </div>
+    <br><br>
+
+    <button type="submit">Create</button>
+    <a th:href="@{/scienceBase/CRUD/all}">Cancel</a>
+</form>
+
+</body>
+</html>

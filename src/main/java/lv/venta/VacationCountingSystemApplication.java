@@ -16,7 +16,7 @@ import lv.venta.model.ScienceBaseElection;
 import lv.venta.model.StructuralUnit;
 import lv.venta.repo.IDepartmentRepo;
 import lv.venta.repo.IEmployeeRepo;
-import lv.venta.repo.IProjectEmployee;
+import lv.venta.repo.IProjectEmployeeRepo;
 import lv.venta.repo.IProjectRepo;
 import lv.venta.repo.IScienceBaseElectionRepo;
 import lv.venta.repo.IScienceBaseRepo;
@@ -37,7 +37,7 @@ public class VacationCountingSystemApplication {
 			IProjectRepo projectRepo,
 			IScienceBaseRepo scienceBaseRepo,
 			IScienceBaseElectionRepo scienceBaseElectionRepo,
-			IProjectEmployee projectEmployeeRepo) {
+			IProjectEmployeeRepo projectEmployeeRepo) {
 		return new CommandLineRunner() {
 
 			@Override

@@ -1,0 +1,27 @@
+<html xmlns:th="http://www.thymeleaf.org">
+	
+
+<body>
+	<p> Enter information about the department! </p>
+
+	<form action="#"  th:action="@{/department/CRUD/create}" th:object="${department}" method="post" >
+		<table>
+			<tr>
+				<td>Title: </td>
+				<td> <input type="text"  th:field="*{title}"   /> </td>
+			</tr>
+		
+			<tr>
+				
+				<td> <button type="submit"> Save </button>     </td>
+				
+			</tr>
+			
+		</table>
+		
+		
+		
+	</form>
+</body>
+
+</html>

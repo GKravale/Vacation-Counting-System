@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Project</title>
+</head>
+<body>
+    <h1>Update Project</h1>
+
+    <form th:action="@{/project/CRUD/update/{id}(id=${project.idProject})}" 
+          th:object="${project}" method="post">
+
+        <label>Title:</label>
+        <input type="text" th:field="*{title}" /><br/>
+
+        <label>Number:</label>
+        <input type="text" th:field="*{number}" /><br/>
+
+        <label>Start Date:</label>
+        <input type="date" th:field="*{startDate}" /><br/>
+
+        <label>End Date:</label>
+        <input type="date" th:field="*{endDate}" /><br/>
+
+		<option th:each="emp : ${employees}" 
+		        th:value="${emp.idEmployee}" 
+		        th:text="${emp.name}" 
+		        th:selected="${emp.idEmployee} == ${project.leaveApprover?.idEmployee}">
+		</option>
+
+
+
+        <button type="submit">Update</button>
+    </form>
+
+    <a th:href="@{/project/CRUD/all}">Back to all projects</a>
+</body>
+</html>

@@ -38,13 +38,13 @@ public class Employee {
 	private int idEmployee;
 	
 	@NotNull
-	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅ]{1}[a-zēūīļķģšāžčņ]+")
+	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅŽ]{1}[a-zēūīļķģšāžčņ]+")
 	@Size(min = 3, max = 20)
 	@Column(name = "name")
 	private String name;
 	
 	@NotNull
-	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅ]{1}[a-zēūīļķģšāžčņ]+")
+	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅž]{1}[a-zēūīļķģšāžčņ]+")
 	@Size(min = 3, max = 20)
 	@Column(name = "surname")
 	private String surname;

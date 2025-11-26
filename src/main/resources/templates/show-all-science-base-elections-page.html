@@ -1,0 +1,37 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>All Science Base Elections</h2>
+<a th:href="@{/scienceBaseElection/CRUD/create}">Add New</a>
+<br><br>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Science Base</th>
+            <th>Employee</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="election : ${scienceBaseElections}">
+            <td th:text="${election.idScienceBaseElection}"></td>
+            <td th:text="${election.scienceBase.positionTitle}"></td>
+            <td th:text="${election.employee.name + ' ' + election.employee.surname}"></td>
+            <td th:text="${election.startDate}"></td>
+            <td th:text="${election.endDate}"></td>
+            <td>
+                <a th:href="@{/scienceBaseElection/CRUD/all/{id}(id=${election.idScienceBaseElection})}">View</a> |
+                <a th:href="@{/scienceBaseElection/CRUD/update/{id}(id=${election.idScienceBaseElection})}">Edit</a> |
+                <a th:href="@{/scienceBaseElection/CRUD/delete/{id}(id=${election.idScienceBaseElection})}" 
+                   onclick="return confirm('Are you sure?');">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

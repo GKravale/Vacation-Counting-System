@@ -1,0 +1,19 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Project Employee Details</h2>
+
+<p><strong>ID:</strong> <span th:text="${projectEmployee.idProjectEmployee}"></span></p>
+<p><strong>Employee:</strong> <span th:text="${projectEmployee.employee.name + ' ' + projectEmployee.employee.surname}"></span></p>
+<p><strong>Project:</strong> <span th:text="${projectEmployee.project.title}"></span></p>
+<p><strong>Position:</strong> <span th:text="${projectEmployee.position}"></span></p>
+<p><strong>Start Date:</strong> <span th:text="${projectEmployee.startDate}"></span></p>
+<p><strong>End Date:</strong> <span th:text="${projectEmployee.endDate}"></span></p>
+
+<a th:href="@{/projectEmployee/CRUD/all}">Back</a> |
+<a th:href="@{/projectEmployee/CRUD/update/{id}(id=${projectEmployee.idProjectEmployee})}">Edit</a> |
+<a th:href="@{/projectEmployee/CRUD/delete/{id}(id=${projectEmployee.idProjectEmployee})}" 
+   onclick="return confirm('Are you sure?');">Delete</a>
+
+</body>
+</html>

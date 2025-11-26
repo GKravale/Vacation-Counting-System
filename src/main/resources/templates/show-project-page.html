@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Details</title>
+</head>
+<body>
+    <h1>Project Details</h1>
+    <p>ID: <span th:text="${project.idProject}"></span></p>
+    <p>Title: <span th:text="${project.title}"></span></p>
+    <p>Number: <span th:text="${project.number}"></span></p>
+    <p>Start Date: <span th:text="${project.startDate}"></span></p>
+    <p>End Date: <span th:text="${project.endDate}"></span></p>
+    <p>Leave Approver ID: <span th:text="${project.leaveApprover.idEmployee}"></span></p>
+
+    <a th:href="@{/project/CRUD/all}">Back to all projects</a>
+</body>
+</html>

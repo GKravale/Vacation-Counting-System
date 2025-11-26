@@ -1,0 +1,22 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Update Structural Unit</h2>
+
+<form th:action="@{/structuralUnit/CRUD/update/{id}(id=${structuralUnit.idStructuralUnit})}" 
+      method="post" th:object="${structuralUnit}">
+
+    <!-- TITLE -->
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" />
+    <div th:if="${#fields.hasErrors('title')}" style="color:red;">
+        <span th:errors="*{title}"></span>
+    </div>
+    <br><br>
+
+    <button type="submit">Update</button>
+    <a th:href="@{/structuralUnit/CRUD/all}">Cancel</a>
+</form>
+
+</body>
+</html>

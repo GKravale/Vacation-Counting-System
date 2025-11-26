@@ -2,5 +2,7 @@ package lv.venta.repo;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface IProjectLeaveCalculationRepo extends JpaRepository<IProjectLeaveCalculationRepo, Integer> {
+import lv.venta.model.ProjectLeaveCalculation;
+
+public interface IProjectLeaveCalculationRepo extends JpaRepository<ProjectLeaveCalculation, Integer> {
 }

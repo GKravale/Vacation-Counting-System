@@ -1,0 +1,48 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Update Science Base Election</h2>
+
+<form th:action="@{/scienceBaseElection/CRUD/update/{id}(id=${scienceBaseElection.idScienceBaseElection})}" 
+      method="post" th:object="${scienceBaseElection}">
+
+    <!-- SCIENCE BASE -->
+    <label>Science Base:</label>
+    <select th:field="*{scienceBase}">
+        <option th:each="sb : ${scienceBases}" th:value="${sb.idScienceBase}" 
+                th:text="${sb.positionTitle}" 
+                th:selected="${sb.idScienceBase == scienceBaseElection.scienceBase.idScienceBase}"></option>
+    </select>
+    <br><br>
+
+    <!-- EMPLOYEE -->
+    <label>Employee:</label>
+    <select th:field="*{employee}">
+        <option th:each="emp : ${employees}" th:value="${emp.idEmployee}" 
+                th:text="${emp.name + ' ' + emp.surname}" 
+                th:selected="${emp.idEmployee == scienceBaseElection.employee.idEmployee}"></option>
+    </select>
+    <br><br>
+
+    <!-- START DATE -->
+    <label>Start Date:</label>
+    <input type="date" th:field="*{startDate}" />
+    <div th:if="${#fields.hasErrors('startDate')}" style="color:red;">
+        <span th:errors="*{startDate}"></span>
+    </div>
+    <br><br>
+
+    <!-- END DATE -->
+    <label>End Date:</label>
+    <input type="date" th:field="*{endDate}" />
+    <div th:if="${#fields.hasErrors('endDate')}" style="color:red;">
+        <span th:errors="*{endDate}"></span>
+    </div>
+    <br><br>
+
+    <button type="submit">Update</button>
+    <a th:href="@{/scienceBaseElection/CRUD/all}">Cancel</a>
+</form>
+
+</body>
+</html>

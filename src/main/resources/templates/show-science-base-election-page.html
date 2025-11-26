@@ -1,0 +1,18 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Science Base Election Details</h2>
+
+<p><strong>ID:</strong> <span th:text="${scienceBaseElection.idScienceBaseElection}"></span></p>
+<p><strong>Science Base:</strong> <span th:text="${scienceBaseElection.scienceBase.positionTitle}"></span></p>
+<p><strong>Employee:</strong> <span th:text="${scienceBaseElection.employee.name + ' ' + scienceBaseElection.employee.surname}"></span></p>
+<p><strong>Start Date:</strong> <span th:text="${scienceBaseElection.startDate}"></span></p>
+<p><strong>End Date:</strong> <span th:text="${scienceBaseElection.endDate}"></span></p>
+
+<a th:href="@{/scienceBaseElection/CRUD/all}">Back</a> |
+<a th:href="@{/scienceBaseElection/CRUD/update/{id}(id=${scienceBaseElection.idScienceBaseElection})}">Edit</a> |
+<a th:href="@{/scienceBaseElection/CRUD/delete/{id}(id=${scienceBaseElection.idScienceBaseElection})}" 
+   onclick="return confirm('Are you sure?');">Delete</a>
+
+</body>
+</html>

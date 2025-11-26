@@ -1,0 +1,15 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Structural Unit Details</h2>
+
+<p><strong>ID:</strong> <span th:text="${structuralUnit.idStructuralUnit}"></span></p>
+<p><strong>Title:</strong> <span th:text="${structuralUnit.title}"></span></p>
+
+<a th:href="@{/structuralUnit/CRUD/all}">Back</a> |
+<a th:href="@{/structuralUnit/CRUD/update/{id}(id=${structuralUnit.idStructuralUnit})}">Edit</a> |
+<a th:href="@{/structuralUnit/CRUD/delete/{id}(id=${structuralUnit.idStructuralUnit})}" 
+   onclick="return confirm('Are you sure?');">Delete</a>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>All Employees</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Surname</th>
+        <th>Department ID</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="e : ${employees}">
+        <td th:text="${e.idEmployee}"></td>
+        <td th:text="${e.name}"></td>
+        <td th:text="${e.surname}"></td>
+        <td th:text="${e.department.idDepartment}"></td>
+        <td>
+            <a th:href="@{'/employee/CRUD/all/' + ${e.idEmployee}}">View</a>
+            <a th:href="@{'/employee/CRUD/update/' + ${e.idEmployee}}">Edit</a>
+            <a th:href="@{'/employee/CRUD/delete/' + ${e.idEmployee}}">Delete</a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
