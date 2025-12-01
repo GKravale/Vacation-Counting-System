@@ -8,8 +8,11 @@
     <!-- EMPLOYEE -->
     <label>Employee:</label>
     <select th:field="*{employee}">
-        <option th:each="emp : ${employees}" th:value="${emp}" 
-                th:text="${emp.name + ' ' + emp.surname}"></option>
+		<option th:each="emp : ${employees}"
+		        th:value="${emp.idEmployee}"
+		        th:text="${emp.name + ' ' + emp.surname}">
+		</option>
+
     </select>
     <div th:if="${#fields.hasErrors('employee')}" style="color:red;">
         <span th:errors="*{employee}"></span>
@@ -19,7 +22,11 @@
     <!-- PROJECT -->
     <label>Project:</label>
     <select th:field="*{project}">
-        <option th:each="proj : ${projects}" th:value="${proj}" th:text="${proj.title}"></option>
+		<option th:each="proj : ${projects}"
+		        th:value="${proj.idProject}"
+		        th:text="${proj.title}">
+		</option>
+
     </select>
     <div th:if="${#fields.hasErrors('project')}" style="color:red;">
         <span th:errors="*{project}"></span>

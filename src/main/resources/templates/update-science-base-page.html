@@ -18,7 +18,7 @@
     <label>Structural Unit:</label>
     <select th:field="*{structuralUnit}">
         <option th:each="unit : ${structuralUnits}" th:value="${unit.idStructuralUnit}" 
-                th:text="${unit.name}" 
+                th:text="${unit.title}" 
                 th:selected="${unit.idStructuralUnit == scienceBase.structuralUnit.idStructuralUnit}"></option>
     </select>
     <br><br>

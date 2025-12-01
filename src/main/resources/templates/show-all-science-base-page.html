@@ -19,7 +19,7 @@
         <tr th:each="sb : ${scienceBases}">
             <td th:text="${sb.idScienceBase}"></td>
             <td th:text="${sb.positionTitle}"></td>
-            <td th:text="${sb.structuralUnit.name}"></td>
+            <td th:text="${sb.structuralUnit.title}"></td>
             <td th:text="${sb.approver.name + ' ' + sb.approver.surname}"></td>
             <td>
                 <a th:href="@{/scienceBase/CRUD/all/{id}(id=${sb.idScienceBase})}">View</a> |

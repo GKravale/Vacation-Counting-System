@@ -8,19 +8,24 @@
 
     <!-- EMPLOYEE -->
     <label>Employee:</label>
-    <select th:field="*{employee}">
-        <option th:each="emp : ${employees}" th:value="${emp}" 
-                th:text="${emp.name + ' ' + emp.surname}" 
-                th:selected="${emp.idEmployee == projectEmployee.employee.idEmployee}"></option>
-    </select>
+	<select th:field="*{employee.idEmployee}">
+	    <option th:each="emp : ${employees}"
+	            th:value="${emp.idEmployee}"
+	            th:text="${emp.name + ' ' + emp.surname}">
+	    </option>
+	</select>
+
     <br><br>
 
     <!-- PROJECT -->
     <label>Project:</label>
-    <select th:field="*{project}">
-        <option th:each="proj : ${projects}" th:value="${proj}" th:text="${proj.title}" 
-                th:selected="${proj.idProject == projectEmployee.project.idProject}"></option>
-    </select>
+	<select th:field="*{project.idProject}">
+	    <option th:each="proj : ${projects}"
+	            th:value="${proj.idProject}"
+	            th:text="${proj.title}">
+	    </option>
+	</select>
+
     <br><br>
 
     <!-- POSITION -->

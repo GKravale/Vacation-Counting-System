@@ -96,7 +96,7 @@ public class ProjectCRUDController {
     }
 
 
-    @GetMapping("/update/{id}/{leaveApproverId}")
+    @GetMapping("/update/{id}/{leaveApproverId}")//localhost:8081/project/CRUD/update/1/1
     public String getControllerUpdateProjectById(@PathVariable("id") int id, @PathVariable("leaveApproverId") int leaveApproverId, Model model) {
         try {
             Project foundProject = projectService.retrieveById(id);

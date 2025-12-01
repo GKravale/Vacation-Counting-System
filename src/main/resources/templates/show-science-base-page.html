@@ -5,7 +5,7 @@
 
 <p><strong>ID:</strong> <span th:text="${scienceBase.idScienceBase}"></span></p>
 <p><strong>Position Title:</strong> <span th:text="${scienceBase.positionTitle}"></span></p>
-<p><strong>Structural Unit:</strong> <span th:text="${scienceBase.structuralUnit.name}"></span></p>
+<p><strong>Structural Unit:</strong> <span th:text="${scienceBase.structuralUnit.title}"></span></p>
 <p><strong>Approver:</strong> <span th:text="${scienceBase.approver.name + ' ' + scienceBase.approver.surname}"></span></p>
 
 <a th:href="@{/scienceBase/CRUD/all}">Back</a> |

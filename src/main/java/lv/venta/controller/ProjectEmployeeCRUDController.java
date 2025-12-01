@@ -7,11 +7,14 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import jakarta.validation.Valid;
+import lv.venta.model.Employee;
+import lv.venta.model.Project;
 import lv.venta.model.ProjectEmployee;
 import lv.venta.service.ICRUDEmployeeService;
 import lv.venta.service.ICRUDProjectService;
@@ -129,7 +132,7 @@ public class ProjectEmployeeCRUDController {
 
     @PostMapping("/update/{id}")
     public String postControllerUpdateProjectEmployee(
-            @Valid ProjectEmployee projectEmployee,
+            @Valid @ModelAttribute("projectEmployee") ProjectEmployee projectEmployee,
             BindingResult result,
             @PathVariable("id") int id,
             Model model) {
@@ -146,14 +149,21 @@ public class ProjectEmployeeCRUDController {
         }
 
         try {
+            // No formas mēs saņemam tikai employee.idEmployee un project.idProject
+            // Tagad tos ielādējam no DB, lai ProjectEmployee saņem reālus entity objektus
+            Employee employeeFromDb = employeeService.retrieveById(projectEmployee.getEmployee().getIdEmployee());
+            Project projectFromDb = projectService.retrieveById(projectEmployee.getProject().getIdProject());
+
+            projectEmployee.setEmployee(employeeFromDb);
+            projectEmployee.setProject(projectFromDb);
+
             projectEmployeeService.updateById(
                     id,
                     projectEmployee.getEmployee(),
                     projectEmployee.getProject(),
                     projectEmployee.getPosition(),
                     projectEmployee.getStartDate(),
-                    projectEmployee.getEndDate()
-            );
+                    projectEmployee.getEndDate());
 
             return "redirect:/projectEmployee/CRUD/all";
 
@@ -162,6 +172,7 @@ public class ProjectEmployeeCRUDController {
             return "show-error-page";
         }
     }
+
 
     @GetMapping("/delete/{id}")//localhost:8081/projectEmployee/CRUD/delete/2
     public String getControllerDeleteProjectEmployee(@PathVariable("id") int id, Model model) {

@@ -16,7 +16,7 @@
     <!-- STRUCTURAL UNIT -->
     <label>Structural Unit:</label>
     <select th:field="*{structuralUnit}">
-        <option th:each="unit : ${structuralUnits}" th:value="${unit.idStructuralUnit}" th:text="${unit.name}"></option>
+        <option th:each="unit : ${structuralUnits}" th:value="${unit.idStructuralUnit}" th:text="${unit.title}"></option>
     </select>
     <div th:if="${structuralUnitError != null}" style="color:red;">
         <span th:text="${structuralUnitError}"></span>
