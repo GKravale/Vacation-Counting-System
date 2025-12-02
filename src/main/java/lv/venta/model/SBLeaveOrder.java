@@ -1,10 +1,7 @@
 package lv.venta.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -26,11 +23,9 @@ public class SBLeaveOrder {
     private int idSBLeaveOrder;
 
     @NotNull
-    //TODO @Pattern(regexp = "[A-Z/0-9\\-]")
-    @Min(3)
-    @Max(10)
+    @Pattern(regexp = "[A-Z/0-9\\-]{6}")
     @Column(name = "order_nr")
-    private int orderNr;
+    private String orderNr;
 
     @NotNull
     @Column(name = "order_date")
@@ -54,7 +49,7 @@ public class SBLeaveOrder {
     @JoinColumn(name = "id_science_base_election")
     private ScienceBaseElection scienceBaseElection;
 
-    public SBLeaveOrder(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) {
+    public SBLeaveOrder(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) {
         setOrderNr(orderNr);
         setOrderDate(orderDate);
         setLeaveDays(leaveDays);

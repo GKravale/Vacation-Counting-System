@@ -23,10 +23,9 @@ public class ProjectLeaveOrder {
     private int idProjectLeaveOrder;
 
     @NotNull
-    @Min(3)
-    @Max(10)
+    @Pattern(regexp = "[A-Z/0-9\\-]{6}")
     @Column(name = "order_nr")
-    private int orderNr;
+    private String orderNr;
 
     @NotNull
     @Column(name = "order_date")
@@ -50,7 +49,7 @@ public class ProjectLeaveOrder {
     @JoinColumn(name = "id_project_employee")
     private ProjectEmployee projectEmployee;
 
-    public ProjectLeaveOrder(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ProjectEmployee projectEmployee) {
+    public ProjectLeaveOrder(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ProjectEmployee projectEmployee) {
         setOrderNr(orderNr);
         setOrderDate(orderDate);
         setLeaveDays(leaveDays);
