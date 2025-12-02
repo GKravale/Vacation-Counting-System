@@ -1,0 +1,80 @@
+package lv.venta.service.impl;
+
+import lv.venta.model.*;
+import lv.venta.repo.ILeaveApplicationApprovalRepo;
+import lv.venta.service.ILeaveAppApprovalService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Service
+public class LeaveAppApprovalService implements ILeaveAppApprovalService {
+
+    @Autowired
+    private ILeaveApplicationApprovalRepo leaveAppApprovalRepo;
+
+    @Override
+    public void create(LocalDate approvalDate, Boolean isApproved, Employee approver,
+                       LeaveApplication leaveApplication, ProjectEmployee projectEmployee) throws Exception {
+
+        if (approvalDate == null || approver == null || leaveApplication == null || isApproved == null || projectEmployee == null) {
+            throw new Exception("Ievades parametri nevar būt tukši.");
+        }
+
+        if (approvalDate.isBefore(LocalDate.now())) {
+            throw new Exception("Datums nevar būt pagātnē.");
+        }
+
+        if (!leaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
+            LeaveApplicationApproval newLeaveApplicationApproval = new LeaveApplicationApproval(approvalDate,
+                    isApproved, approver, leaveApplication, projectEmployee);
+            leaveAppApprovalRepo.save(newLeaveApplicationApproval);
+        } else {
+            throw new Exception("Šāds iesnieguma apstiprinājums jau eksistē.");
+        }
+    }
+
+    @Override
+    public LeaveApplicationApproval retrieveById(int idLeaveApplicationApproval) throws Exception {
+        if (idLeaveApplicationApproval < 0) {
+            throw new Exception("Id nevar būt negatīvs");
+        }
+        return leaveAppApprovalRepo.findById(idLeaveApplicationApproval).orElseThrow(() -> new Exception("Iesnieguma "
+                + "apstiprinājums ar ID: " + idLeaveApplicationApproval + " neeksistē"));
+    }
+
+    @Override
+    public List<LeaveApplicationApproval> retrieveAll() throws Exception {
+        if (leaveAppApprovalRepo.count() == 0) {
+            throw new Exception("Datubāzē nav neviena iesnieguma apstiprinājuma.");
+        }
+        return leaveAppApprovalRepo.findAll();
+    }
+
+    @Override
+    public void updateById(int idLeaveApplicationApproval, Boolean isApproved, Employee approver) throws Exception {
+        LeaveApplicationApproval leaveApplicationApproval = retrieveById(idLeaveApplicationApproval);
+
+        leaveApplicationApproval.setApproved(isApproved);
+        leaveApplicationApproval.setApprover(approver);
+        leaveApplicationApproval.setApprovalDate(LocalDate.now());
+
+        leaveAppApprovalRepo.save(leaveApplicationApproval);
+    }
+
+    @Override
+    public void deleteById(int idLeaveApplicationApproval) throws Exception {
+
+        if (idLeaveApplicationApproval < 0) {
+            throw new Exception("Id nevar būt negatīvs");
+        }
+
+        LeaveApplicationApproval leaveApplicationApproval = retrieveById(idLeaveApplicationApproval);
+
+        //TODO soft delete?
+
+        leaveAppApprovalRepo.delete(leaveApplicationApproval);
+    }
+}
