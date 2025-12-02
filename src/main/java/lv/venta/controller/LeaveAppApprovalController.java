@@ -42,7 +42,7 @@ public class LeaveAppApprovalController {
             model.addAttribute("oneLeaveAppApproval", leaveApplicationApproval);
             return "show-one-leave-app-approval-page";
         } catch (Exception e) {
-            model.addAttribute("showAllError", e.getMessage());
+            model.addAttribute("showOneError", e.getMessage());
             return error;
         }
     }
@@ -95,7 +95,7 @@ public class LeaveAppApprovalController {
         try {
             leaveApplicationApproval = leaveAppApprovalService.retrieveById(id);
             model.addAttribute("updatedLeaveApplicationApproval", leaveApplicationApproval);
-            return "update-leave-application-page";
+            return "update-leave-app-approval-page";
         } catch (Exception e) {
             model.addAttribute("updatedLeaveAppApprovalError", e.getMessage());
             return error;
@@ -112,12 +112,12 @@ public class LeaveAppApprovalController {
         }
         if (result.hasErrors()) {
             try {
-                LeaveApplicationApproval getleaveAppApproval = leaveAppApprovalService.retrieveById(id);
-                leaveApplicationApproval.setApproved(getleaveAppApproval.isApproved());
-                leaveApplicationApproval.setApprover(getleaveAppApproval.getApprover());
+                LeaveApplicationApproval getLeaveAppApproval = leaveAppApprovalService.retrieveById(id);
+                leaveApplicationApproval.setApproved(getLeaveAppApproval.isApproved());
+                leaveApplicationApproval.setApprover(getLeaveAppApproval.getApprover());
 
                 model.addAttribute("updatedLeaveAppApproval", leaveApplicationApproval);
-                return "update-leave-application-approval-page";
+                return "update-leave-app-approval-page";
             } catch (Exception e) {
                 model.addAttribute("updatedLeaveAppApprovalError", e.getMessage());
                 return error;
@@ -126,7 +126,7 @@ public class LeaveAppApprovalController {
             try {
                 leaveAppApprovalService.updateById(id, leaveApplicationApproval.isApproved(),
                         leaveApplicationApproval.getApprover());
-                return "redirect:/application/show/" + id;
+                return "redirect:/application/approval/show/" + id;
             } catch (Exception e) {
                 model.addAttribute("updateLeaveApplicationError", e.getMessage());
                 return error;
