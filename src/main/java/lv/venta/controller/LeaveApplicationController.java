@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -22,7 +21,7 @@ public class LeaveApplicationController {
     @Autowired
     private ILeaveApplicationService leaveApplicationService;
 
-    private String error = "error-page";
+    private final String error = "error-page";
 
     @GetMapping("/show/all")
     public String getControllerShowAllLeaveApplications(Model model) {
@@ -41,7 +40,7 @@ public class LeaveApplicationController {
     public String getControllerShowLeaveApplicationByID(@PathVariable(name = "id") Integer id, Model model) {
         try {
             LeaveApplication leaveApplication = leaveApplicationService.retrieveById(id);
-            model.addAttribute("leaveApplication", leaveApplication);
+            model.addAttribute("oneLeaveApplication", leaveApplication);
             return "show-one-leave-application-page";
         } catch (Exception e) {
             model.addAttribute("showAllError", e.getMessage());
@@ -64,7 +63,7 @@ public class LeaveApplicationController {
     @GetMapping("/create")
     public String getControllerCreateLeaveApplication(Model model) {
         LeaveApplication leaveApplication = new LeaveApplication();
-        model.addAttribute("leaveApplication", leaveApplication);
+        model.addAttribute("createLeaveApplication", leaveApplication);
         return "create-leave-application-page";
     }
 
