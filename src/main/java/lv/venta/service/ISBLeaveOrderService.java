@@ -10,7 +10,6 @@ public interface ISBLeaveOrderService {
     void create(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
                 LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) throws Exception;
 
-    //TODO RETRIEVE BY ID
     SBLeaveOrder retrieveById(int idSBLeaveOrder) throws Exception;
 
     List<SBLeaveOrder> retrieveAll() throws Exception;
