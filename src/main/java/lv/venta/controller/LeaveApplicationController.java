@@ -55,7 +55,7 @@ public class LeaveApplicationController {
             model.addAttribute("allLeaveApplications", leaveApplicationService.retrieveAll());
             return "show-all-leave-applications-page";
         } catch (Exception e) {
-            model.addAttribute("package", e.getMessage());
+            model.addAttribute("deleteError", e.getMessage());
             return error;
         }
     }
@@ -105,7 +105,8 @@ public class LeaveApplicationController {
     }
 
     @PostMapping("/update/{id}")
-    public String postControllerUpdateProfessorById(@Valid LeaveApplication leaveApplication, BindingResult result,
+    public String postControllerUpdateLeaveApplicationById(@Valid LeaveApplication leaveApplication,
+                                                          BindingResult result,
                                                     @PathVariable(name = "id") int id, Model model) {
         if (leaveApplication == null) {
             model.addAttribute("updateLeaveApplicationError", "Nav iegūts aizpildītais iesniegums.");
@@ -116,6 +117,8 @@ public class LeaveApplicationController {
                 LeaveApplication getleaveApplication = leaveApplicationService.retrieveById(id);
                 leaveApplication.setLeaveStartDate(getleaveApplication.getLeaveStartDate());
                 leaveApplication.setLeaveEndDate(getleaveApplication.getLeaveEndDate());
+                leaveApplication.setApplicationDate(getleaveApplication.getApplicationDate());
+
                 model.addAttribute("leaveApplication", leaveApplication);
                 return "update-leave-application-page";
             } catch (Exception e) {
