@@ -13,5 +13,7 @@ public interface ISBLeaveCalculationService {
 
     List<SBLeaveCalculation> retrieveAll() throws Exception;
 
+    void updateById(int idSBLeaveCalculation, float totalLeaveDays, float remainingLeaveDays) throws Exception;
+
     void deleteById(int idSBLeaveCalculation) throws Exception;
 }

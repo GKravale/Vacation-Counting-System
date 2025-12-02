@@ -12,5 +12,7 @@ public interface IProjectLeaveCalculationService {
 
     List<ProjectLeaveCalculation> retrieveAll() throws Exception;
 
+    void updateById(int idProjectLeaveCalculation, float totalLeaveDays, float remainingLeaveDays) throws Exception;
+
     void deleteById(int idProjectLeaveCalculation) throws Exception;
 }

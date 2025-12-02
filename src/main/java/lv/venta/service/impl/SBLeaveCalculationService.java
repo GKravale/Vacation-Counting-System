@@ -47,7 +47,15 @@ public class SBLeaveCalculationService implements ISBLeaveCalculationService {
         return sBLeaveCalculationRepo.findAll();
     }
 
-    //UPDATE pagaidām nav ko updeitot, jo nevajadzētu, lai lietotājs manuāli varētu mainīt
+    @Override
+    public void updateById(int idSBLeaveCalculation, float totalLeaveDays, float remainingLeaveDays) throws Exception {
+        SBLeaveCalculation sBLeaveCalculation = retrieveById(idSBLeaveCalculation);
+
+        sBLeaveCalculation.setTotalLeaveDays(totalLeaveDays);
+        sBLeaveCalculation.setRemainingLeaveDays(remainingLeaveDays);
+
+        sBLeaveCalculationRepo.save(sBLeaveCalculation);
+    }
 
     @Override
     public void deleteById(int idSBLeaveCalculation) throws Exception {
@@ -57,18 +65,6 @@ public class SBLeaveCalculationService implements ISBLeaveCalculationService {
         }
 
         SBLeaveCalculation sBLeaveCalculation = retrieveById(idSBLeaveCalculation);
-
-        //TODO
-
-        //        ProjectEmployee projectEmployee = projectLeaveCalculation.getProjectEmployee();
-        //
-        //        if (projectEmployee != null && projectEmployeeRepo.existsById(projectEmployee.getIdProjectEmployee
-        //        ())) {
-        //            throw new Exception("Atvaļinājuma aprēķinu nevar dzēst, jo tas ir piesaistīts esošam zinātnes
-        //            bāzes ievēlētam darbiniekam."
-        //            );
-        //        }
-
         sBLeaveCalculationRepo.delete(sBLeaveCalculation);
     }
 

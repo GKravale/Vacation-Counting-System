@@ -50,7 +50,15 @@ public class ProjectLeaveCalculationService implements IProjectLeaveCalculationS
         return projectLeaveCalculationRepo.findAll();
     }
 
-    //UPDATE pagaidām nav ko updeitot, jo nevajadzētu, lai lietotājs manuāli varētu mainīt
+    @Override
+    public void updateById(int idProjectLeaveCalculation, float totalLeaveDays, float remainingLeaveDays) throws Exception {
+        ProjectLeaveCalculation projectLeaveCalculation = retrieveById(idProjectLeaveCalculation);
+
+        projectLeaveCalculation.setTotalLeaveDays(totalLeaveDays);
+        projectLeaveCalculation.setRemainingLeaveDays(remainingLeaveDays);
+
+        projectLeaveCalculationRepo.save(projectLeaveCalculation);
+    }
 
     @Override
     public void deleteById(int idProjectLeaveCalculation) throws Exception {
@@ -60,18 +68,6 @@ public class ProjectLeaveCalculationService implements IProjectLeaveCalculationS
         }
 
         ProjectLeaveCalculation projectLeaveCalculation = retrieveById(idProjectLeaveCalculation);
-
-        //TODO var
-
-        //        ProjectEmployee projectEmployee = projectLeaveCalculation.getProjectEmployee();
-        //
-        //        if (projectEmployee != null && projectEmployeeRepo.existsById(projectEmployee.getIdProjectEmployee
-        //        ())) {
-        //            throw new Exception("Atvaļinājuma aprēķinu nevar dzēst, jo tas ir piesaistīts esošam projekta
-        //            darbiniekam."
-        //            );
-        //        }
-
         projectLeaveCalculationRepo.delete(projectLeaveCalculation);
     }
 
