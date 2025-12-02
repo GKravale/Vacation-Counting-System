@@ -57,13 +57,13 @@ public class LeaveApplicationService implements ILeaveApplicationService {
     }
 
     @Override
-    public void updateById(int idLeaveApplication, LocalDate leaveStartDate, LocalDate leaveEndDate) throws Exception {
+    public void updateById(int idLeaveApplication, LocalDate leaveStartDate,
+                           LocalDate leaveEndDate) throws Exception {
         LeaveApplication leaveApplication = retrieveById(idLeaveApplication);
 
         leaveApplication.setLeaveStartDate(leaveStartDate);
         leaveApplication.setLeaveEndDate(leaveEndDate);
-
-        //TODO iesnieguma datumam arī vajadzētu būt updeitotam
+        leaveApplication.setApplicationDate(LocalDate.now());
 
         leaveApplicationRepo.save(leaveApplication);
 
@@ -78,7 +78,7 @@ public class LeaveApplicationService implements ILeaveApplicationService {
 
         LeaveApplication leaveApplication = retrieveById(idLeaveApplication);
 
-        //TODO  nevar izdzēst iesniegumu, kurš jau ir apstiprināts, soft delete
+        //TODO  soft delete
 
         leaveApplicationRepo.delete(leaveApplication);
     }
