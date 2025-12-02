@@ -7,7 +7,6 @@ import java.util.List;
 
 public interface ISBLeaveCalculationService {
 
-    //TODO CREATE
     void create(float totalLeaveDays, float remainingLeaveDays, ScienceBaseElection scienceBaseElection) throws Exception;
 
     SBLeaveCalculation retrieveById(int idSBLeaveCalculation) throws Exception;
