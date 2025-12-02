@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.List;
 
 @Controller
-@RequestMapping("/Application")
+@RequestMapping("/application")
 public class LeaveApplicationController {
 
     @Autowired
@@ -43,7 +43,7 @@ public class LeaveApplicationController {
             model.addAttribute("oneLeaveApplication", leaveApplication);
             return "show-one-leave-application-page";
         } catch (Exception e) {
-            model.addAttribute("showAllError", e.getMessage());
+            model.addAttribute("showOneError", e.getMessage());
             return error;
         }
     }
