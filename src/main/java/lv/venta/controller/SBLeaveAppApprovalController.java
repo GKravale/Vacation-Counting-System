@@ -1,7 +1,6 @@
 package lv.venta.controller;
 
 import jakarta.validation.Valid;
-import lv.venta.model.LeaveApplicationApproval;
 import lv.venta.model.SBLeaveApplicationApproval;
 import lv.venta.service.ISBLeaveAppApprovalService;
 import org.springframework.beans.factory.annotation.Autowired;
