@@ -26,14 +26,17 @@
         <td th:text="${project.endDate}"></td>
     </tr>
     <tr>
-        <th>Leave Approver ID</th>
-        <td th:text="${project.leaveApprover.idEmployee}"></td>
+        <th>Leave Approver</th>
+		<td th:text="${project.leaveApprover.name + ' ' + project.leaveApprover.surname}"></td>
+
     </tr>
 </table>
 
 <br>
 <a th:href="@{/project/CRUD/all}">Back</a> |
-<a th:href="@{/project/CRUD/update/{id}(id=${project.idProject})}">Edit</a> |
+<a th:href="@{/project/CRUD/update/{id}/{leaveApproverId}(
+                id=${project.idProject}, 
+                leaveApproverId=${project.leaveApprover})}" >Edit</a> |
 <a th:href="@{/project/CRUD/delete/{id}(id=${project.idProject})}">Delete</a>
 
 </body>

@@ -69,7 +69,6 @@ public class ICRUDStructuralUnitServiceImpl implements ICRUDStructuralUnitServic
 
 		StructuralUnit su = structuralUnitRepo.findById(id).get();
 
-		// Ja nepieciešams, atvieno saites uz citām entītijām šeit
 
 		structuralUnitRepo.delete(su);
 	}

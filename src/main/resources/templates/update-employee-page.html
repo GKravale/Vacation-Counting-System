@@ -6,7 +6,6 @@
 <form th:action="@{/employee/CRUD/update/{id}(id=${employee.idEmployee})}"
       method="post" th:object="${employee}">
 
-    <!-- NAME -->
     <label>Name:</label>
     <input type="text" th:field="*{name}" />
     <div th:if="${#fields.hasErrors('name')}" style="color:red;">
@@ -14,7 +13,6 @@
     </div>
     <br><br>
 
-    <!-- SURNAME -->
     <label>Surname:</label>
     <input type="text" th:field="*{surname}" />
     <div th:if="${#fields.hasErrors('surname')}" style="color:red;">
@@ -22,7 +20,6 @@
     </div>
     <br><br>
 
-    <!-- DEPARTMENT -->
 	<label>Department ID:</label>
 	<input type="number" name="departmentId"
 	       th:value="${employee.department != null ? employee.department.idDepartment : ''}" />

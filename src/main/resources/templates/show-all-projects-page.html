@@ -1,39 +1,45 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <body>
 
-<h2>All Projects</h2>
-<a th:href="@{/project/CRUD/create}">Create New Project</a>
-<br><br>
+	<h2>All Projects</h2>
+	<a th:href="@{/project/CRUD/create}">Create New Project</a>
+	<br><br>
 
-<table border="1" cellpadding="5">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Title</th>
-            <th>Number</th>
-            <th>Start Date</th>
-            <th>End Date</th>
-            <th>Leave Approver</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr th:each="project : ${projects}">
-            <td th:text="${project.idProject}"></td>
-            <td th:text="${project.title}"></td>
-            <td th:text="${project.number}"></td>
-            <td th:text="${project.startDate}"></td>
-            <td th:text="${project.endDate}"></td>
-            <td th:text="${project.leaveApprover != null ? project.leaveApprover.name + ' ' + project.leaveApprover.surname : 'N/A'}"></td>
-            <td>
-                <a th:href="@{/project/CRUD/all/{id}(id=${project.idProject})}">View</a> |
-                <a th:href="@{/project/CRUD/update/{id}(id=${project.idProject})}">Edit</a> |
-                <a th:href="@{/project/CRUD/delete/{id}(id=${project.idProject})}">Delete</a>
-            </td>
-        </tr>
-    </tbody>
-</table>
+	<table border="1" cellpadding="5">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Title</th>
+				<th>Number</th>
+				<th>Start Date</th>
+				<th>End Date</th>
+				<th>Leave Approver</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="project : ${projects}">
+				<td th:text="${project.idProject}"></td>
+				<td th:text="${project.title}"></td>
+				<td th:text="${project.number}"></td>
+				<td th:text="${project.startDate}"></td>
+				<td th:text="${project.endDate}"></td>
+				<td
+					th:text="${project.leaveApprover != null ? project.leaveApprover.name + ' ' + project.leaveApprover.surname : 'N/A'}">
+				</td>
+				<td>
+					<a th:href="@{/project/CRUD/all/{id}(id=${project.idProject})}">View</a> |
+					<a th:href="@{/project/CRUD/update/{id}/{leaveApproverId}(
+				                id=${project.idProject}, 
+				                leaveApproverId=${project.leaveApprover})}">Edit</a> |
+					<a th:href="@{/project/CRUD/delete/{id}(id=${project.idProject})}">Delete</a>
+				</td>
+			</tr>
+		</tbody>
+	</table>
 
 </body>
+
 </html>

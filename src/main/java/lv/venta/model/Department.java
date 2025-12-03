@@ -28,7 +28,7 @@ import lombok.ToString;
 public class Department {
 
     // NODAĻA
-	
+	@NotNull
 	@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_department")

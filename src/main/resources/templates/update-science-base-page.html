@@ -6,7 +6,6 @@
 <form th:action="@{/scienceBase/CRUD/update/{id}(id=${scienceBase.idScienceBase})}" 
       method="post" th:object="${scienceBase}">
 
-    <!-- POSITION TITLE -->
     <label>Position Title:</label>
     <input type="text" th:field="*{positionTitle}" />
     <div th:if="${#fields.hasErrors('positionTitle')}" style="color:red;">
@@ -14,7 +13,6 @@
     </div>
     <br><br>
 
-    <!-- STRUCTURAL UNIT -->
     <label>Structural Unit:</label>
     <select th:field="*{structuralUnit}">
         <option th:each="unit : ${structuralUnits}" th:value="${unit.idStructuralUnit}" 
@@ -23,7 +21,6 @@
     </select>
     <br><br>
 
-    <!-- APPROVER -->
     <label>Approver:</label>
     <select th:field="*{approver}">
         <option th:each="emp : ${employees}" th:value="${emp.idEmployee}" 

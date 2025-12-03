@@ -67,8 +67,7 @@ public class ICRUDDepartmentServiceImpl implements ICRUDDepartmentService {
 		if (id < 0 || !departmentRepo.existsById(id)) {
 			throw new Exception("Department with given id does not exist");
 		}
-		Department department = departmentRepo.findById(id).get(); // Remove department from associated employees if
-																	// (department.getEmployees() != null) { for
+		Department department = departmentRepo.findById(id).get();
 		if (department.getEmployees() != null) {
 			for (Employee emp : department.getEmployees()) {
 				emp.setDepartment(null);

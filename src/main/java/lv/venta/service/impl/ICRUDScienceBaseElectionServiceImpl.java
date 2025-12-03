@@ -82,7 +82,6 @@ public class ICRUDScienceBaseElectionServiceImpl implements ICRUDScienceBaseElec
 
 		ScienceBaseElection sbe = scienceBaseElectionRepo.findById(id).get();
 
-		// Atvieno saites, ja nepieciešams (nav jāmaina Employee klase)
 		sbe.setEmployee(null);
 		sbe.setScienceBase(null);
 

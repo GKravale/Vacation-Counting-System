@@ -8,7 +8,6 @@
 
    
 
-    <!-- Position -->
     <label>Position:</label>
     <input type="text" th:field="*{position}" />
     <div th:if="${#fields.hasErrors('position')}" style="color:red;">
@@ -16,7 +15,6 @@
     </div>
     <br><br>
 
-    <!-- Start Date -->
     <label>Start Date:</label>
     <input type="date" th:field="*{startDate}" />
     <div th:if="${#fields.hasErrors('startDate')}" style="color:red;">
@@ -24,7 +22,6 @@
     </div>
     <br><br>
 
-    <!-- End Date -->
     <label>End Date:</label>
     <input type="date" th:field="*{endDate}" />
     <div th:if="${#fields.hasErrors('endDate')}" style="color:red;">

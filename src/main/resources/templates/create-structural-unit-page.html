@@ -9,7 +9,10 @@
     <table border="1" cellpadding="5">
         <tr>
             <td>Title:</td>
-            <td><input type="text" th:field="*{title}" /></td>
+            <td>
+                <input type="text" th:field="*{title}" />
+                <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></div>
+            </td>
         </tr>
         <tr>
             <td colspan="2">

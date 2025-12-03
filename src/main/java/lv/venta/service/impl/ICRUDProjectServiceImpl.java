@@ -83,7 +83,6 @@ public class ICRUDProjectServiceImpl implements ICRUDProjectService {
 
 		Project project = projectRepo.findById(id).get();
 
-		// Atvieno leaveApprover, ja nepieciešams
 		project.setLeaveApprover(null);
 
 		projectRepo.delete(project);

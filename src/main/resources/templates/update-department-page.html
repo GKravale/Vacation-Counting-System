@@ -1,39 +1,40 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 
-    <h2>Update Department</h2>
+<h2>Update Department</h2>
+<p>Edit the department information:</p>
 
-    <form th:action="@{|/department/CRUD/update/${department.idDepartment}|}"
-          th:object="${department}" 
-          method="post">
+<form th:action="@{|/department/CRUD/update/${department.idDepartment}|}" 
+      th:object="${department}" 
+      method="post">
 
-        <table>
-            <tr>
-                <th>ID:</th>
-                <td>
-                    <!-- Neļaujam labot ID, tikai rādām -->
-                    <input th:field="*{idDepartment}" readonly="readonly" />
-                </td>
-            </tr>
+    <table border="1" cellpadding="5">
 
-            <tr>
-                <th>Title:</th>
-                <td>
-                    <input th:field="*{title}" />
-                </td>
-            </tr>
-        </table>
+        <input type="hidden" th:field="*{idDepartment}" />
 
-        <!-- Validācijas kļūdas -->
-        <div th:if="${#fields.hasErrors('title')}" style="color:red;">
-            <p th:errors="*{title}"></p>
-        </div>
 
-        <br />
+        <tr>
+            <td>Title:</td>
+            <td>
+                <input type="text" th:field="*{title}" />
+                <div th:if="${#fields.hasErrors('title')}" 
+                     th:errors="*{title}"
+                     style="color:red">
+                </div>
+            </td>
+        </tr>
 
-        <button type="submit">Update</button>
-        <a href="/department/CRUD/all">Cancel</a>
-    </form>
+        <tr>
+            <td colspan="2">
+                <button type="submit">Update</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+<br>
+<a th:href="@{/department/CRUD/all}">Back to All Departments</a>
 
 </body>
 </html>

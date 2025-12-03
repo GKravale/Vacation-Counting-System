@@ -76,7 +76,6 @@ public class ICRUDScienceBaseServiceImpl implements ICRUDScienceBaseService {
 
 		ScienceBase sb = scienceBaseRepo.findById(id).get();
 
-		// Atvieno approver, ja nepieciešams
 		sb.setApprover(null);
 
 		scienceBaseRepo.delete(sb);
