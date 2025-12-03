@@ -1,24 +1,31 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-
-
 <body>
-	
-	<p>Information about Departments:</p>
-	
-	<table border="1px" border-collapse="collapse">
-		<tr>
-			<th>ID</th>
-			<th>Title</th>
-			
-		</tr>
-		<tr th:each = "temp : ${departments}">
-			<td th:text="${temp.getIdDepartment()}" ></td>
-			<td th:text="${temp.getTitle()}" ></td>
-		</tr>
-		
-		
-	</table>
-	
+
+<h2>All Departments</h2>
+<a th:href="@{/department/CRUD/create}">Create New Department</a>
+<br><br>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="department : ${departments}">
+            <td th:text="${department.idDepartment}"></td>
+            <td th:text="${department.title}"></td>
+            <td>
+                <a th:href="@{/department/CRUD/all/{id}(id=${department.idDepartment})}">View</a> |
+                <a th:href="@{/department/CRUD/update/{id}(id=${department.idDepartment})}">Edit</a> |
+                <a th:href="@{/department/CRUD/delete/{id}(id=${department.idDepartment})}">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
 
 </body>
-</html> 
+</html>

@@ -1,6 +1,7 @@
 package lv.venta.model;
 
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 
 import jakarta.persistence.*;
@@ -21,7 +22,7 @@ import lombok.ToString;
 @Entity
 public class ProjectEmployee {
 
-    // PROJEKTS_DARBINIEKS
+	// PROJEKTS_DARBINIEKS
 
 	@Setter(value = AccessLevel.NONE)
 	@Id
@@ -29,15 +30,13 @@ public class ProjectEmployee {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private int idProjectEmployee;
 
-    @ManyToOne
-    @JoinColumn(name = "id_employee")
-    @ToString.Exclude
-    private Employee employee;
+	@OneToMany(mappedBy = "projectEmployee")
+	@ToString.Exclude
+	private Collection<Employee> employee;
 
-    @ManyToOne
-    @JoinColumn(name = "id_project")
-    @ToString.Exclude
-    private Project project;
+	@OneToMany(mappedBy = "projectEmployees")
+	@ToString.Exclude
+	private Collection<Project> project;
 
 	@NotNull
 	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅ]{1}[a-zēūīļķģšāžčņ ]+")
@@ -53,17 +52,13 @@ public class ProjectEmployee {
 	@NotNull
 	private LocalDate endDate;
 
-    @OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
-    private List<ProjectLeaveOrder> projectLeaveOrderList;
+	@OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
+	private List<ProjectLeaveOrder> projectLeaveOrderList;
 
-    @OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
-    private List<LeaveApplicationApproval> leaveApplicationApprovalList;
+	@OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
+	private List<LeaveApplicationApproval> leaveApplicationApprovalList;
 
-
-    public ProjectEmployee(Employee employee, Project project, String position,
-                           LocalDate startDate, LocalDate endDate) {
-		setEmployee(employee);
-		setProject(project);
+	public ProjectEmployee(String position, LocalDate startDate, LocalDate endDate) {
 		setPosition(position);
 		setStartDate(startDate);
 		setEndDate(endDate);

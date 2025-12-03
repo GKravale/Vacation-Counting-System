@@ -1,12 +1,32 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<h2>Employee Info</h2>
+<h2>Employee Details</h2>
 
-<p>ID: <span th:text="${employee.idEmployee}"></span></p>
-<p>Name: <span th:text="${employee.name}"></span></p>
-<p>Surname: <span th:text="${employee.surname}"></span></p>
-<p>Department ID: <span th:text="${employee.department.idDepartment}"></span></p>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <td th:text="${employee.idEmployee}"></td>
+    </tr>
+    <tr>
+        <th>Name</th>
+        <td th:text="${employee.name}"></td>
+    </tr>
+    <tr>
+        <th>Surname</th>
+        <td th:text="${employee.surname}"></td>
+    </tr>
+    <tr>
+        <th>Department ID</th>
+        <td th:text="${employee.department.idDepartment}"></td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/employee/CRUD/all}">Back</a> |
+<a th:href="@{/employee/CRUD/update/{id}(id=${employee.idEmployee})}">Edit</a> |
+<a th:href="@{/employee/CRUD/delete/{id}(id=${employee.idEmployee})}">Delete</a>
 
 </body>
 </html>

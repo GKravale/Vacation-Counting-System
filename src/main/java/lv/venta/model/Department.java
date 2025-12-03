@@ -2,6 +2,7 @@ package lv.venta.model;
 
 import java.util.Collection;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -40,7 +41,7 @@ public class Department {
 	@Column(name = "title")
 	private String title;
 
-	@OneToMany(mappedBy = "department")
+	@OneToMany(mappedBy = "department", cascade = CascadeType.REMOVE)
 	@ToString.Exclude
 	private Collection<Employee> employees;
 

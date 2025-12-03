@@ -7,7 +7,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,11 +16,11 @@ import lv.venta.model.Employee;
 import lv.venta.model.Project;
 import lv.venta.model.ProjectEmployee;
 import lv.venta.service.ICRUDEmployeeService;
-import lv.venta.service.ICRUDProjectService;
 import lv.venta.service.ICRUDProjectEmployeeService;
+import lv.venta.service.ICRUDProjectService;
 
 @Controller
-@RequestMapping("projectEmployee/CRUD")//localhost:8081/projectEmployee/CRUD
+@RequestMapping("/projectEmployee/CRUD") // localhost:8081/projectemployee/CRUD
 public class ProjectEmployeeCRUDController {
 
     @Autowired
@@ -33,11 +32,9 @@ public class ProjectEmployeeCRUDController {
     @Autowired
     private ICRUDProjectService projectService;
 
-    @GetMapping("/create")//localhost:8081/projectEmployee/CRUD/create
+    @GetMapping("/create")
     public String getControllerCreateProjectEmployee(Model model) {
-        ProjectEmployee projectEmployee = new ProjectEmployee();
-        model.addAttribute("projectEmployee", projectEmployee);
-
+        model.addAttribute("projectEmployee", new ProjectEmployee());
         try {
             model.addAttribute("employees", employeeService.retrieveAll());
             model.addAttribute("projects", projectService.retrieveAll());
@@ -45,7 +42,6 @@ public class ProjectEmployeeCRUDController {
             model.addAttribute("package", e.getMessage());
             return "show-error-page";
         }
-
         return "create-project-employee-page";
     }
 
@@ -56,7 +52,7 @@ public class ProjectEmployeeCRUDController {
             Model model) {
 
         if (projectEmployee == null) {
-            model.addAttribute("package", "ProjectEmployee object is missing");
+            model.addAttribute("package", "The ProjectEmployee object is not provided");
             return "show-error-page";
         }
 
@@ -68,32 +64,29 @@ public class ProjectEmployeeCRUDController {
                 model.addAttribute("package", e.getMessage());
                 return "show-error-page";
             }
-
             return "create-project-employee-page";
         }
 
         try {
             projectEmployeeService.create(
-                    projectEmployee.getEmployee(),
-                    projectEmployee.getProject(),
                     projectEmployee.getPosition(),
                     projectEmployee.getStartDate(),
-                    projectEmployee.getEndDate()
+                    projectEmployee.getEndDate(),
+                    projectEmployee.getEmployee(),
+                    projectEmployee.getProject()
             );
-
             return "redirect:/projectEmployee/CRUD/all";
-
         } catch (Exception e) {
             model.addAttribute("package", e.getMessage());
             return "show-error-page";
         }
     }
 
-    @GetMapping("/all")//localhost:8081/projectEmployee/CRUD/all
+    @GetMapping("/all")
     public String getControllerGetAllProjectEmployees(Model model) {
         try {
-            ArrayList<ProjectEmployee> all = projectEmployeeService.retrieveAll();
-            model.addAttribute("projectEmployees", all);
+            ArrayList<ProjectEmployee> allPEs = projectEmployeeService.retrieveAll();
+            model.addAttribute("projectEmployees", allPEs);
             return "show-all-project-employees-page";
         } catch (Exception e) {
             model.addAttribute("package", e.getMessage());
@@ -101,11 +94,11 @@ public class ProjectEmployeeCRUDController {
         }
     }
 
-    @GetMapping("/all/{id}")//localhost:8081/projectEmployee/CRUD/all/1
+    @GetMapping("/all/{id}")
     public String getControllerGetProjectEmployeeById(@PathVariable("id") int id, Model model) {
         try {
-            ProjectEmployee found = projectEmployeeService.retrieveById(id);
-            model.addAttribute("projectEmployee", found);
+            ProjectEmployee pe = projectEmployeeService.retrieveById(id);
+            model.addAttribute("projectEmployee", pe);
             return "show-project-employee-page";
         } catch (Exception e) {
             model.addAttribute("package", e.getMessage());
@@ -113,17 +106,14 @@ public class ProjectEmployeeCRUDController {
         }
     }
 
-    @GetMapping("/update/{id}")//localhost:8081/projectEmployee/CRUD/update/1
-    public String getControllerUpdateProjectEmployee(@PathVariable("id") int id, Model model) {
+    @GetMapping("/update/{id}")
+    public String getControllerUpdateProjectEmployeeById(@PathVariable("id") int id, Model model) {
         try {
-            ProjectEmployee found = projectEmployeeService.retrieveById(id);
-
-            model.addAttribute("projectEmployee", found);
+            ProjectEmployee pe = projectEmployeeService.retrieveById(id);
+            model.addAttribute("projectEmployee", pe);
             model.addAttribute("employees", employeeService.retrieveAll());
             model.addAttribute("projects", projectService.retrieveAll());
-
             return "update-project-employee-page";
-
         } catch (Exception e) {
             model.addAttribute("package", e.getMessage());
             return "show-error-page";
@@ -131,8 +121,8 @@ public class ProjectEmployeeCRUDController {
     }
 
     @PostMapping("/update/{id}")
-    public String postControllerUpdateProjectEmployee(
-            @Valid @ModelAttribute("projectEmployee") ProjectEmployee projectEmployee,
+    public String postControllerUpdateProjectEmployeeById(
+            @Valid ProjectEmployee projectEmployee,
             BindingResult result,
             @PathVariable("id") int id,
             Model model) {
@@ -149,33 +139,23 @@ public class ProjectEmployeeCRUDController {
         }
 
         try {
-            // No formas mēs saņemam tikai employee.idEmployee un project.idProject
-            // Tagad tos ielādējam no DB, lai ProjectEmployee saņem reālus entity objektus
-            Employee employeeFromDb = employeeService.retrieveById(projectEmployee.getEmployee().getIdEmployee());
-            Project projectFromDb = projectService.retrieveById(projectEmployee.getProject().getIdProject());
-
-            projectEmployee.setEmployee(employeeFromDb);
-            projectEmployee.setProject(projectFromDb);
-
             projectEmployeeService.updateById(
                     id,
-                    projectEmployee.getEmployee(),
-                    projectEmployee.getProject(),
                     projectEmployee.getPosition(),
                     projectEmployee.getStartDate(),
-                    projectEmployee.getEndDate());
-
+                    projectEmployee.getEndDate(),
+                    projectEmployee.getEmployee(),
+                    projectEmployee.getProject()
+            );
             return "redirect:/projectEmployee/CRUD/all";
-
         } catch (Exception e) {
             model.addAttribute("package", e.getMessage());
             return "show-error-page";
         }
     }
 
-
-    @GetMapping("/delete/{id}")//localhost:8081/projectEmployee/CRUD/delete/2
-    public String getControllerDeleteProjectEmployee(@PathVariable("id") int id, Model model) {
+    @GetMapping("/delete/{id}")
+    public String getControllerDeleteProjectEmployeeById(@PathVariable("id") int id, Model model) {
         try {
             projectEmployeeService.deleteById(id);
             model.addAttribute("projectEmployees", projectEmployeeService.retrieveAll());

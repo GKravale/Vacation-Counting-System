@@ -1,8 +1,9 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <h2>All Science Base Elections</h2>
-<a th:href="@{/scienceBaseElection/CRUD/create}">Add New</a>
+<a th:href="@{/scienceBaseElection/CRUD/create}">Create New Election</a>
 <br><br>
 
 <table border="1" cellpadding="5">
@@ -19,15 +20,14 @@
     <tbody>
         <tr th:each="election : ${scienceBaseElections}">
             <td th:text="${election.idScienceBaseElection}"></td>
-            <td th:text="${election.scienceBase.positionTitle}"></td>
-            <td th:text="${election.employee.name + ' ' + election.employee.surname}"></td>
+            <td th:text="${election.scienceBase != null ? election.scienceBase.positionTitle : 'N/A'}"></td>
+            <td th:text="${election.employee != null ? election.employee.name + ' ' + election.employee.surname : 'N/A'}"></td>
             <td th:text="${election.startDate}"></td>
             <td th:text="${election.endDate}"></td>
             <td>
                 <a th:href="@{/scienceBaseElection/CRUD/all/{id}(id=${election.idScienceBaseElection})}">View</a> |
                 <a th:href="@{/scienceBaseElection/CRUD/update/{id}(id=${election.idScienceBaseElection})}">Edit</a> |
-                <a th:href="@{/scienceBaseElection/CRUD/delete/{id}(id=${election.idScienceBaseElection})}" 
-                   onclick="return confirm('Are you sure?');">Delete</a>
+                <a th:href="@{/scienceBaseElection/CRUD/delete/{id}(id=${election.idScienceBaseElection})}">Delete</a>
             </td>
         </tr>
     </tbody>

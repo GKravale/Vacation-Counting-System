@@ -1,27 +1,26 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-	
-
 <body>
-	<p> Enter information about the department! </p>
 
-	<form action="#"  th:action="@{/department/CRUD/create}" th:object="${department}" method="post" >
-		<table>
-			<tr>
-				<td>Title: </td>
-				<td> <input type="text"  th:field="*{title}"   /> </td>
-			</tr>
-		
-			<tr>
-				
-				<td> <button type="submit"> Save </button>     </td>
-				
-			</tr>
-			
-		</table>
-		
-		
-		
-	</form>
+<h2>Create Department</h2>
+<p>Enter information about the department:</p>
+
+<form th:action="@{/department/CRUD/create}" th:object="${department}" method="post">
+    <table border="1" cellpadding="5">
+        <tr>
+            <td>Title:</td>
+            <td><input type="text" th:field="*{title}" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button type="submit">Save</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+<br>
+<a th:href="@{/department/CRUD/all}">Back to All Departments</a>
+
 </body>
-
 </html>

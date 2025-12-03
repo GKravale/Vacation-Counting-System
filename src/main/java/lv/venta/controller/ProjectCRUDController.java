@@ -29,8 +29,9 @@ public class ProjectCRUDController {
     private ICRUDEmployeeService employeeService;
 
     @GetMapping("/create")//localhost:8081/project/CRUD/create
-    public String getControllerCreateProject(Model model) {
+    public String getControllerCreateProject(Model model) throws Exception {
     	model.addAttribute("project", new Project());
+        model.addAttribute("employees", employeeService.retrieveAll());
         return "create-project-page";
     }
 
@@ -39,8 +40,6 @@ public class ProjectCRUDController {
             @Valid Project project,
             BindingResult result,
             Model model) {
-
-    	System.out.println(project);
     	
         if (project == null) {
             model.addAttribute("package", "The Project object is not provided");

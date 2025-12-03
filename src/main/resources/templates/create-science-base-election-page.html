@@ -1,43 +1,59 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <h2>Create Science Base Election</h2>
+<p>Enter information about the election:</p>
 
-<form th:action="@{/scienceBaseElection/CRUD/create}" method="post" th:object="${scienceBaseElection}">
-
-    <!-- SCIENCE BASE -->
-    <label>Science Base:</label>
-    <select th:field="*{scienceBase}">
-        <option th:each="sb : ${scienceBases}" th:value="${sb.idScienceBase}" th:text="${sb.positionTitle}"></option>
-    </select>
-    <br><br>
-
-    <!-- EMPLOYEE -->
-    <label>Employee:</label>
-    <select th:field="*{employee}">
-        <option th:each="emp : ${employees}" th:value="${emp.idEmployee}" 
-                th:text="${emp.name + ' ' + emp.surname}"></option>
-    </select>
-    <br><br>
-
-    <!-- START DATE -->
-    <label>Start Date:</label>
-    <input type="date" th:field="*{startDate}" />
-    <div th:if="${#fields.hasErrors('startDate')}" style="color:red;">
-        <span th:errors="*{startDate}"></span>
-    </div>
-    <br><br>
-
-    <!-- END DATE -->
-    <label>End Date:</label>
-    <input type="date" th:field="*{endDate}" />
-    <div th:if="${#fields.hasErrors('endDate')}" style="color:red;">
-        <span th:errors="*{endDate}"></span>
-    </div>
-    <br><br>
-
-    <button type="submit">Create</button>
-    <a th:href="@{/scienceBaseElection/CRUD/all}">Cancel</a>
+<form th:action="@{/scienceBaseElection/CRUD/create}" th:object="${scienceBaseElection}" method="post">
+    <table border="1" cellpadding="5">
+        <tr>
+            <td>Science Base:</td>
+            <td>
+                <select th:field="*{scienceBase}">
+                    <option th:each="sb : ${scienceBases}" 
+                            th:value="${sb.idScienceBase}" 
+                            th:text="${sb.positionTitle}">
+                    </option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Employee:</td>
+            <td>
+                <select th:field="*{employee}">
+                    <option th:each="emp : ${employees}" 
+                            th:value="${emp.idEmployee}" 
+                            th:text="${emp.name + ' ' + emp.surname}">
+                    </option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Start Date:</td>
+            <td>
+                <input type="date" th:field="*{startDate}" />
+                <div th:if="${#fields.hasErrors('startDate')}" style="color:red;">
+                    <span th:errors="*{startDate}"></span>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>End Date:</td>
+            <td>
+                <input type="date" th:field="*{endDate}" />
+                <div th:if="${#fields.hasErrors('endDate')}" style="color:red;">
+                    <span th:errors="*{endDate}"></span>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button type="submit">Create</button>
+                <a th:href="@{/scienceBaseElection/CRUD/all}">Cancel</a>
+            </td>
+        </tr>
+    </table>
 </form>
 
 </body>

@@ -2,6 +2,7 @@ package lv.venta.model;
 
 import java.util.Collection;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -48,7 +49,7 @@ public class ScienceBase {
 	@JoinColumn(name = "id_approver")
 	private Employee approver;
 	
-	@OneToMany(mappedBy = "scienceBase")
+	@OneToMany(mappedBy = "scienceBase", cascade = CascadeType.REMOVE)
 	@ToString.Exclude
 	private Collection<ScienceBaseElection> scienceBaseElection;
 

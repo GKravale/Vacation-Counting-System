@@ -1,17 +1,40 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>Project Details</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
 <body>
-    <h1>Project Details</h1>
-    <p>ID: <span th:text="${project.idProject}"></span></p>
-    <p>Title: <span th:text="${project.title}"></span></p>
-    <p>Number: <span th:text="${project.number}"></span></p>
-    <p>Start Date: <span th:text="${project.startDate}"></span></p>
-    <p>End Date: <span th:text="${project.endDate}"></span></p>
-    <p>Leave Approver ID: <span th:text="${project.leaveApprover.idEmployee}"></span></p>
 
-    <a th:href="@{/project/CRUD/all}">Back to all projects</a>
+<h2>Project Details</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <td th:text="${project.idProject}"></td>
+    </tr>
+    <tr>
+        <th>Title</th>
+        <td th:text="${project.title}"></td>
+    </tr>
+    <tr>
+        <th>Number</th>
+        <td th:text="${project.number}"></td>
+    </tr>
+    <tr>
+        <th>Start Date</th>
+        <td th:text="${project.startDate}"></td>
+    </tr>
+    <tr>
+        <th>End Date</th>
+        <td th:text="${project.endDate}"></td>
+    </tr>
+    <tr>
+        <th>Leave Approver ID</th>
+        <td th:text="${project.leaveApprover.idEmployee}"></td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/project/CRUD/all}">Back</a> |
+<a th:href="@{/project/CRUD/update/{id}(id=${project.idProject})}">Edit</a> |
+<a th:href="@{/project/CRUD/delete/{id}(id=${project.idProject})}">Delete</a>
+
 </body>
 </html>

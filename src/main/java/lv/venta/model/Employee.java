@@ -3,6 +3,7 @@ package lv.venta.model;
 import java.util.Collection;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -53,13 +54,14 @@ public class Employee {
     @JoinColumn(name = "id_department")
     private Department department;
 	
-	@OneToMany(mappedBy = "leaveApprover")
+	@OneToMany(mappedBy = "leaveApprover", cascade = CascadeType.REMOVE)
 	@ToString.Exclude
 	private Collection<Project> projects;
 	
 	@ManyToOne
-	@JoinColumn(name = "employee")
-	private ProjectEmployee projectEmployees;
+    @JoinColumn(name = "id_project_employee")
+    private ProjectEmployee projectEmployee;
+
 
     @OneToMany(mappedBy = "employee")
     @ToString.Exclude
@@ -73,11 +75,11 @@ public class Employee {
     @ToString.Exclude
     private List<SBLeaveApplicationApproval> sbLeaveApplicationApprovalList;
     
-    @OneToMany(mappedBy = "approver")
+    @OneToMany(mappedBy = "approver", cascade = CascadeType.REMOVE)
     @ToString.Exclude
     private Collection<ScienceBase> scienceBase;
     
-    @OneToMany(mappedBy = "employee")
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.REMOVE)
     @ToString.Exclude
     private Collection<ScienceBaseElection> scienceBaseElection;
 
@@ -85,6 +87,7 @@ public class Employee {
 		setName(name);
 		setSurname(surname);
 		setDepartment(department);
+		setProjectEmployee(projectEmployee);
 	}
 	
 	

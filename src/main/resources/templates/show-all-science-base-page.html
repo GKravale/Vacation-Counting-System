@@ -1,8 +1,9 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <h2>All Science Bases</h2>
-<a th:href="@{/scienceBase/CRUD/create}">Add New</a>
+<a th:href="@{/scienceBase/CRUD/create}">Create New Science Base</a>
 <br><br>
 
 <table border="1" cellpadding="5">
@@ -19,13 +20,12 @@
         <tr th:each="sb : ${scienceBases}">
             <td th:text="${sb.idScienceBase}"></td>
             <td th:text="${sb.positionTitle}"></td>
-            <td th:text="${sb.structuralUnit.title}"></td>
-            <td th:text="${sb.approver.name + ' ' + sb.approver.surname}"></td>
+            <td th:text="${sb.structuralUnit != null ? sb.structuralUnit.title : 'N/A'}"></td>
+            <td th:text="${sb.approver != null ? sb.approver.name + ' ' + sb.approver.surname : 'N/A'}"></td>
             <td>
                 <a th:href="@{/scienceBase/CRUD/all/{id}(id=${sb.idScienceBase})}">View</a> |
                 <a th:href="@{/scienceBase/CRUD/update/{id}(id=${sb.idScienceBase})}">Edit</a> |
-                <a th:href="@{/scienceBase/CRUD/delete/{id}(id=${sb.idScienceBase})}" 
-                   onclick="return confirm('Are you sure?');">Delete</a>
+                <a th:href="@{/scienceBase/CRUD/delete/{id}(id=${sb.idScienceBase})}">Delete</a>
             </td>
         </tr>
     </tbody>

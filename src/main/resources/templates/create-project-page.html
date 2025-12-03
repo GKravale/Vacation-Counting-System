@@ -1,27 +1,49 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <title>Create Project</title>
-</head>
 <body>
-    <h1>Create Project</h1>
-    <form th:action="@{/project/CRUD/create}" th:object="${project}" method="post">
-        <label>Title:</label>
-        <input type="text" th:field="*{title}" /><br/>
 
-        <label>Number:</label>
-        <input type="text" th:field="*{number}" /><br/>
+<h2>Create Project</h2>
+<p>Enter information about the project:</p>
 
-        <label>Start Date:</label>
-        <input type="date" th:field="*{startDate}" /><br/>
+<form th:action="@{/project/CRUD/create}" th:object="${project}" method="post">
+    <table border="1" cellpadding="5">
+        <tr>
+            <td>Title:</td>
+            <td><input type="text" th:field="*{title}" /></td>
+        </tr>
+        <tr>
+            <td>Number:</td>
+            <td><input type="text" th:field="*{number}" /></td>
+        </tr>
+        <tr>
+            <td>Start Date:</td>
+            <td><input type="date" th:field="*{startDate}" /></td>
+        </tr>
+        <tr>
+            <td>End Date:</td>
+            <td><input type="date" th:field="*{endDate}" /></td>
+        </tr>
+		<tr>
+		            <td>Leave Approver:</td>
+		            <td>
+		                <select th:field="*{leaveApprover}">
+		                    <option th:each="emp : ${employees}" 
+		                            th:value="${emp.idEmployee}" 
+		                            th:text="${emp.name + ' ' + emp.surname}">
+		                    </option>
+		                </select>
+		            </td>
+		        </tr>
+        <tr>
+            <td colspan="2">
+                <button type="submit">Create</button>
+            </td>
+        </tr>
+    </table>
+</form>
 
-        <label>End Date:</label>
-        <input type="date" th:field="*{endDate}" /><br/>
+<br>
+<a th:href="@{/project/CRUD/all}">Back</a>
 
-		<label>Leave Approver:</label>
-		<input type="text" th:field="*{leaveApprover}" /><br/>
-
-        <button type="submit">Create</button>
-    </form>
 </body>
 </html>

@@ -6,29 +6,9 @@
 <form th:action="@{/projectEmployee/CRUD/update/{id}(id=${projectEmployee.idProjectEmployee})}" 
       method="post" th:object="${projectEmployee}">
 
-    <!-- EMPLOYEE -->
-    <label>Employee:</label>
-	<select th:field="*{employee.idEmployee}">
-	    <option th:each="emp : ${employees}"
-	            th:value="${emp.idEmployee}"
-	            th:text="${emp.name + ' ' + emp.surname}">
-	    </option>
-	</select>
+   
 
-    <br><br>
-
-    <!-- PROJECT -->
-    <label>Project:</label>
-	<select th:field="*{project.idProject}">
-	    <option th:each="proj : ${projects}"
-	            th:value="${proj.idProject}"
-	            th:text="${proj.title}">
-	    </option>
-	</select>
-
-    <br><br>
-
-    <!-- POSITION -->
+    <!-- Position -->
     <label>Position:</label>
     <input type="text" th:field="*{position}" />
     <div th:if="${#fields.hasErrors('position')}" style="color:red;">
@@ -36,7 +16,7 @@
     </div>
     <br><br>
 
-    <!-- START DATE -->
+    <!-- Start Date -->
     <label>Start Date:</label>
     <input type="date" th:field="*{startDate}" />
     <div th:if="${#fields.hasErrors('startDate')}" style="color:red;">
@@ -44,7 +24,7 @@
     </div>
     <br><br>
 
-    <!-- END DATE -->
+    <!-- End Date -->
     <label>End Date:</label>
     <input type="date" th:field="*{endDate}" />
     <div th:if="${#fields.hasErrors('endDate')}" style="color:red;">

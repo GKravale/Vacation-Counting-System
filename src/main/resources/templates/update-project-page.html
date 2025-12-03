@@ -22,11 +22,14 @@
         <input type="date" th:field="*{endDate}" /><br/>
 		
 		<label>Leave Approver:</label>
-		<option th:each="emp : ${employees}" 
-		        th:value="${emp.idEmployee}" 
-		        th:text="${emp.name}" 
-		        th:selected="${emp.idEmployee} == ${project.leaveApprover?.idEmployee}">
-		</option>
+		    <select th:field="*{leaveApprover.idEmployee}">
+		        <option th:each="emp : ${employees}" 
+		                th:value="${emp.idEmployee}" 
+		                th:text="${emp.name}">
+		        </option>
+		    </select>
+		    <div th:if="${#fields.hasErrors('leaveApprover')}" th:errors="*{leaveApprover}" class="error"></div>
+		    <br/><br/>
 
 
 

@@ -1,7 +1,6 @@
 package lv.venta.model;
 
 import java.time.LocalDate;
-import java.util.Collection;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
@@ -51,9 +50,9 @@ public class Project {
     @JoinColumn(name = "id_employee")
     private Employee leaveApprover;
 
-    @OneToMany(mappedBy = "project")
-    @ToString.Exclude
-    private Collection<ProjectEmployee> projectEmployees;
+    @ManyToOne
+    @JoinColumn(name = "id_project_employee")
+    private ProjectEmployee projectEmployees;
 
 	public Project(String title, String number, LocalDate startDate, LocalDate endDate, Employee leaveApprover) {
 		setTitle(title);

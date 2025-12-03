@@ -2,6 +2,7 @@ package lv.venta.service.impl;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -10,117 +11,79 @@ import org.springframework.transaction.annotation.Transactional;
 import lv.venta.model.Employee;
 import lv.venta.model.Project;
 import lv.venta.model.ProjectEmployee;
-import lv.venta.repo.IEmployeeRepo;
 import lv.venta.repo.IProjectEmployeeRepo;
-import lv.venta.repo.IProjectRepo;
 import lv.venta.service.ICRUDProjectEmployeeService;
 
 @Service
 public class ICRUDProjectEmployeeServiceImpl implements ICRUDProjectEmployeeService {
 
-	@Autowired
-	private IProjectEmployeeRepo projectEmployeeRepo;
+    @Autowired
+    private IProjectEmployeeRepo projectEmployeeRepo;
 
-	@Autowired
-	private IEmployeeRepo employeeRepo;
+    @Override
+    public void create(String position, LocalDate startDate, LocalDate endDate,
+                       Collection<Employee> employees, Collection<Project> projects) throws Exception {
+        if (position == null || position.isBlank() || startDate == null || endDate == null || endDate.isBefore(startDate)) {
+            throw new Exception("ProjectEmployee data is not valid");
+        }
 
-	@Autowired
-	private IProjectRepo projectRepo;
+        ProjectEmployee pe = new ProjectEmployee();
+        pe.setPosition(position);
+        pe.setStartDate(startDate);
+        pe.setEndDate(endDate);
+        if (employees != null) pe.setEmployee(employees);
+        if (projects != null) pe.setProject(projects);
 
-	@Override
-	public void create(Employee employee, Project project, String position, LocalDate startDate, LocalDate endDate)
-			throws Exception {
+        projectEmployeeRepo.save(pe);
+    }
 
-		if (employee == null || project == null || position == null || position.isBlank() || startDate == null
-				|| endDate == null || endDate.isBefore(startDate)) {
-			throw new Exception("ProjectEmployee data is not valid");
-		}
+    @Override
+    public ArrayList<ProjectEmployee> retrieveAll() throws Exception {
+        ArrayList<ProjectEmployee> list = new ArrayList<>(projectEmployeeRepo.findAll());
+        if (list.isEmpty()) throw new Exception("No ProjectEmployees found");
+        return list;
+    }
 
-		// Load persistent entities
-		Employee realEmployee = employeeRepo.findById(employee.getIdEmployee())
-				.orElseThrow(() -> new Exception("Employee not found"));
+    @Override
+    public ProjectEmployee retrieveById(int id) throws Exception {
+        if (id < 0 || !projectEmployeeRepo.existsById(id)) {
+            throw new Exception("ProjectEmployee with given id does not exist");
+        }
+        return projectEmployeeRepo.findById(id).get();
+    }
 
-		Project realProject = projectRepo.findById(project.getIdProject())
-				.orElseThrow(() -> new Exception("Project not found"));
+    @Override
+    public void updateById(int id, String position, LocalDate startDate, LocalDate endDate,
+                           Collection<Employee> employees, Collection<Project> projects) throws Exception {
+        if (id < 0 || !projectEmployeeRepo.existsById(id)) {
+            throw new Exception("ProjectEmployee with given id does not exist");
+        }
+        if (position == null || position.isBlank() || startDate == null || endDate == null || endDate.isBefore(startDate)) {
+            throw new Exception("ProjectEmployee data is not valid");
+        }
 
-		ProjectEmployee newPE = new ProjectEmployee();
-		newPE.setEmployee(realEmployee);
-		newPE.setProject(realProject);
-		newPE.setPosition(position);
-		newPE.setStartDate(startDate);
-		newPE.setEndDate(endDate);
+        ProjectEmployee pe = projectEmployeeRepo.findById(id).get();
+        pe.setPosition(position);
+        pe.setStartDate(startDate);
+        pe.setEndDate(endDate);
+        if (employees != null) pe.setEmployee(employees);
+        if (projects != null) pe.setProject(projects);
 
-		projectEmployeeRepo.save(newPE);
-	}
+        projectEmployeeRepo.save(pe);
+    }
 
-	@Override
-	public ArrayList<ProjectEmployee> retrieveAll() throws Exception {
-		ArrayList<ProjectEmployee> all = new ArrayList<>(projectEmployeeRepo.findAll());
-		if (all.isEmpty()) {
-			throw new Exception("No ProjectEmployee entries found");
-		}
-		return all;
-	}
+    @Override
+    @Transactional
+    public void deleteById(int id) throws Exception {
+        if (id < 0 || !projectEmployeeRepo.existsById(id)) {
+            throw new Exception("ProjectEmployee with given id does not exist");
+        }
 
-	@Override
-	public ProjectEmployee retrieveById(int id) throws Exception {
-		if (id < 0 || !projectEmployeeRepo.existsById(id)) {
-			throw new Exception("ProjectEmployee with given id does not exist");
-		}
-		return projectEmployeeRepo.findById(id).get();
-	}
+        ProjectEmployee pe = projectEmployeeRepo.findById(id).get();
 
-	@Override
-	public void updateById(int id, Employee employee, Project project,
-	                       String position, LocalDate startDate, LocalDate endDate) throws Exception {
+        pe.setEmployee(null);
+        pe.setProject(null);
 
-	    if (id < 0 || !projectEmployeeRepo.existsById(id)) {
-	        throw new Exception("ProjectEmployee with given id does not exist");
-	    }
-
-	    if (employee == null || project == null || position == null || position.isBlank()
-	            || startDate == null || endDate == null || endDate.isBefore(startDate)) {
-	        throw new Exception("ProjectEmployee data is not valid");
-	    }
-
-	    ProjectEmployee pe = projectEmployeeRepo.findById(id)
-	            .orElseThrow(() -> new Exception("ProjectEmployee not found"));
-
-	    // Load persistent versions
-	    Employee realEmployee = employeeRepo.findById(employee.getIdEmployee())
-	            .orElseThrow(() -> new Exception("Employee not found"));
-
-	    Project realProject = projectRepo.findById(project.getIdProject())
-	            .orElseThrow(() -> new Exception("Project not found"));
-
-	    pe.setEmployee(realEmployee);
-	    pe.setProject(realProject);
-	    pe.setPosition(position);
-	    pe.setStartDate(startDate);
-	    pe.setEndDate(endDate);
-
-	    projectEmployeeRepo.save(pe);
-	}
-
-
-	@Override
-	@Transactional
-	public void deleteById(int id) throws Exception {
-		if (id < 0 || !projectEmployeeRepo.existsById(id)) {
-			throw new Exception("ProjectEmployee with given id does not exist");
-		}
-
-		ProjectEmployee pe = projectEmployeeRepo.findById(id).get();
-
-		// Remove from employee and project collections if needed
-		if (pe.getEmployee() != null) {
-			pe.setEmployee(null);
-		}
-		if (pe.getProject() != null) {
-			pe.getProject().getProjectEmployees().remove(pe);
-		}
-
-		projectEmployeeRepo.delete(pe);
-	}
-
+        projectEmployeeRepo.delete(pe);
+    }
 }
