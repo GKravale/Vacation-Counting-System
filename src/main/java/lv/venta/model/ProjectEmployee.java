@@ -24,16 +24,18 @@ public class ProjectEmployee {
 
 	// PROJEKTS_DARBINIEKS
 
-	@Setter(value = AccessLevel.NONE)
+	//@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_project_employee")
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private int idProjectEmployee;
 
+	//@ManyToOne
 	@OneToMany(mappedBy = "projectEmployee")
 	@ToString.Exclude
 	private Collection<Employee> employee;
 
+	//@ManyToOne
 	@OneToMany(mappedBy = "projectEmployees")
 	@ToString.Exclude
 	private Collection<Project> project;

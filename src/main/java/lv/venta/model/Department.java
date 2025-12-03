@@ -29,7 +29,7 @@ public class Department {
 
     // NODAĻA
 	@NotNull
-	@Setter(value = AccessLevel.NONE)
+	//@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_department")
 	@GeneratedValue(strategy = GenerationType.AUTO)

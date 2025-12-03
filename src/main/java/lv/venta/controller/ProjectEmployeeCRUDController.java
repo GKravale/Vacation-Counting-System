@@ -1,5 +1,6 @@
 package lv.venta.controller;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -113,6 +115,8 @@ public class ProjectEmployeeCRUDController {
             model.addAttribute("projectEmployee", pe);
             model.addAttribute("employees", employeeService.retrieveAll());
             model.addAttribute("projects", projectService.retrieveAll());
+            model.addAttribute("startDate", pe.getStartDate().toString());
+            model.addAttribute("endDate", pe.getEndDate().toString());
             return "update-project-employee-page";
         } catch (Exception e) {
             model.addAttribute("package", e.getMessage());
@@ -122,15 +126,18 @@ public class ProjectEmployeeCRUDController {
 
     @PostMapping("/update/{id}")
     public String postControllerUpdateProjectEmployeeById(
-            @Valid ProjectEmployee projectEmployee,
+            @Valid @ModelAttribute("projectEmployee") ProjectEmployee projectEmployee,
             BindingResult result,
             @PathVariable("id") int id,
             Model model) {
 
         if (result.hasErrors()) {
             try {
+            	projectEmployee.setIdProjectEmployee(id);
                 model.addAttribute("employees", employeeService.retrieveAll());
                 model.addAttribute("projects", projectService.retrieveAll());
+                model.addAttribute("startDate", projectEmployee.getStartDate().toString());
+                model.addAttribute("endDate", projectEmployee.getEndDate().toString());
             } catch (Exception e) {
                 model.addAttribute("package", e.getMessage());
                 return "show-error-page";

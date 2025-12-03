@@ -25,15 +25,22 @@
                 </div>
             </td>
         </tr>
-        <tr>
-            <td>Department ID:</td>
-            <td>
-                <input type="number" name="departmentId" />
-                <div th:if="${departmentError != null}" style="color:red;">
-                    <span th:text="${departmentError}"></span>
-                </div>
-            </td>
-        </tr>
+		<tr>
+		    <td>Department:</td>
+		    <td>
+		        <select name="departmentId">
+		            <option th:each="dept : ${departments}"
+		                    th:value="${dept.idDepartment}"
+		                    th:text="${dept.title}">
+		            </option>
+		        </select>
+
+		        <div th:if="${departmentError != null}" style="color:red;">
+		            <span th:text="${departmentError}"></span>
+		        </div>
+		    </td>
+		</tr>
+
         <tr>
             <td colspan="2">
                 <button type="submit">Create</button>
