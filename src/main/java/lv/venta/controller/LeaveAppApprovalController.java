@@ -1,7 +1,10 @@
 package lv.venta.controller;
 
 import jakarta.validation.Valid;
+import lv.venta.model.Employee;
+import lv.venta.model.LeaveApplication;
 import lv.venta.model.LeaveApplicationApproval;
+import lv.venta.model.ProjectEmployee;
 import lv.venta.service.ILeaveAppApprovalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -12,6 +15,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -30,7 +34,7 @@ public class LeaveAppApprovalController {
             model.addAttribute("allLeaveAppApprovals", allLeaveAppApprovals);
             return "show-all-leave-app-approvals-page";
         } catch (Exception e) {
-            model.addAttribute("showAllError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -42,7 +46,7 @@ public class LeaveAppApprovalController {
             model.addAttribute("oneLeaveAppApproval", leaveApplicationApproval);
             return "show-one-leave-app-approval-page";
         } catch (Exception e) {
-            model.addAttribute("showOneError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -54,7 +58,7 @@ public class LeaveAppApprovalController {
             model.addAttribute("allLeaveAppApprovals", leaveAppApprovalService.retrieveAll());
             return "show-all-leave-app-approvals-page";
         } catch (Exception e) {
-            model.addAttribute("deleteError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -69,20 +73,19 @@ public class LeaveAppApprovalController {
     @PostMapping("/create")
     public String postControllerCreateLeaveAppApproval(@Valid LeaveApplicationApproval leaveApplicationApproval,
                                                        BindingResult result, Model model) {
-        if (leaveApplicationApproval == null) {
-            model.addAttribute("createLeaveAppApprovalError", "Nav iegūts aizpildītais iesnieguma apstiprinājums.");
-            return error;
-        }
+        leaveApplicationApproval.setApprovalDate(LocalDate.now());
         if (result.hasErrors()) {
+            model.addAttribute("createLeaveAppApproval", leaveApplicationApproval);
+            System.out.println(result.getAllErrors());
             return "create-leave-app-approval-page";
         } else {
             try {
                 leaveAppApprovalService.create(leaveApplicationApproval.getApprovalDate(),
                         leaveApplicationApproval.isApproved(), leaveApplicationApproval.getApprover(),
                         leaveApplicationApproval.getLeaveApplication(), leaveApplicationApproval.getProjectEmployee());
-                return "redirect:application/approval/show/all";
+                return "redirect:/application/approval/show/all";
             } catch (Exception e) {
-                model.addAttribute("createLeaveAppApprovalError", e.getMessage());
+                model.addAttribute("error", e.getMessage());
                 return error;
             }
         }
@@ -97,7 +100,7 @@ public class LeaveAppApprovalController {
             model.addAttribute("updatedLeaveApplicationApproval", leaveApplicationApproval);
             return "update-leave-app-approval-page";
         } catch (Exception e) {
-            model.addAttribute("updatedLeaveAppApprovalError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -107,7 +110,7 @@ public class LeaveAppApprovalController {
                                                            BindingResult result, @PathVariable(name = "id") int id,
                                                            Model model) {
         if (leaveApplicationApproval == null) {
-            model.addAttribute("updatedLeaveAppApprovalError", "Nav iegūts aizpildītais iesnieguma apstiprinājums.");
+            model.addAttribute("error", "Nav iegūts aizpildītais iesnieguma apstiprinājums.");
             return error;
         }
         if (result.hasErrors()) {
@@ -119,16 +122,16 @@ public class LeaveAppApprovalController {
                 model.addAttribute("updatedLeaveAppApproval", leaveApplicationApproval);
                 return "update-leave-app-approval-page";
             } catch (Exception e) {
-                model.addAttribute("updatedLeaveAppApprovalError", e.getMessage());
+                model.addAttribute("error", e.getMessage());
                 return error;
             }
         } else {
             try {
                 leaveAppApprovalService.updateById(id, leaveApplicationApproval.isApproved(),
                         leaveApplicationApproval.getApprover());
-                return "redirect:/application/approval/show/" + id;
+                return "redirect:/application/approval/show/all";
             } catch (Exception e) {
-                model.addAttribute("updateLeaveApplicationError", e.getMessage());
+                model.addAttribute("error", e.getMessage());
                 return error;
             }
         }
