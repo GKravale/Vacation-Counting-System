@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -30,7 +31,7 @@ public class SBLeaveAppApprovalController {
             model.addAttribute("allSBLeaveAppApprovals", allSBLeaveAppApprovals);
             return "show-all-sb-leave-app-approvals-page";
         } catch (Exception e) {
-            model.addAttribute("showAllError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -42,7 +43,7 @@ public class SBLeaveAppApprovalController {
             model.addAttribute("oneSBLeaveAppApproval", sBLeaveApplicationApproval);
             return "show-one-sb-leave-app-approval-page";
         } catch (Exception e) {
-            model.addAttribute("showOneError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -54,7 +55,7 @@ public class SBLeaveAppApprovalController {
             model.addAttribute("allSBLeaveAppApprovals", sBLeaveAppApprovalService.retrieveAll());
             return "show-all-sb-leave-app-approvals-page";
         } catch (Exception e) {
-            model.addAttribute("deleteError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -69,11 +70,10 @@ public class SBLeaveAppApprovalController {
     @PostMapping("/create")
     public String postControllerCreateSBLeaveAppApproval(@Valid SBLeaveApplicationApproval sBLeaveApplicationApproval
             , BindingResult result, Model model) {
-        if (sBLeaveApplicationApproval == null) {
-            model.addAttribute("createSBLeaveAppApprovalError", "Nav iegūts aizpildītais iesnieguma apstiprinājums.");
-            return error;
-        }
+        sBLeaveApplicationApproval.setApprovalDate(LocalDate.now());
         if (result.hasErrors()) {
+            model.addAttribute("createSBLeaveAppApproval", sBLeaveApplicationApproval);
+            System.out.println(result.getAllErrors());
             return "create-sb-leave-app-approval-page";
         } else {
             try {
@@ -81,9 +81,9 @@ public class SBLeaveAppApprovalController {
                         sBLeaveApplicationApproval.isApproved(), sBLeaveApplicationApproval.getApprover(),
                         sBLeaveApplicationApproval.getLeaveApplication(),
                         sBLeaveApplicationApproval.getScienceBaseElection());
-                return "redirect:sciencebase/application/approval/show/all";
+                return "redirect:/sciencebase/application/approval/show/all";
             } catch (Exception e) {
-                model.addAttribute("createLeaveAppApprovalError", e.getMessage());
+                model.addAttribute("error", e.getMessage());
                 return error;
             }
         }
@@ -98,7 +98,7 @@ public class SBLeaveAppApprovalController {
             model.addAttribute("updatedSBLeaveApplicationApproval", sBLeaveApplicationApproval);
             return "update-sb-leave-app-approval-page";
         } catch (Exception e) {
-            model.addAttribute("updatedSBLeaveAppApprovalError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -106,7 +106,7 @@ public class SBLeaveAppApprovalController {
     @PostMapping("/update/{id}")
     public String postControllerUpdateSBLeaveAppApprovalById(@Valid SBLeaveApplicationApproval sBLeaveApplicationApproval, BindingResult result, @PathVariable(name = "id") int id, Model model) {
         if (sBLeaveApplicationApproval == null) {
-            model.addAttribute("updatedSBLeaveAppApprovalError", "Nav iegūts aizpildītais iesnieguma apstiprinājums.");
+            model.addAttribute("error", "Nav iegūts aizpildītais iesnieguma apstiprinājums.");
             return error;
         }
         if (result.hasErrors()) {
@@ -118,16 +118,16 @@ public class SBLeaveAppApprovalController {
                 model.addAttribute("updatedLeaveAppApproval", sBLeaveApplicationApproval);
                 return "update-leave-app-approval-page";
             } catch (Exception e) {
-                model.addAttribute("updatedLeaveAppApprovalError", e.getMessage());
+                model.addAttribute("error", e.getMessage());
                 return error;
             }
         } else {
             try {
                 sBLeaveAppApprovalService.updateById(id, sBLeaveApplicationApproval.isApproved(),
                         sBLeaveApplicationApproval.getApprover());
-                return "redirect:/sciencebase/application/approval/show/" + id;
+                return "redirect:/sciencebase/application/approval/show/all";
             } catch (Exception e) {
-                model.addAttribute("updateLeaveApplicationError", e.getMessage());
+                model.addAttribute("error", e.getMessage());
                 return error;
             }
         }

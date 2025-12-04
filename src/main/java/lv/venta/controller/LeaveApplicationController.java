@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -30,7 +31,7 @@ public class LeaveApplicationController {
             model.addAttribute("allLeaveApplications", allLeaveApplications);
             return "show-all-leave-applications-page";
         } catch (Exception e) {
-            model.addAttribute("showAllError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
 
             return error;
         }
@@ -43,7 +44,7 @@ public class LeaveApplicationController {
             model.addAttribute("oneLeaveApplication", leaveApplication);
             return "show-one-leave-application-page";
         } catch (Exception e) {
-            model.addAttribute("showOneError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -55,7 +56,7 @@ public class LeaveApplicationController {
             model.addAttribute("allLeaveApplications", leaveApplicationService.retrieveAll());
             return "show-all-leave-applications-page";
         } catch (Exception e) {
-            model.addAttribute("deleteError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -70,20 +71,19 @@ public class LeaveApplicationController {
     @PostMapping("/create")
     public String postControllerCreateLeaveApplication(@Valid LeaveApplication leaveApplication, BindingResult result
             , Model model) {
-        if (leaveApplication == null) {
-            model.addAttribute("createLeaveApplicationError", "Nav iegūts aizpildītais iesniegums.");
-            return error;
-        }
+        leaveApplication.setApplicationDate(LocalDate.now());
         if (result.hasErrors()) {
+            model.addAttribute("createLeaveApplication", leaveApplication);
+            System.out.println(result.getAllErrors());
             return "create-leave-application-page";
         } else {
             try {
                 leaveApplicationService.create(leaveApplication.getLeaveStartDate(),
                         leaveApplication.getLeaveEndDate(), leaveApplication.getApplicationDate(),
                         leaveApplication.isApprovedByAll(), leaveApplication.getEmployee());
-                return "redirect:application/show/all";
+                return "redirect:/application/show/all";
             } catch (Exception e) {
-                model.addAttribute("createLeaveApplicationError", e.getMessage());
+                model.addAttribute("error", e.getMessage());
                 return error;
             }
         }
@@ -99,7 +99,7 @@ public class LeaveApplicationController {
             model.addAttribute("leaveApplication", leaveApplication);
             return "update-leave-application-page";
         } catch (Exception e) {
-            model.addAttribute("updateLeaveApplicationError", e.getMessage());
+            model.addAttribute("error", e.getMessage());
             return error;
         }
     }
@@ -109,7 +109,7 @@ public class LeaveApplicationController {
                                                           BindingResult result,
                                                     @PathVariable(name = "id") int id, Model model) {
         if (leaveApplication == null) {
-            model.addAttribute("updateLeaveApplicationError", "Nav iegūts aizpildītais iesniegums.");
+            model.addAttribute("error", "Nav iegūts aizpildītais iesniegums.");
             return error;
         }
         if (result.hasErrors()) {
@@ -122,16 +122,16 @@ public class LeaveApplicationController {
                 model.addAttribute("leaveApplication", leaveApplication);
                 return "update-leave-application-page";
             } catch (Exception e) {
-                model.addAttribute("updateLeaveApplicationError", e.getMessage());
+                model.addAttribute("error", e.getMessage());
                 return error;
             }
         } else {
             try {
                 leaveApplicationService.updateById(id, leaveApplication.getLeaveStartDate(),
                         leaveApplication.getLeaveEndDate());
-                return "redirect:/application/show/" + id;
+                return "redirect:/application/show/all";
             } catch (Exception e) {
-                model.addAttribute("updateLeaveApplicationError", e.getMessage());
+                model.addAttribute("error", e.getMessage());
                 return error;
             }
         }
