@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface IProjectLeaveOrderService {
-    void create(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
+    void create(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
                 LocalDate periodEndDate, ProjectEmployee projectEmployee) throws Exception;
 
     ProjectLeaveOrder retrieveById(int idProjectLeaveOrder) throws Exception;

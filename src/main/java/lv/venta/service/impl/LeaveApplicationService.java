@@ -24,10 +24,6 @@ public class LeaveApplicationService implements ILeaveApplicationService {
             throw new Exception("Ievades parametri nevar būt tukši.");
         }
 
-        if (leaveStartDate.isBefore(LocalDate.now()) || leaveEndDate.isBefore(LocalDate.now()) || applicationDate.isBefore(LocalDate.now())) {
-            throw new Exception("Datumi nevar būt pagātnē.");
-        }
-
         if (!leaveApplicationRepo.existsByLeaveStartDateAndLeaveEndDateAndEmployee(leaveStartDate, leaveEndDate,
                 employee)) {
             LeaveApplication newLeaveApplication = new LeaveApplication(leaveStartDate, leaveEndDate, applicationDate

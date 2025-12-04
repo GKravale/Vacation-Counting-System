@@ -26,10 +26,6 @@ public class SBLeaveAppApprovalService implements ISBLeaveAppApprovalService {
             throw new Exception("Ievades parametri nevar būt tukši.");
         }
 
-        if (approvalDate.isBefore(LocalDate.now())) {
-            throw new Exception("Datums nevar būt pagātnē.");
-        }
-
         if (!sBLeaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
             SBLeaveApplicationApproval newSBLeaveApplicationApproval = new SBLeaveApplicationApproval(approvalDate,
                     isApproved, approver, leaveApplication, scienceBaseElection);

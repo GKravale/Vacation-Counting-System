@@ -1,7 +1,10 @@
 package lv.venta.service.impl;
 
 import lv.venta.model.*;
+import lv.venta.repo.IEmployeeRepo;
 import lv.venta.repo.ILeaveApplicationApprovalRepo;
+import lv.venta.repo.ILeaveApplicationRepo;
+import lv.venta.repo.IProjectEmployee;
 import lv.venta.service.ILeaveAppApprovalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,16 +18,21 @@ public class LeaveAppApprovalService implements ILeaveAppApprovalService {
     @Autowired
     private ILeaveApplicationApprovalRepo leaveAppApprovalRepo;
 
+    @Autowired
+    private IEmployeeRepo employeeRepo;
+
+    @Autowired
+    private IProjectEmployee projectEmployeeRepo;
+
+    @Autowired
+    private ILeaveApplicationRepo leaveApplicationRepo;
+
     @Override
     public void create(LocalDate approvalDate, Boolean isApproved, Employee approver,
                        LeaveApplication leaveApplication, ProjectEmployee projectEmployee) throws Exception {
 
         if (approvalDate == null || approver == null || leaveApplication == null || isApproved == null || projectEmployee == null) {
             throw new Exception("Ievades parametri nevar būt tukši.");
-        }
-
-        if (approvalDate.isBefore(LocalDate.now())) {
-            throw new Exception("Datums nevar būt pagātnē.");
         }
 
         if (!leaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {

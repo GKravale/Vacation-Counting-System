@@ -3,7 +3,9 @@ package lv.venta.service.impl;
 import lv.venta.model.SBLeaveOrder;
 import lv.venta.model.ScienceBaseElection;
 import lv.venta.repo.ISBLeaveOrderRepo;
+import lv.venta.repo.IScienceBaseElectionRepo;
 import lv.venta.service.ISBLeaveOrderService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -12,20 +14,19 @@ import java.util.List;
 @Service
 public class SBLeaveOrderService implements ISBLeaveOrderService {
 
+    @Autowired
     private ISBLeaveOrderRepo sBLeaveOrderRepo;
 
+    @Autowired
+    private IScienceBaseElectionRepo scienceBaseElectionRepo;
+
     @Override
-    public void create(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
+    public void create(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
                        LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) throws Exception {
 
-        if (orderDate == null || periodStartDate == null || periodEndDate == null || scienceBaseElection == null || orderNr <= 0 || leaveDays < 3) {
+        if (orderDate == null || periodStartDate == null || periodEndDate == null || scienceBaseElection == null || orderNr == null || leaveDays < 3) {
 
             throw new Exception("Ievades parametri nav pareizi vai tie nevar būt tukši.");
-        }
-
-        if (orderDate.isBefore(LocalDate.now()) || periodStartDate.isBefore(LocalDate.now()) || periodEndDate.isBefore(LocalDate.now())) {
-
-            throw new Exception("Datumi nevar būt pagātnē.");
         }
 
         if (!sBLeaveOrderRepo.existsByOrderNr(orderNr)) {
@@ -77,8 +78,12 @@ public class SBLeaveOrderService implements ISBLeaveOrderService {
 
         SBLeaveOrder sBLeaveOrder = retrieveById(idSBLeaveOrder);
 
-        //TODO vai var izdzēst, ja ir piesaistīts zinatnes bazes ievelesanai? tas pats kas
-        // ProjectLeaveCalculationService
+        ScienceBaseElection scienceBaseElection = sBLeaveOrder.getScienceBaseElection();
+
+        if (scienceBaseElection != null && scienceBaseElectionRepo.existsById(scienceBaseElection.getIdScienceBaseElection())) {
+            throw new Exception("Atvaļinājuma rīkojumu nevar dzēst, jo tas ir piesaistīts esošam zinātnes bāzes darbiniekam" +
+                    ".");
+        }
 
         sBLeaveOrderRepo.delete(sBLeaveOrder);
     }

@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface ISBLeaveOrderService {
-    void create(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
+    void create(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
                 LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) throws Exception;
 
     SBLeaveOrder retrieveById(int idSBLeaveOrder) throws Exception;

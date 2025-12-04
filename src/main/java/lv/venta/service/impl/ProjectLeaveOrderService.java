@@ -2,6 +2,7 @@ package lv.venta.service.impl;
 
 import lv.venta.model.ProjectEmployee;
 import lv.venta.model.ProjectLeaveOrder;
+import lv.venta.repo.IProjectEmployee;
 import lv.venta.repo.IProjectLeaveOrderRepo;
 import lv.venta.service.IProjectLeaveOrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,21 +17,17 @@ public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
     @Autowired
     private IProjectLeaveOrderRepo projectLeaveOrderRepo;
 
+    @Autowired
+    private IProjectEmployee projectEmployeeRepo;
+
     @Override
-    public void create(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
+    public void create(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
                        LocalDate periodEndDate, ProjectEmployee projectEmployee) throws Exception {
 
         //TODO leaveDays nevajadzētu aprēķināt pēc datumiem un manuāli nemaz nevajadzētu ievadīt
-        // aprekinat starpibu
-// ja pietiek laiks, aprekinat pec gramatveza kalandera
-        if (orderDate == null || periodStartDate == null || periodEndDate == null || projectEmployee == null || orderNr <= 0 || leaveDays < 3) {
-
+        // aprekinat starpibu, ja pietiek laiks, aprekinat pec gramatveza kalendara
+        if (orderDate == null || periodStartDate == null || periodEndDate == null || projectEmployee == null || orderNr == null || leaveDays < 3) {
             throw new Exception("Ievades parametri nav pareizi vai tie nevar būt tukši.");
-        }
-
-        if (orderDate.isBefore(LocalDate.now()) || periodStartDate.isBefore(LocalDate.now()) || periodEndDate.isBefore(LocalDate.now())) {
-
-            throw new Exception("Datumi nevar būt pagātnē.");
         }
 
         if (!projectLeaveOrderRepo.existsByOrderNr(orderNr)) {
@@ -67,6 +64,7 @@ public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
 
         projectLeaveOrder.setPeriodStartDate(periodStartDate);
         projectLeaveOrder.setPeriodEndDate(periodEndDate);
+        projectLeaveOrder.setOrderDate(LocalDate.now());
 
         projectLeaveOrderRepo.save(projectLeaveOrder);
 
@@ -81,8 +79,13 @@ public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
 
         ProjectLeaveOrder projectLeaveOrder = retrieveById(idProjectLeaveOrder);
 
-        //TODO vai var izdzēst, ja ir piesaistīts darbiniekam? tas pats kas ProjectLeaveCalculationService
-// nevar
+        ProjectEmployee projectEmployee = projectLeaveOrder.getProjectEmployee();
+
+        if (projectEmployee != null && projectEmployeeRepo.existsById(projectEmployee.getIdProjectEmployee())) {
+            throw new Exception("Atvaļinājuma rīkojumu nevar dzēst, jo tas ir piesaistīts esošam projekta " +
+                    "darbiniekam" + ".");
+        }
+
         projectLeaveOrderRepo.delete(projectLeaveOrder);
     }
 
