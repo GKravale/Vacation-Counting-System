@@ -5,5 +5,5 @@ import lv.venta.model.ProjectLeaveOrder;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface IProjectLeaveOrderRepo extends JpaRepository<ProjectLeaveOrder, Integer> {
-    boolean existsByOrderNr(int orderNr);
+    boolean existsByOrderNr(String orderNr);
 }
