@@ -4,58 +4,41 @@
 <p>Jauns atvaļinājuma iesniegumu</p>
 
 <form action="#"
-      th:action="@{/Application/create}"
+      th:action="@{/application/create}"
       th:object="${createLeaveApplication}"
       method="post">
 
     <table>
-
         <tr>
             <td>Ievadi atvaļinājuma sākuma datumu:</td>
             <td>
                 <input type="date" th:field="*{leaveStartDate}"/>
             </td>
         </tr>
-
         <tr>
             <td>Ievadi atvaļinājuma beigu datumu:</td>
             <td>
                 <input type="date" th:field="*{leaveEndDate}"/>
             </td>
         </tr>
-
         <tr>
-            <td>Ievadi iesnieguma datumu:</td>
-            <td>
-                <input type="date" th:field="*{applicationDate}"/>
-            </td>
-        </tr>
-
-        <tr>
-            <td>Vai apstiprināts no visām pusem?</td>
+            <td>Vai apstiprināts no visām pusēm?</td>
             <td>
                 <input type="checkbox" th:field="*{approvedByAll}"/>
             </td>
         </tr>
-
         <tr>
             <td>Ievadi darbinieka ID:</td>
             <td>
-                <input type="number" th:field="*{employee}"/>
+                <input type="number" th:field="*{employee.idEmployee}"/>
             </td>
         </tr>
-
-
         <tr>
             <td>
                 <button type="submit">Saglabāt</button>
             </td>
         </tr>
-
     </table>
-
 </form>
-
 </body>
-
 </html>

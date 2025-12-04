@@ -1,0 +1,59 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Jauns rīkojums</p>
+
+<form action="#"
+      th:action="@{/project/order/create}"
+      th:object="${createProjectLeaveOrder}"
+      method="post">
+
+    <table>
+
+        <tr>
+            <td>Ievadi rīkojuma Nr.:</td>
+            <td>
+                <input type="text" th:field="*{orderNr}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Ievadi atvaļinājuma dienas:</td>
+            <td>
+                <input type="number" th:field="*{leaveDays}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Ievadi perioda sākumu:</td>
+            <td>
+                <input type="date" th:field="*{periodStartDate}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Ievadi perioda beigas:</td>
+            <td>
+                <input type="date" th:field="*{periodEndDate}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Ievadi darbinieka ID:</td>
+            <td>
+                <input type="number" th:field="*{projectEmployee.idProjectEmployee}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <button type="submit">Saglabāt</button>
+            </td>
+        </tr>
+
+    </table>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Iesniegumu apstiprinājumi:</p>
+
+<table>
+    <tr>
+        <td>ID</td>
+        <td>Apstiprinājuma datums</td>
+        <td>Apstiprināts?</td>
+        <td>Apstiprinātājs</td>
+        <td>Iesniegums</td>
+        <td>Darbinieks</td>
+    </tr>
+
+    <tr th:each="approval : ${allLeaveAppApprovals}">
+        <td th:text="${approval.idLeaveApplicationApproval}"></td>
+        <td th:text="${approval.approvalDate}"></td>
+        <td th:text="${approval.approved}"></td>
+        <td th:text="${approval.approver.idEmployee}"></td>
+        <td th:text="${approval.leaveApplication.idLeaveApplication}"></td>
+        <td th:text="${approval.projectEmployee.idProjectEmployee}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

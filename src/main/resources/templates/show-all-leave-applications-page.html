@@ -1,10 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
+
 <body>
+<p>Atvaļinājuma iesniegumi:</p>
+
+<table>
+    <tr>
+        <td>ID</td>
+        <td>Sākuma datums</td>
+        <td>Beigu datums</td>
+        <td>Iesnieguma datums</td>
+        <td>Apstiprināts?</td>
+        <td>Darbinieks</td>
+    </tr>
+
+    <tr th:each="app : ${allLeaveApplications}">
+        <td th:text="${app.idLeaveApplication}"></td>
+        <td th:text="${app.leaveStartDate}"></td>
+        <td th:text="${app.leaveEndDate}"></td>
+        <td th:text="${app.applicationDate}"></td>
+        <td th:text="${app.approvedByAll}"></td>
+        <td th:text="${app.employee.idEmployee}"></td>
+    </tr>
+
+</table>
 
 </body>
+
 </html>

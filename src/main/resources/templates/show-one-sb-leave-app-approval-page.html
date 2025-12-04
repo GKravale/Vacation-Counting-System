@@ -1,0 +1,28 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Iesnieguma apstiprinājums zinātnes bāzei:</p>
+
+<table>
+    <tr>
+        <td>ID</td>
+        <td>Apstiprinājuma datums</td>
+        <td>Apstiprināts?</td>
+        <td>Apstiprinātājs</td>
+        <td>Iesniegums</td>
+        <td>Zinātnes bāzes ievēlēšana</td>
+    </tr>
+
+    <tr>
+        <td th:text="${oneSBLeaveAppApproval.idSBLeaveApplicationApproval}"></td>
+        <td th:text="${oneSBLeaveAppApproval.approvalDate}"></td>
+        <td th:text="${oneSBLeaveAppApproval.approved}"></td>
+        <td th:text="${oneSBLeaveAppApproval.approver}"></td>
+        <td th:text="${oneSBLeaveAppApproval.leaveApplication.idLeaveApplication}"></td>
+        <td th:text="${oneSBLeaveAppApproval.scienceBaseElection.idScienceBaseElection}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>
