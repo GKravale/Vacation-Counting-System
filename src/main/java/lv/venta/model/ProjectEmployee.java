@@ -23,7 +23,7 @@ public class ProjectEmployee {
 
     // PROJEKTS_DARBINIEKS
 
-	@Setter(value = AccessLevel.NONE)
+	// @Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_project_employee")
 	@GeneratedValue(strategy = GenerationType.AUTO)

@@ -16,7 +16,7 @@ public class SBLeaveOrder {
 
     // ATVAĻINĀJUMA_RĪKOJUMI_ZIN_BĀZEI
 
-    @Setter(value = AccessLevel.NONE)
+    // @Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_science_base_leave_order")
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -27,7 +27,7 @@ public class SBLeaveOrder {
     @Column(name = "order_nr")
     private String orderNr;
 
-    @NotNull
+    // @NotNull
     @Column(name = "order_date")
     private LocalDate orderDate;
 

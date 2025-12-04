@@ -16,7 +16,7 @@ public class ProjectLeaveOrder {
 
     // ATVAĻINĀJUMU_RĪKOJUMS_PROJEKTIEM
 
-    @Setter(value = AccessLevel.NONE)
+    // @Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_project_leave_order")
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -27,7 +27,7 @@ public class ProjectLeaveOrder {
     @Column(name = "order_nr")
     private String orderNr;
 
-    @NotNull
+    // @NotNull
     @Column(name = "order_date")
     private LocalDate orderDate;
 

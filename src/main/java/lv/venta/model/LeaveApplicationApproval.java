@@ -16,13 +16,13 @@ public class LeaveApplicationApproval {
 
     // IESNIEGUMA_SASKAŅOJUMS
 
-    @Setter(value = AccessLevel.NONE)
+    //@Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_leave_application_approval")
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int idLeaveApplicationApproval;
 
-    @NotNull
+    // @NotNull
     @Column(name = "approval_date")
     private LocalDate approvalDate;
 

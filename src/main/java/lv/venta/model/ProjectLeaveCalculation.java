@@ -13,7 +13,7 @@ import lombok.*;
 @Table(name = "project_leave_calculation")
 public class ProjectLeaveCalculation {
 
-    @Setter(value = AccessLevel.NONE)
+    // @Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_project_leave_calculation")
     @GeneratedValue(strategy = GenerationType.AUTO)

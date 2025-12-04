@@ -17,7 +17,7 @@ public class LeaveApplication {
 
     // ATVAĻINĀJUMA_IESNIEGUMS
 
-    @Setter(value = AccessLevel.NONE)
+    //@Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_leave_application")
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -31,7 +31,7 @@ public class LeaveApplication {
     @Column(name = "leave_end_date")
     private LocalDate leaveEndDate;
 
-    @NotNull
+    // @NotNull
     @Column(name = "application_date")
     private LocalDate applicationDate;
 
