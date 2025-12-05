@@ -1,37 +1,80 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <h2>Update Science Base</h2>
+<p>Edit the science base information:</p>
 
-<form th:action="@{/scienceBase/CRUD/update/{id}(id=${scienceBase.idScienceBase})}" 
-      method="post" th:object="${scienceBase}">
+<form th:action="@{|/scienceBase/CRUD/update/${scienceBase.idScienceBase}|}"
+      th:object="${scienceBase}"
+      method="post">
 
-    <label>Position Title:</label>
-    <input type="text" th:field="*{positionTitle}" />
-    <div th:if="${#fields.hasErrors('positionTitle')}" style="color:red;">
-        <span th:errors="*{positionTitle}"></span>
-    </div>
-    <br><br>
+    <table border="1" cellpadding="5">
 
-    <label>Structural Unit:</label>
-    <select th:field="*{structuralUnit}">
-        <option th:each="unit : ${structuralUnits}" th:value="${unit.idStructuralUnit}" 
-                th:text="${unit.title}" 
-                th:selected="${unit.idStructuralUnit == scienceBase.structuralUnit.idStructuralUnit}"></option>
-    </select>
-    <br><br>
+        <input type="hidden" th:field="*{idScienceBase}" />
 
-    <label>Approver:</label>
-    <select th:field="*{approver}">
-        <option th:each="emp : ${employees}" th:value="${emp.idEmployee}" 
-                th:text="${emp.name + ' ' + emp.surname}" 
-                th:selected="${emp.idEmployee == scienceBase.approver.idEmployee}"></option>
-    </select>
-    <br><br>
+        <tr>
+            <td>Position Title:</td>
+            <td>
+                <input type="text" th:field="*{positionTitle}" />
+                <div th:if="${#fields.hasErrors('positionTitle')}"
+                     th:errors="*{positionTitle}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
 
-    <button type="submit">Update</button>
-    <a th:href="@{/scienceBase/CRUD/all}">Cancel</a>
+        <tr>
+            <td>Structural Unit:</td>
+            <td>
+                <select th:field="*{structuralUnit}">
+
+                    <option th:each="unit : ${structuralUnits}"
+                            th:value="${unit.idStructuralUnit}"
+                            th:text="${unit.title}"
+                            th:selected="${scienceBase.structuralUnit != null 
+                                          && unit.idStructuralUnit == scienceBase.structuralUnit.idStructuralUnit}">
+                    </option>
+                </select>
+
+                <div th:if="${structuralUnitError != null}"
+                     th:text="${structuralUnitError}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Approver:</td>
+            <td>
+                <select th:field="*{approver}">
+
+                    <option th:each="emp : ${employees}"
+                            th:value="${emp.idEmployee}"
+                            th:text="${emp.name + ' ' + emp.surname}"
+                            th:selected="${scienceBase.approver != null 
+                                          && emp.idEmployee == scienceBase.approver.idEmployee}">
+                    </option>
+                </select>
+
+                <div th:if="${approverError != null}"
+                     th:text="${approverError}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+                <button type="submit">Update</button>
+            </td>
+        </tr>
+
+    </table>
 </form>
+
+<br>
+<a th:href="@{/scienceBase/CRUD/all}">Back to All Science Bases</a>
 
 </body>
 </html>

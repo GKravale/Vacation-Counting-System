@@ -118,6 +118,7 @@ public class ScienceBaseCRUDController {
 			@PathVariable("id") int id, Model model) {
 		if (result.hasErrors()) {
 			try {
+				scienceBase.setIdScienceBase(id);
 				model.addAttribute("employees", employeeService.retrieveAll());
 				model.addAttribute("structuralUnits", structuralUnitService.retrieveAll());
 			} catch (Exception e) {

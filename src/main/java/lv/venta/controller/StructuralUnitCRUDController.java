@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -87,9 +88,11 @@ public class StructuralUnitCRUDController {
 	}
 
 	@PostMapping("/update/{id}")
-	public String postControllerUpdateStructuralUnit(@Valid StructuralUnit structuralUnit, BindingResult result,
+	public String postControllerUpdateStructuralUnit(@Valid @ModelAttribute("structuralUnit") StructuralUnit structuralUnit, BindingResult result,
 			@PathVariable("id") int id, Model model) {
 		if (result.hasErrors()) {
+			structuralUnit.setIdStructuralUnit(id);
+			model.addAttribute("structuralUnit", structuralUnit);
 			return "update-structural-unit-page";
 		}
 

@@ -29,7 +29,7 @@ import lombok.ToString;
 @Entity
 public class ScienceBase {
 	
-	@Setter(value = AccessLevel.NONE)
+	//@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_science_base")
 	@GeneratedValue(strategy = GenerationType.AUTO)

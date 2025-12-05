@@ -95,7 +95,6 @@ public class DepartmentCRUDController {
 		if (result.hasErrors()) {
 			department.setIdDepartment(id);
 			model.addAttribute("department", department);
-			//model.addAttribute("idDepartment", id);
 			return "update-department-page";
 		}
 

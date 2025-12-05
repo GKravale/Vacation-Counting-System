@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -90,9 +91,13 @@ public class EmployeeCRUDController {
 	}
 
 	@PostMapping("/update/{id}")
-	public String postControllerUpdateEmployee(@Valid Employee employee, BindingResult result, int departmentId,
-			@PathVariable("id") int id, Model model) {
+	public String postControllerUpdateEmployee(@Valid @ModelAttribute("employee") Employee employee, BindingResult result, int departmentId,
+			@PathVariable("id") int id, Model model) throws Exception {
 		if (result.hasErrors()) {
+			employee.setIdEmployee(id);
+			model.addAttribute("employee", employee);
+			model.addAttribute("departments", departmentService.retrieveAll());
+			model.addAttribute("selectedDepartmentId", departmentId);
             return "update-employee-page";
         }
 

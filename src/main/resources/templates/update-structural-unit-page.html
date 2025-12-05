@@ -7,13 +7,10 @@
       th:object="${structuralUnit}" 
       method="post">
 
-    <table>
-        <tr>
-            <th>ID:</th>
-            <td>
-                <input th:field="*{idStructuralUnit}" readonly="readonly" />
-            </td>
-        </tr>
+    <border="1" cellpadding="5">
+        
+         <input type="hidden" th:field="*{idStructuralUnit}" />
+           
 
         <tr>
             <th>Title:</th>
@@ -21,7 +18,7 @@
                 <input th:field="*{title}" />
             </td>
         </tr>
-    </table>
+    </border>
 
     <div th:if="${#fields.hasErrors('title')}" style="color:red;">
         <p th:errors="*{title}"></p>

@@ -31,9 +31,7 @@
 				</td>
 				<td>
 					<a th:href="@{/project/CRUD/all/{id}(id=${project.idProject})}">View</a> |
-					<a th:href="@{/project/CRUD/update/{id}/{leaveApproverId}(
-				                id=${project.idProject}, 
-				                leaveApproverId=${project.leaveApprover})}">Edit</a> |
+					<a th:href="@{|/project/CRUD/update/${id}/${leaveApproverId}|}">Edit</a> |
 					<a th:href="@{/project/CRUD/delete/{id}(id=${project.idProject})}">Delete</a>
 				</td>
 			</tr>

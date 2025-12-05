@@ -18,7 +18,7 @@ import lv.venta.service.ICRUDScienceBaseService;
 import lv.venta.service.ICRUDScienceBaseElectionService;
 
 @Controller
-@RequestMapping("scienceBaseElection/CRUD") //localhost:8081/scienceBaseElection/CRUD
+@RequestMapping("scienceBaseElection/CRUD") // localhost:8081/scienceBaseElection/CRUD
 public class ScienceBaseElectionCRUDController {
 
 	@Autowired
@@ -30,7 +30,7 @@ public class ScienceBaseElectionCRUDController {
 	@Autowired
 	private ICRUDScienceBaseService scienceBaseService;
 
-	@GetMapping("/create")//localhost:8081/scienceBaseElection/CRUD/create
+	@GetMapping("/create") // localhost:8081/scienceBaseElection/CRUD/create
 	public String getControllerCreateScienceBaseElection(Model model) {
 		ScienceBaseElection election = new ScienceBaseElection();
 		model.addAttribute("scienceBaseElection", election);
@@ -79,7 +79,7 @@ public class ScienceBaseElectionCRUDController {
 		}
 	}
 
-	@GetMapping("/all")//localhost:8081/scienceBaseElection/CRUD/all
+	@GetMapping("/all") // localhost:8081/scienceBaseElection/CRUD/all
 	public String getControllerGetAllScienceBaseElections(Model model) {
 		try {
 			ArrayList<ScienceBaseElection> all = electionService.retrieveAll();
@@ -92,7 +92,7 @@ public class ScienceBaseElectionCRUDController {
 		}
 	}
 
-	@GetMapping("/all/{id}")//localhost:8081/scienceBaseElection/CRUD/all/1
+	@GetMapping("/all/{id}") // localhost:8081/scienceBaseElection/CRUD/all/1
 	public String getControllerGetScienceBaseElectionById(@PathVariable("id") int id, Model model) {
 		try {
 			ScienceBaseElection found = electionService.retrieveById(id);
@@ -105,7 +105,7 @@ public class ScienceBaseElectionCRUDController {
 		}
 	}
 
-	@GetMapping("/update/{id}")//localhost:8081/scienceBaseElection/CRUD/update/1
+	@GetMapping("/update/{id}") // localhost:8081/scienceBaseElection/CRUD/update/1
 	public String getControllerUpdateScienceBaseElection(@PathVariable("id") int id, Model model) {
 		try {
 			ScienceBaseElection found = electionService.retrieveById(id);
@@ -113,6 +113,8 @@ public class ScienceBaseElectionCRUDController {
 			model.addAttribute("scienceBaseElection", found);
 			model.addAttribute("employees", employeeService.retrieveAll());
 			model.addAttribute("scienceBases", scienceBaseService.retrieveAll());
+			model.addAttribute("startDate", found.getStartDate().toString());
+			model.addAttribute("endDate", found.getEndDate().toString());
 
 			return "update-science-base-election-page";
 
@@ -130,6 +132,9 @@ public class ScienceBaseElectionCRUDController {
 			try {
 				model.addAttribute("employees", employeeService.retrieveAll());
 				model.addAttribute("scienceBases", scienceBaseService.retrieveAll());
+
+				model.addAttribute("startDate", scienceBaseElection.getStartDate().toString());
+				model.addAttribute("endDate", scienceBaseElection.getEndDate().toString());
 			} catch (Exception e) {
 				model.addAttribute("package", e.getMessage());
 				return "show-error-page";
@@ -150,7 +155,7 @@ public class ScienceBaseElectionCRUDController {
 		}
 	}
 
-	@GetMapping("/delete/{id}")//localhost:8081/scienceBaseElection/CRUD/delete/2
+	@GetMapping("/delete/{id}") // localhost:8081/scienceBaseElection/CRUD/delete/2
 	public String getControllerDeleteScienceBaseElection(@PathVariable("id") int id, Model model) {
 		try {
 			electionService.deleteById(id);

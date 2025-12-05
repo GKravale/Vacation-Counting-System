@@ -32,7 +32,7 @@ public class Employee {
 
     // DARBINIEKS
 	
-	@Setter(value = AccessLevel.NONE)
+	//@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_employee")
 	@GeneratedValue(strategy = GenerationType.AUTO)

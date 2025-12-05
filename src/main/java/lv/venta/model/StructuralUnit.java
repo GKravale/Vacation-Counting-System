@@ -27,7 +27,7 @@ import lombok.ToString;
 @Entity
 public class StructuralUnit {
 
-	@Setter(value = AccessLevel.NONE)
+	//@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_structural_unit")
 	@GeneratedValue(strategy = GenerationType.AUTO)

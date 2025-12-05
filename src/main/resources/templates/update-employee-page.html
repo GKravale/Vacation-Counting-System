@@ -1,36 +1,73 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <h2>Update Employee</h2>
+<p>Edit the employee information:</p>
 
-<form th:action="@{/employee/CRUD/update/{id}(id=${employee.idEmployee})}"
-      method="post" th:object="${employee}">
+<form th:action="@{|/employee/CRUD/update/${employee.idEmployee}|}"
+      th:object="${employee}"
+      method="post">
 
-    <label>Name:</label>
-    <input type="text" th:field="*{name}" />
-    <div th:if="${#fields.hasErrors('name')}" style="color:red;">
-        <span th:errors="*{name}"></span>
-    </div>
-    <br><br>
+    <table border="1" cellpadding="5">
 
-    <label>Surname:</label>
-    <input type="text" th:field="*{surname}" />
-    <div th:if="${#fields.hasErrors('surname')}" style="color:red;">
-        <span th:errors="*{surname}"></span>
-    </div>
-    <br><br>
+        <input type="hidden" th:field="*{idEmployee}" />
 
-	<label>Department ID:</label>
-	<input type="number" name="departmentId"
-	       th:value="${employee.department != null ? employee.department.idDepartment : ''}" />
+        <tr>
+            <td>Name:</td>
+            <td>
+                <input type="text" th:field="*{name}" />
+                <div th:if="${#fields.hasErrors('name')}"
+                     th:errors="*{name}"
+                     style="color:red">
+                </div>
+            </td>
+        </tr>
 
-	<div th:if="${departmentError != null}" style="color:red;">
-	    <span th:text="${departmentError}"></span>
-	</div>
-	<br><br>
+        <tr>
+            <td>Surname:</td>
+            <td>
+                <input type="text" th:field="*{surname}" />
+                <div th:if="${#fields.hasErrors('surname')}"
+                     th:errors="*{surname}"
+                     style="color:red">
+                </div>
+            </td>
+        </tr>
 
-    <button type="submit">Update</button>
+        <tr>
+            <td>Department:</td>
+            <td>
+				<select name="departmentId">
+
+				    <option th:each="dep : ${departments}"
+				            th:value="${dep.idDepartment}"
+				            th:text="${dep.title}"
+				            th:selected="${selectedDepartmentId != null 
+				                          ? dep.idDepartment == selectedDepartmentId
+				                          : (employee.department != null 
+				                             && dep.idDepartment == employee.department.idDepartment)}">
+				    </option>
+				</select>
+
+                <div th:if="${departmentError != null}"
+                     th:text="${departmentError}"
+                     style="color:red">
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+                <button type="submit">Update</button>
+            </td>
+        </tr>
+
+    </table>
 </form>
+
+<br>
+<a th:href="@{/employee/CRUD/all}">Back to All Employees</a>
 
 </body>
 </html>

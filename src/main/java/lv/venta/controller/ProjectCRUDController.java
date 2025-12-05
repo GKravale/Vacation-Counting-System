@@ -101,6 +101,8 @@ public class ProjectCRUDController {
             Project foundProject = projectService.retrieveById(id);
             model.addAttribute("project", foundProject);
             model.addAttribute("employees", employeeService.retrieveAll());
+            model.addAttribute("startDate", foundProject.getStartDate().toString());
+            model.addAttribute("endDate", foundProject.getEndDate().toString());
             return "update-project-page";
         } catch (Exception e) {
             model.addAttribute("package", e.getMessage());
@@ -119,7 +121,12 @@ public class ProjectCRUDController {
     	System.out.println(project);
     	
         if (result.hasErrors()) {
+        	project.setIdProject(id);
+        	model.addAttribute("project", project);
             model.addAttribute("employees", employeeService.retrieveAll());
+
+            model.addAttribute("startDate", project.getStartDate().toString());
+            model.addAttribute("endDate", project.getEndDate().toString());
             return "update-project-page";
         }
 

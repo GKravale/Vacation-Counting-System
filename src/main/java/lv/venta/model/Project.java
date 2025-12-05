@@ -20,7 +20,7 @@ import lombok.ToString;
 @Entity
 public class Project {
 	
-	@Setter(value = AccessLevel.NONE)
+	//@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_project")
 	@GeneratedValue(strategy = GenerationType.AUTO)

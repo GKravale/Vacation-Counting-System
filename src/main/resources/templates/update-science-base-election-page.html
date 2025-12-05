@@ -1,45 +1,99 @@
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 
 <h2>Update Science Base Election</h2>
+<p>Edit the science base election information:</p>
 
-<form th:action="@{/scienceBaseElection/CRUD/update/{id}(id=${scienceBaseElection.idScienceBaseElection})}" 
-      method="post" th:object="${scienceBaseElection}">
+<form th:action="@{|/scienceBaseElection/CRUD/update/${scienceBaseElection.idScienceBaseElection}|}"
+      th:object="${scienceBaseElection}"
+      method="post">
 
-    <label>Science Base:</label>
-    <select th:field="*{scienceBase}">
-        <option th:each="sb : ${scienceBases}" th:value="${sb.idScienceBase}" 
-                th:text="${sb.positionTitle}" 
-                th:selected="${sb.idScienceBase == scienceBaseElection.scienceBase.idScienceBase}"></option>
-    </select>
-    <br><br>
+    <table border="1" cellpadding="5">
 
-    <label>Employee:</label>
-    <select th:field="*{employee}">
-        <option th:each="emp : ${employees}" th:value="${emp.idEmployee}" 
-                th:text="${emp.name + ' ' + emp.surname}" 
-                th:selected="${emp.idEmployee == scienceBaseElection.employee.idEmployee}"></option>
-    </select>
-    <br><br>
+        <!-- Hidden ID -->
+        <input type="hidden" th:field="*{idScienceBaseElection}" />
 
-    <label>Start Date:</label>
-    <input type="date" th:field="*{startDate}" />
-    <div th:if="${#fields.hasErrors('startDate')}" style="color:red;">
-        <span th:errors="*{startDate}"></span>
-    </div>
-    <br><br>
+        <!-- Science Base Dropdown -->
+        <tr>
+            <td>Science Base:</td>
+            <td>
+                <select th:field="*{scienceBase}">
+                    <option value="">-- Select Science Base --</option>
 
-    <!-- END DATE -->
-    <label>End Date:</label>
-    <input type="date" th:field="*{endDate}" />
-    <div th:if="${#fields.hasErrors('endDate')}" style="color:red;">
-        <span th:errors="*{endDate}"></span>
-    </div>
-    <br><br>
+                    <option th:each="sb : ${scienceBases}"
+                            th:value="${sb.idScienceBase}"
+                            th:text="${sb.positionTitle}"
+                            th:selected="${scienceBaseElection.scienceBase != null
+                                          && sb.idScienceBase == scienceBaseElection.scienceBase.idScienceBase}">
+                    </option>
+                </select>
 
-    <button type="submit">Update</button>
-    <a th:href="@{/scienceBaseElection/CRUD/all}">Cancel</a>
+                <div th:if="${scienceBaseError != null}"
+                     th:text="${scienceBaseError}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <!-- Employee Dropdown -->
+        <tr>
+            <td>Employee:</td>
+            <td>
+                <select th:field="*{employee}">
+                    <option value="">-- Select Employee --</option>
+
+                    <option th:each="emp : ${employees}"
+                            th:value="${emp.idEmployee}"
+                            th:text="${emp.name + ' ' + emp.surname}"
+                            th:selected="${scienceBaseElection.employee != null
+                                          && emp.idEmployee == scienceBaseElection.employee.idEmployee}">
+                    </option>
+                </select>
+
+                <div th:if="${employeeError != null}"
+                     th:text="${employeeError}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <!-- Start Date -->
+        <tr>
+            <td>Start Date:</td>
+            <td>
+			<input type="date" class="form-control" name="startDate" th:value="${startDate}" />
+                <div th:if="${#fields.hasErrors('startDate')}"
+                     th:errors="*{startDate}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <!-- End Date -->
+        <tr>
+            <td>End Date:</td>
+            <td>
+			<input type="date" class="form-control" name="endDate" th:value="${endDate}" />
+                <div th:if="${#fields.hasErrors('endDate')}"
+                     th:errors="*{endDate}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <!-- Submit -->
+        <tr>
+            <td colspan="2">
+                <button type="submit">Update</button>
+            </td>
+        </tr>
+
+    </table>
 </form>
+
+<br>
+<a th:href="@{/scienceBaseElection/CRUD/all}">Back to All Science Base Elections</a>
 
 </body>
 </html>
