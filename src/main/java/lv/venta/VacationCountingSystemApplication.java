@@ -1,7 +1,6 @@
 package lv.venta;
 
 import java.time.LocalDate;
-import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -43,8 +42,8 @@ public class VacationCountingSystemApplication {
 
 			@Override
 			public void run(String... args) throws Exception {
-				Department d1 = new Department("Astronomu");
-				Department d2 = new Department("Tehniskais Dienests");
+				Department d1 = new Department("Astronomu", false);
+				Department d2 = new Department("Tehniskais Dienests", false);
 				departmentRepo.save(d1);
 				departmentRepo.save(d2);
 				
@@ -73,8 +72,8 @@ public class VacationCountingSystemApplication {
 				scienceBaseElectionRepo.save(sBE1);
 				scienceBaseElectionRepo.save(sBE2);
 				
-				ProjectEmployee pE1 = new ProjectEmployee("Pētniece", LocalDate.now(), LocalDate.now());
-				ProjectEmployee pE2 = new ProjectEmployee("Analītiķis", LocalDate.now(), LocalDate.now());
+				ProjectEmployee pE1 = new ProjectEmployee(e1, p1, "Pētniece", LocalDate.now(), LocalDate.now());
+				ProjectEmployee pE2 = new ProjectEmployee(e2, p2, "Analītiķis", LocalDate.now(), LocalDate.now());
 				projectEmployeeRepo.save(pE1);
 				projectEmployeeRepo.save(pE2);
 				

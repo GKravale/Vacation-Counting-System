@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Project Employee Details</title>
+</head>
 <body>
 
 <h2>Project Employee Details</h2>
@@ -12,6 +15,14 @@
     <tr>
         <th>Position</th>
         <td th:text="${projectEmployee.position}"></td>
+    </tr>
+    <tr>
+        <th>Employee</th>
+        <td th:text="${projectEmployee.employee.name + ' ' + projectEmployee.employee.surname}"></td>
+    </tr>
+    <tr>
+        <th>Project</th>
+        <td th:text="${projectEmployee.project.title}"></td>
     </tr>
     <tr>
         <th>Start Date</th>

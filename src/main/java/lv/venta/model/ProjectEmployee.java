@@ -30,15 +30,13 @@ public class ProjectEmployee {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private int idProjectEmployee;
 
-	//@ManyToOne
-	@OneToMany(mappedBy = "projectEmployee")
-	@ToString.Exclude
-	private Collection<Employee> employee;
+	@ManyToOne
+	@JoinColumn(name = "id_employee")
+	private Employee employee;
 
-	//@ManyToOne
-	@OneToMany(mappedBy = "projectEmployees")
-	@ToString.Exclude
-	private Collection<Project> project;
+	@ManyToOne
+	@JoinColumn(name = "id_project")
+	private Project project;
 
 	@NotNull
 	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅ]{1}[a-zēūīļķģšāžčņ ]+")
@@ -60,7 +58,9 @@ public class ProjectEmployee {
 	@OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
 	private List<LeaveApplicationApproval> leaveApplicationApprovalList;
 
-	public ProjectEmployee(String position, LocalDate startDate, LocalDate endDate) {
+	public ProjectEmployee(Employee employee, Project project, String position, LocalDate startDate, LocalDate endDate) {
+		setEmployee(employee);
+		setProject(project);
 		setPosition(position);
 		setStartDate(startDate);
 		setEndDate(endDate);

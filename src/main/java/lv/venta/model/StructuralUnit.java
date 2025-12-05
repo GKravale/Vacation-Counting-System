@@ -39,7 +39,7 @@ public class StructuralUnit {
 	@Column(name = "Title")
 	private String title;
 
-	@OneToMany(mappedBy = "structuralUnit", cascade = CascadeType.REMOVE)
+	@OneToMany(mappedBy = "structuralUnit")
 	@ToString.Exclude
 	private Collection<ScienceBase> scienceBase;
 

@@ -11,6 +11,8 @@
         <tr>
             <th>ID</th>
             <th>Position</th>
+			<th>Employee</th>
+			<th>Project</th>
             <th>Start Date</th>
             <th>End Date</th>
             <th>Actions</th>
@@ -20,6 +22,8 @@
         <tr th:each="pe : ${projectEmployees}">
             <td th:text="${pe.idProjectEmployee}"></td>
             <td th:text="${pe.position}"></td>
+			<td th:text="${pe.employee.name + ' ' + pe.employee.surname}"></td>
+			<td th:text="${pe.project.title}"></td>
             <td th:text="${pe.startDate}"></td>
             <td th:text="${pe.endDate}"></td>
 

@@ -16,6 +16,6 @@ public interface ICRUDDepartmentService {
 	
 	public abstract void updateById(int id, String title) throws Exception;
 	
-	public abstract void deleteById(int id) throws Exception;
+	public abstract void deleteById(int id, boolean deleted) throws Exception;
 	
 }

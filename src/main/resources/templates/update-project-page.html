@@ -5,7 +5,7 @@
 <h2>Update Project</h2>
 <p>Edit the project information:</p>
 
-<form th:action="@{|/project/CRUD/update/${id}/${leaveApproverId}|}"
+<form th:action="@{/project/CRUD/update/{id}(id=${project.idProject})}"
       th:object="${project}"
       method="post">
 
@@ -38,7 +38,7 @@
         <tr>
             <td>Start Date:</td>
             <td>
-				<input type="date" class="form-control" name="startDate" th:value="${startDate}" />
+                <input type="date" class="form-control" name="startDate" th:value="${startDate}" />
                 <div th:if="${#fields.hasErrors('startDate')}"
                      th:errors="*{startDate}"
                      style="color:red;">
@@ -61,7 +61,6 @@
             <td>Leave Approver:</td>
             <td>
                 <select th:field="*{leaveApprover.idEmployee}">
-
                     <option th:each="emp : ${employees}"
                             th:value="${emp.idEmployee}"
                             th:text="${emp.name + ' ' + emp.surname}"

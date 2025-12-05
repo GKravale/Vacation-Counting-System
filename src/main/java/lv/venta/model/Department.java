@@ -40,13 +40,17 @@ public class Department {
 	@Size(min = 3, max = 30)
 	@Column(name = "title")
 	private String title;
+	
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
 
-	@OneToMany(mappedBy = "department", cascade = CascadeType.REMOVE)
+	@OneToMany(mappedBy = "department")
 	@ToString.Exclude
 	private Collection<Employee> employees;
 
-	public Department(String title) {
+	public Department(String title, boolean deleted) {
 		setTitle(title);
+		setDeleted(deleted);
 	}
 	
 	

@@ -54,13 +54,13 @@ public class Employee {
     @JoinColumn(name = "id_department")
     private Department department;
 	
-	@OneToMany(mappedBy = "leaveApprover", cascade = CascadeType.REMOVE)
+	@OneToMany(mappedBy = "leaveApprover")
 	@ToString.Exclude
 	private Collection<Project> projects;
 	
-	@ManyToOne
-    @JoinColumn(name = "id_project_employee")
-    private ProjectEmployee projectEmployee;
+	@OneToMany(mappedBy = "employee")
+	@ToString.Exclude
+    private Collection<ProjectEmployee> projectEmployee;
 
 
     @OneToMany(mappedBy = "employee")
@@ -75,11 +75,11 @@ public class Employee {
     @ToString.Exclude
     private List<SBLeaveApplicationApproval> sbLeaveApplicationApprovalList;
     
-    @OneToMany(mappedBy = "approver", cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "approver")
     @ToString.Exclude
     private Collection<ScienceBase> scienceBase;
     
-    @OneToMany(mappedBy = "employee", cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "employee")
     @ToString.Exclude
     private Collection<ScienceBaseElection> scienceBaseElection;
 
@@ -87,7 +87,6 @@ public class Employee {
 		setName(name);
 		setSurname(surname);
 		setDepartment(department);
-		setProjectEmployee(projectEmployee);
 	}
 	
 	

@@ -26,17 +26,17 @@ public class ICRUDDepartmentServiceImpl implements ICRUDDepartmentService {
 			throw new Exception("A department with this title already exists.");
 		}
 
-		Department newDepartment = new Department(title);
+		Department newDepartment = new Department(title, false);
 		departmentRepo.save(newDepartment);
 	}
 
 	@Override
 	public ArrayList<Department> retrieveAll() throws Exception {
-		ArrayList<Department> departments = new ArrayList<>(departmentRepo.findAll());
-		if (departments.isEmpty()) {
-			throw new Exception("No departments found");
-		}
-		return departments;
+	    ArrayList<Department> departments = new ArrayList<>(departmentRepo.findByDeletedFalse());
+	    if (departments.isEmpty()) {
+	        throw new Exception("No departments found");
+	    }
+	    return departments;
 	}
 
 	@Override
@@ -63,7 +63,7 @@ public class ICRUDDepartmentServiceImpl implements ICRUDDepartmentService {
 	}
 
 	@Override
-	public void deleteById(int id) throws Exception {
+	public void deleteById(int id, boolean deleted) throws Exception {
 		if (id < 0 || !departmentRepo.existsById(id)) {
 			throw new Exception("Department with given id does not exist");
 		}
@@ -73,7 +73,9 @@ public class ICRUDDepartmentServiceImpl implements ICRUDDepartmentService {
 				emp.setDepartment(null);
 			}
 		}
-		departmentRepo.delete(department);
+		
+		department.setDeleted(true);
+	    departmentRepo.save(department);
 
 	}
 

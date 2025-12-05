@@ -95,47 +95,38 @@ public class ProjectCRUDController {
     }
 
 
-    @GetMapping("/update/{id}/{leaveApproverId}")//localhost:8081/project/CRUD/update/1/1
-    public String getControllerUpdateProjectById(@PathVariable("id") int id, @PathVariable("leaveApproverId") int leaveApproverId, Model model) {
-        try {
-            Project foundProject = projectService.retrieveById(id);
-            model.addAttribute("project", foundProject);
-            model.addAttribute("employees", employeeService.retrieveAll());
-            model.addAttribute("startDate", foundProject.getStartDate().toString());
-            model.addAttribute("endDate", foundProject.getEndDate().toString());
-            return "update-project-page";
-        } catch (Exception e) {
-            model.addAttribute("package", e.getMessage());
-            return "show-error-page";
-        }
+    @GetMapping("/update/{id}")
+    public String getControllerUpdateProjectById(@PathVariable int id, Model model) throws Exception {
+        Project foundProject = projectService.retrieveById(id);
+        model.addAttribute("project", foundProject);
+        model.addAttribute("employees", employeeService.retrieveAll());
+        model.addAttribute("startDate", foundProject.getStartDate().toString());
+        model.addAttribute("endDate", foundProject.getEndDate().toString());
+        return "update-project-page";
     }
 
-    @PostMapping("/update/{id}/{leaveApproverId}")
+
+    @PostMapping("/update/{id}")
     public String postControllerUpdateProjectById(
             @Valid Project project,
             BindingResult result,
-            @PathVariable("leaveApproverId") int leaveApproverId,
             @PathVariable("id") int id,
             Model model) throws Exception {
-    	
-    	System.out.println(project);
-    	
-        if (result.hasErrors()) {
-        	project.setIdProject(id);
-        	model.addAttribute("project", project);
-            model.addAttribute("employees", employeeService.retrieveAll());
 
+        if (result.hasErrors()) {
+            project.setIdProject(id);
+            model.addAttribute("project", project);
+            model.addAttribute("employees", employeeService.retrieveAll());
             model.addAttribute("startDate", project.getStartDate().toString());
             model.addAttribute("endDate", project.getEndDate().toString());
             return "update-project-page";
         }
 
         try {
-            
-            Employee leaveApprover = employeeService.retrieveById(leaveApproverId);
+            Integer leaveApproverId = project.getLeaveApprover() != null ? project.getLeaveApprover().getIdEmployee() : null;
+            Employee leaveApprover = leaveApproverId != null ? employeeService.retrieveById(leaveApproverId) : null;
             project.setLeaveApprover(leaveApprover);
 
-           
             projectService.updateById(
                     id,
                     project.getTitle(),
