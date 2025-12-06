@@ -47,33 +47,33 @@ public class VacationCountingSystemApplication {
 				departmentRepo.save(d1);
 				departmentRepo.save(d2);
 				
-				Employee e1 = new Employee("Karina", "Šķirmante", d1);
-				Employee e2 = new Employee("Viktorija", "Stoļenkova", d2);
+				Employee e1 = new Employee("Karina", "Šķirmante", d1, false);
+				Employee e2 = new Employee("Viktorija", "Stoļenkova", d2, false);
 				employeeRepo.save(e1);
 				employeeRepo.save(e2);
 				
-				StructuralUnit sU1 = new StructuralUnit("ITF");
-				StructuralUnit sU2 = new StructuralUnit("VSRC");
+				StructuralUnit sU1 = new StructuralUnit("ITF", false);
+				StructuralUnit sU2 = new StructuralUnit("VSRC", false);
 				structuralUnitRepo.save(sU1);
 				structuralUnitRepo.save(sU2);
 				
-				Project p1 = new Project("IVARS", "LZP-2022/1-0083", LocalDate.now(), LocalDate.now(), e1);
-				Project p2 = new Project("PIEMERS", "PIEM-2022/1-0083", LocalDate.now(), LocalDate.now(), e2);
+				Project p1 = new Project("IVARS", "LZP-2022/1-0083", LocalDate.now(), LocalDate.now(), e1, false);
+				Project p2 = new Project("PIEMERS", "PIEM-2022/1-0083", LocalDate.now(), LocalDate.now(), e2, false);
 				projectRepo.save(p1);
 				projectRepo.save(p2);
 				
-				ScienceBase sB1 = new ScienceBase("Lektors", sU1, e1);
-				ScienceBase sB2 = new ScienceBase("Pētniece", sU1, e2);
+				ScienceBase sB1 = new ScienceBase("Lektors", sU1, e1, false);
+				ScienceBase sB2 = new ScienceBase("Pētniece", sU1, e2, false);
 				scienceBaseRepo.save(sB1);
 				scienceBaseRepo.save(sB2);
 				
-				ScienceBaseElection sBE1 = new ScienceBaseElection(sB1, e1, LocalDate.now(), LocalDate.now());
-				ScienceBaseElection sBE2 = new ScienceBaseElection(sB2, e2, LocalDate.now(), LocalDate.now());
+				ScienceBaseElection sBE1 = new ScienceBaseElection(sB1, e1, LocalDate.now(), LocalDate.now(), false);
+				ScienceBaseElection sBE2 = new ScienceBaseElection(sB2, e2, LocalDate.now(), LocalDate.now(), false);
 				scienceBaseElectionRepo.save(sBE1);
 				scienceBaseElectionRepo.save(sBE2);
 				
-				ProjectEmployee pE1 = new ProjectEmployee(e1, p1, "Pētniece", LocalDate.now(), LocalDate.now());
-				ProjectEmployee pE2 = new ProjectEmployee(e2, p2, "Analītiķis", LocalDate.now(), LocalDate.now());
+				ProjectEmployee pE1 = new ProjectEmployee(e1, p1, "Pētniece", LocalDate.now(), LocalDate.now(), false);
+				ProjectEmployee pE2 = new ProjectEmployee(e2, p2, "Analītiķis", LocalDate.now(), LocalDate.now(), false);
 				projectEmployeeRepo.save(pE1);
 				projectEmployeeRepo.save(pE2);
 				

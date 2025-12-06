@@ -82,11 +82,15 @@ public class Employee {
     @OneToMany(mappedBy = "employee")
     @ToString.Exclude
     private Collection<ScienceBaseElection> scienceBaseElection;
+    
+    @Column(name = "is_deleted")
+	private boolean deleted = false;
 
-	public Employee(String name, String surname, Department department) {
+	public Employee(String name, String surname, Department department, boolean deleted) {
 		setName(name);
 		setSurname(surname);
 		setDepartment(department);
+		setDeleted(deleted);
 	}
 	
 	

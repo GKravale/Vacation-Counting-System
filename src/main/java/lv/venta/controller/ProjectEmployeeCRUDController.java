@@ -1,6 +1,5 @@
 package lv.venta.controller;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,8 +13,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import jakarta.validation.Valid;
-import lv.venta.model.Employee;
-import lv.venta.model.Project;
 import lv.venta.model.ProjectEmployee;
 import lv.venta.service.ICRUDEmployeeService;
 import lv.venta.service.ICRUDProjectEmployeeService;

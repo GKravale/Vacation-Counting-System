@@ -2,7 +2,6 @@ package lv.venta.service.impl;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collection;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -40,9 +39,30 @@ public class ICRUDProjectEmployeeServiceImpl implements ICRUDProjectEmployeeServ
 
 	@Override
 	public ArrayList<ProjectEmployee> retrieveAll() throws Exception {
-		ArrayList<ProjectEmployee> list = new ArrayList<>(projectEmployeeRepo.findAll());
-		if (list.isEmpty())
+		ArrayList<ProjectEmployee> list = new ArrayList<>(projectEmployeeRepo.findByDeletedFalse());
+		if (list.isEmpty()) {
 			throw new Exception("No ProjectEmployees found");
+		}
+			
+		
+		for (ProjectEmployee pe : list) {
+	        Employee emp = pe.getEmployee();
+	        if (emp != null && emp.isDeleted()) {
+	            Employee fakeEmp = new Employee();
+	            fakeEmp.setName("N/A");
+	            fakeEmp.setSurname("N/A");
+	            pe.setEmployee(fakeEmp);
+	        }
+
+	        Project proj = pe.getProject();
+	        if (proj != null && proj.isDeleted()) {
+	            Project fakeProj = new Project();
+	            fakeProj.setTitle("N/A");
+	            pe.setProject(fakeProj);
+	        }
+	    }
+		
+		
 		return list;
 	}
 
@@ -51,7 +71,21 @@ public class ICRUDProjectEmployeeServiceImpl implements ICRUDProjectEmployeeServ
 		if (id < 0 || !projectEmployeeRepo.existsById(id)) {
 			throw new Exception("ProjectEmployee with given id does not exist");
 		}
-		return projectEmployeeRepo.findById(id).get();
+		ProjectEmployee pe = projectEmployeeRepo.findById(id).get();
+
+	    if (pe.isDeleted()) {
+	        throw new Exception("ProjectEmployee with given id has been deleted");
+	    }
+
+	    if (pe.getEmployee() != null && pe.getEmployee().isDeleted()) {
+	        pe.setEmployee(new Employee("N/A", "N/A", null, false));
+	    }
+
+	    if (pe.getProject() != null && pe.getProject().isDeleted()) {
+	        pe.setProject(new Project("N/A", "N/A", null, null, null, false));
+	    }
+
+	    return pe;
 	}
 
 	@Override
@@ -83,10 +117,7 @@ public class ICRUDProjectEmployeeServiceImpl implements ICRUDProjectEmployeeServ
 		}
 
 		ProjectEmployee pe = projectEmployeeRepo.findById(id).get();
-
-		pe.setEmployee(null);
-		pe.setProject(null);
-
-		projectEmployeeRepo.delete(pe);
+		pe.setDeleted(true);
+		projectEmployeeRepo.save(pe);
 	}
 }

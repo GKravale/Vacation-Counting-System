@@ -26,17 +26,27 @@ public class ICRUDEmployeeServiceImpl implements ICRUDEmployeeService {
 			throw new Exception("Employee data is not valid");
 		}
 
-		Employee newEmployee = new Employee(name, surname, department);
+		Employee newEmployee = new Employee(name, surname, department, false);
 		employeeRepo.save(newEmployee);
 
 	}
 
 	@Override
 	public ArrayList<Employee> retrieveAll() throws Exception {
-		ArrayList<Employee> employees = new ArrayList<>(employeeRepo.findAll());
+		ArrayList<Employee> employees = new ArrayList<>(employeeRepo.findByDeletedFalse());
 		if (employees.isEmpty()) {
 			throw new Exception("No employees found");
 		}
+		
+		for (Employee emp : employees) {
+	        Department dep = emp.getDepartment();
+	        if (dep != null && dep.isDeleted()) {
+	            Department fakeDept = new Department();
+	            fakeDept.setTitle("N/A");
+	            emp.setDepartment(fakeDept);
+	        }
+	    }
+		
 		return employees;
 	}
 
@@ -45,7 +55,21 @@ public class ICRUDEmployeeServiceImpl implements ICRUDEmployeeService {
 		if (id < 0 || !employeeRepo.existsById(id)) {
 			throw new Exception("Employee with given id does not exist");
 		}
-		return employeeRepo.findById(id).get();
+		
+		Employee emp = employeeRepo.findById(id).get();
+
+	    if (emp.isDeleted()) {
+	        throw new Exception("Employee with given id has been deleted");
+	    }
+
+	    Department dep = emp.getDepartment();
+	    if (dep != null && dep.isDeleted()) {
+	        Department fakeDept = new Department();
+	        fakeDept.setTitle("N/A");
+	        emp.setDepartment(fakeDept);
+	    }
+
+	    return emp;
 	}
 
 	@Override
@@ -69,13 +93,12 @@ public class ICRUDEmployeeServiceImpl implements ICRUDEmployeeService {
 		if (id < 0 || !employeeRepo.existsById(id)) {
 			throw new Exception("Employee with given id does not exist");
 		}
+
 		Employee employee = employeeRepo.findById(id).get();
 
-		if (employee.getDepartment() != null) {
-			Department dept = employee.getDepartment();
-			dept.getEmployees().remove(employee);
-		}
-		employeeRepo.delete(employee);
+		employee.setDeleted(true);
+
+		employeeRepo.save(employee);
 
 	}
 

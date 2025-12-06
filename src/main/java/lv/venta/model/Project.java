@@ -7,7 +7,6 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -54,13 +53,17 @@ public class Project {
     @OneToMany(mappedBy = "project")
     @ToString.Exclude
     private Collection<ProjectEmployee> projectEmployees;
+    
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
 
-	public Project(String title, String number, LocalDate startDate, LocalDate endDate, Employee leaveApprover) {
+	public Project(String title, String number, LocalDate startDate, LocalDate endDate, Employee leaveApprover, boolean deleted) {
 		setTitle(title);
 		setNumber(number);
 		setStartDate(startDate);
 		setEndDate(endDate);
 		setLeaveApprover(leaveApprover);
+		setDeleted(deleted);
 	}
 	
 	

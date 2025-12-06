@@ -42,9 +42,13 @@ public class StructuralUnit {
 	@OneToMany(mappedBy = "structuralUnit")
 	@ToString.Exclude
 	private Collection<ScienceBase> scienceBase;
+	
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
 
-	public StructuralUnit(String title) {
+	public StructuralUnit(String title, boolean deleted) {
 		setTitle(title);
+		setDeleted(deleted);
 	}
 
 }

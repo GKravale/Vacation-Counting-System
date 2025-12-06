@@ -44,11 +44,15 @@ public class ScienceBaseElection {
     @OneToMany(mappedBy = "scienceBaseElection")
     private List<SBLeaveCalculation> sbLeaveCalculationList;
 
-	public ScienceBaseElection(ScienceBase scienceBase, Employee employee, LocalDate startDate, LocalDate endDate) {
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
+
+	public ScienceBaseElection(ScienceBase scienceBase, Employee employee, LocalDate startDate, LocalDate endDate, boolean deleted) {
 		setScienceBase(scienceBase);
 		setEmployee(employee);
 		setStartDate(startDate);
 		setEndDate(endDate);
+		setDeleted(deleted);
 	}
 	
 	

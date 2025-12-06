@@ -38,10 +38,28 @@ public class ICRUDScienceBaseElectionServiceImpl implements ICRUDScienceBaseElec
 
 	@Override
 	public ArrayList<ScienceBaseElection> retrieveAll() throws Exception {
-		ArrayList<ScienceBaseElection> all = new ArrayList<>(scienceBaseElectionRepo.findAll());
+		ArrayList<ScienceBaseElection> all = new ArrayList<>(scienceBaseElectionRepo.findByDeletedFalse());
 		if (all.isEmpty()) {
 			throw new Exception("No ScienceBaseElection entries found");
 		}
+		
+		for (ScienceBaseElection sbe : all) {
+	        Employee emp = sbe.getEmployee();
+	        if (emp != null && emp.isDeleted()) {
+	            Employee fakeEmp = new Employee();
+	            fakeEmp.setName("N/A");
+	            fakeEmp.setSurname("N/A");
+	            sbe.setEmployee(fakeEmp);
+	        }
+
+	        ScienceBase sb = sbe.getScienceBase();
+	        if (sb != null && sb.isDeleted()) {
+	            ScienceBase fakeSb = new ScienceBase();
+	            fakeSb.setPositionTitle("N/A");
+	            sbe.setScienceBase(fakeSb);
+	        }
+	    }
+		
 		return all;
 	}
 
@@ -50,7 +68,27 @@ public class ICRUDScienceBaseElectionServiceImpl implements ICRUDScienceBaseElec
 		if (id < 0 || !scienceBaseElectionRepo.existsById(id)) {
 			throw new Exception("ScienceBaseElection with given id does not exist");
 		}
-		return scienceBaseElectionRepo.findById(id).get();
+		
+		ScienceBaseElection sbe = scienceBaseElectionRepo.findById(id).get();
+
+	    if (sbe.isDeleted()) {
+	        throw new Exception("ScienceBaseElection with given id has been deleted");
+	    }
+
+	    Employee emp = sbe.getEmployee();
+	    if (emp != null && emp.isDeleted()) {
+	        Employee fakeEmp = new Employee("N/A", "N/A", null, false);
+	        sbe.setEmployee(fakeEmp);
+	    }
+
+	    ScienceBase sb = sbe.getScienceBase();
+	    if (sb != null && sb.isDeleted()) {
+	        ScienceBase fakeSb = new ScienceBase();
+	        fakeSb.setPositionTitle("N/A");
+	        sbe.setScienceBase(fakeSb);
+	    }
+
+	    return sbe;
 	}
 
 	@Override
@@ -81,11 +119,9 @@ public class ICRUDScienceBaseElectionServiceImpl implements ICRUDScienceBaseElec
 		}
 
 		ScienceBaseElection sbe = scienceBaseElectionRepo.findById(id).get();
-
-		sbe.setEmployee(null);
-		sbe.setScienceBase(null);
-
-		scienceBaseElectionRepo.delete(sbe);
+		sbe.setDeleted(true);
+		scienceBaseElectionRepo.save(sbe);
+		
 	}
 
 }

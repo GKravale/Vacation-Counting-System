@@ -112,7 +112,7 @@ public class DepartmentCRUDController {
 	@GetMapping("/delete/{id}") // localhost:8081/department/CRUD/delete/2
 	public String getControllerDeleteById(@PathVariable(name = "id") int id, Model model) {
 		try {
-			departmentService.deleteById(id, true);
+			departmentService.deleteById(id);
 			model.addAttribute("departments", departmentService.retrieveAll());
 			return "show-all-departments-page";
 		} catch (Exception e) {

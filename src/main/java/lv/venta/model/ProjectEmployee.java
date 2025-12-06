@@ -1,14 +1,12 @@
 package lv.venta.model;
 
 import java.time.LocalDate;
-import java.util.Collection;
 import java.util.List;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -58,12 +56,16 @@ public class ProjectEmployee {
 	@OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
 	private List<LeaveApplicationApproval> leaveApplicationApprovalList;
 
-	public ProjectEmployee(Employee employee, Project project, String position, LocalDate startDate, LocalDate endDate) {
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
+
+	public ProjectEmployee(Employee employee, Project project, String position, LocalDate startDate, LocalDate endDate, boolean deleted) {
 		setEmployee(employee);
 		setProject(project);
 		setPosition(position);
 		setStartDate(startDate);
 		setEndDate(endDate);
+		setDeleted(deleted);
 	}
 
 }

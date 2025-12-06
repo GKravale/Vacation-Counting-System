@@ -38,10 +38,21 @@ public class ICRUDProjectServiceImpl implements ICRUDProjectService {
 
 	@Override
 	public ArrayList<Project> retrieveAll() throws Exception {
-		ArrayList<Project> projects = new ArrayList<>(projectRepo.findAll());
+		ArrayList<Project> projects = new ArrayList<>(projectRepo.findByDeletedFalse());
 		if (projects.isEmpty()) {
 			throw new Exception("No projects found");
 		}
+		
+		for (Project project : projects) {
+	        Employee leaveApprover = project.getLeaveApprover();
+	        if (leaveApprover != null && leaveApprover.isDeleted()) {
+	            Employee fakeEmp = new Employee();
+	            fakeEmp.setName("N/A");
+	            fakeEmp.setSurname("N/A");
+	            project.setLeaveApprover(fakeEmp);
+	        }
+	    }
+		
 		return projects;
 	}
 
@@ -50,7 +61,20 @@ public class ICRUDProjectServiceImpl implements ICRUDProjectService {
 		if (id < 0 || !projectRepo.existsById(id)) {
 			throw new Exception("Project with given id does not exist");
 		}
-		return projectRepo.findById(id).get();
+		
+		Project project = projectRepo.findById(id).get();
+
+	    if (project.isDeleted()) {
+	        throw new Exception("Project with given id has been deleted");
+	    }
+
+	    Employee leaveApprover = project.getLeaveApprover();
+	    if (leaveApprover != null && leaveApprover.isDeleted()) {
+	        Employee fakeEmp = new Employee("N/A", "N/A", null, false);
+	        project.setLeaveApprover(fakeEmp);
+	    }
+
+	    return project;
 	}
 
 	@Override
@@ -82,10 +106,9 @@ public class ICRUDProjectServiceImpl implements ICRUDProjectService {
 		}
 
 		Project project = projectRepo.findById(id).get();
-
-		project.setLeaveApprover(null);
-
-		projectRepo.delete(project);
+		project.setDeleted(true);
+		projectRepo.save(project);
+		
 	}
 
 }

@@ -1,13 +1,11 @@
 package lv.venta.service.impl;
 
 import java.util.ArrayList;
-import java.util.Collection;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import lv.venta.model.Department;
-import lv.venta.model.Employee;
 import lv.venta.repo.IDepartmentRepo;
 import lv.venta.service.ICRUDDepartmentService;
 
@@ -32,11 +30,11 @@ public class ICRUDDepartmentServiceImpl implements ICRUDDepartmentService {
 
 	@Override
 	public ArrayList<Department> retrieveAll() throws Exception {
-	    ArrayList<Department> departments = new ArrayList<>(departmentRepo.findByDeletedFalse());
-	    if (departments.isEmpty()) {
-	        throw new Exception("No departments found");
-	    }
-	    return departments;
+		ArrayList<Department> departments = new ArrayList<>(departmentRepo.findByDeletedFalse());
+		if (departments.isEmpty()) {
+			throw new Exception("No departments found");
+		}
+		return departments;
 	}
 
 	@Override
@@ -44,6 +42,13 @@ public class ICRUDDepartmentServiceImpl implements ICRUDDepartmentService {
 		if (id < 0 || !departmentRepo.existsById(id)) {
 			throw new Exception("Department with given id does not exist");
 		}
+		
+		Department dep = departmentRepo.findById(id).get();
+
+	    if (dep.isDeleted()) {
+	        throw new Exception("Department with given id has been deleted");
+	    }
+		
 		return departmentRepo.findById(id).get();
 	}
 
@@ -57,25 +62,19 @@ public class ICRUDDepartmentServiceImpl implements ICRUDDepartmentService {
 		}
 		Department department = departmentRepo.findById(id).get();
 		department.setTitle(title);
-		
+
 		departmentRepo.save(department);
 
 	}
 
 	@Override
-	public void deleteById(int id, boolean deleted) throws Exception {
+	public void deleteById(int id) throws Exception {
 		if (id < 0 || !departmentRepo.existsById(id)) {
 			throw new Exception("Department with given id does not exist");
 		}
 		Department department = departmentRepo.findById(id).get();
-		if (department.getEmployees() != null) {
-			for (Employee emp : department.getEmployees()) {
-				emp.setDepartment(null);
-			}
-		}
-		
 		department.setDeleted(true);
-	    departmentRepo.save(department);
+		departmentRepo.save(department);
 
 	}
 

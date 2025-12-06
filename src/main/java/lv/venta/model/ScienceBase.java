@@ -15,7 +15,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -53,10 +52,14 @@ public class ScienceBase {
 	@ToString.Exclude
 	private Collection<ScienceBaseElection> scienceBaseElection;
 
-	public ScienceBase(String positionTitle, StructuralUnit structuralUnit, Employee approver) {
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
+	
+	public ScienceBase(String positionTitle, StructuralUnit structuralUnit, Employee approver, boolean deleted) {
 		setPositionTitle(positionTitle);
 		setStructuralUnit(structuralUnit);
 		setApprover(approver);
+		setDeleted(deleted);
 	}
 	
 	

@@ -2,7 +2,6 @@ package lv.venta.service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collection;
 
 import lv.venta.model.Employee;
 import lv.venta.model.Project;
