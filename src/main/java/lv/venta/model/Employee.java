@@ -79,7 +79,7 @@ public class Employee {
     
     @OneToMany(mappedBy = "employee")
     @ToString.Exclude
-    private Collection<ScienceBaseElection> scienceBaseElection;
+    private Collection<ScienceBaseElection> scienceBaseElections;
 
 	public Employee(String name, String surname, Department department) {
 		setName(name);
