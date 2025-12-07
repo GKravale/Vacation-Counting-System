@@ -2,6 +2,7 @@ package lv.venta.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -42,7 +43,12 @@ public class LeaveApplicationApproval {
     @JoinColumn(name = "id_project_employee")
     private ProjectEmployee projectEmployee;
 
-    public LeaveApplicationApproval(LocalDate approvalDate, boolean isApproved, Employee approver, LeaveApplication leaveApplication, ProjectEmployee projectEmployee) {
+    @Column(name = "rejection_reason")
+    @Pattern(regexp = "^[A-Za-zĀ-ž0-9 .,!?()'\"\\-]{1,500}$")
+    private String rejectionReason;
+
+    public LeaveApplicationApproval(LocalDate approvalDate, boolean isApproved, Employee approver,
+                                    LeaveApplication leaveApplication, ProjectEmployee projectEmployee) {
         setApprovalDate(approvalDate);
         setApproved(isApproved);
         setApprover(approver);

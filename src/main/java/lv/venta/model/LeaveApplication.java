@@ -43,18 +43,24 @@ public class LeaveApplication {
     @JoinColumn(name = "id_employee")
     private Employee employee;
 
+    @NotNull
+    @Column(name = "status")
+    private Status status;
+
     @OneToMany(mappedBy = "leaveApplication", cascade = CascadeType.ALL)
     private List<LeaveApplicationApproval> leaveApplicationApprovalList;
 
     @OneToMany(mappedBy = "leaveApplication", cascade = CascadeType.ALL)
     private List<SBLeaveApplicationApproval> sBLeaveApplicationApprovalList;
 
-    public LeaveApplication(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate, boolean isApprovedByAll, Employee employee) {
+    public LeaveApplication(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
+                            boolean isApprovedByAll, Employee employee, Status status) {
         setLeaveStartDate(leaveStartDate);
         setLeaveEndDate(leaveEndDate);
         setApplicationDate(applicationDate);
         setApprovedByAll(isApprovedByAll);
         setEmployee(employee);
+        setStatus(status);
     }
 
 }
