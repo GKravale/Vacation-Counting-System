@@ -60,6 +60,12 @@ public class ICRUDDepartmentServiceImpl implements ICRUDDepartmentService {
 		if (title == null || title.isBlank()) {
 			throw new Exception("Department title is not valid");
 		}
+		
+		Department existing = departmentRepo.findByTitle(title);
+	    if (existing != null && existing.getIdDepartment() != id) {
+	        throw new Exception("Another department with this title already exists.");
+	    }
+		
 		Department department = departmentRepo.findById(id).get();
 		department.setTitle(title);
 

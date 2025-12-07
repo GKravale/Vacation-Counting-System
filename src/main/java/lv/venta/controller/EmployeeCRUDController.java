@@ -36,8 +36,9 @@ public class EmployeeCRUDController {
 	}
 
 	@PostMapping("/create")
-	public String postControllerCreateEmployee(@Valid Employee employee, BindingResult result, int departmentId, Model model) {
+	public String postControllerCreateEmployee(@Valid Employee employee, BindingResult result, int departmentId, Model model) throws Exception {
 		if (result.hasErrors()) {
+			model.addAttribute("departments", departmentService.retrieveAll());
             return "create-employee-page";
         }
 

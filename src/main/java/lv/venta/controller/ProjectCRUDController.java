@@ -18,143 +18,124 @@ import lv.venta.service.ICRUDProjectService;
 import lv.venta.service.ICRUDEmployeeService;
 
 @Controller
-@RequestMapping("/project/CRUD")//localhost:8081/project/CRUD
+@RequestMapping("/project/CRUD") // localhost:8081/project/CRUD
 public class ProjectCRUDController {
 
-    @Autowired
-    private ICRUDProjectService projectService;
+	@Autowired
+	private ICRUDProjectService projectService;
 
-    @Autowired
-    private ICRUDEmployeeService employeeService;
+	@Autowired
+	private ICRUDEmployeeService employeeService;
 
-    @GetMapping("/create")//localhost:8081/project/CRUD/create
-    public String getControllerCreateProject(Model model) throws Exception {
-    	model.addAttribute("project", new Project());
-        model.addAttribute("employees", employeeService.retrieveAll());
-        return "create-project-page";
-    }
+	@GetMapping("/create") // localhost:8081/project/CRUD/create
+	public String getControllerCreateProject(Model model) throws Exception {
+		model.addAttribute("project", new Project());
+		model.addAttribute("employees", employeeService.retrieveAll());
+		return "create-project-page";
+	}
 
-    @PostMapping("/create")
-    public String postControllerCreateProject(
-            @Valid Project project,
-            BindingResult result,
-            Model model) {
-    	
-        if (project == null) {
-            model.addAttribute("package", "The Project object is not provided");
-            return "show-error-page";
-        }
+	@PostMapping("/create")
+	public String postControllerCreateProject(@Valid Project project, BindingResult result, Model model) {
 
-        if (result.hasErrors()) {
-            try {
-                model.addAttribute("employees", employeeService.retrieveAll());
-            } catch (Exception e) {
-                model.addAttribute("package", e.getMessage());
-                return "show-error-page";
-            }
-            return "create-project-page";
-        }
+		if (project == null) {
+			model.addAttribute("package", "The Project object is not provided");
+			return "show-error-page";
+		}
 
-        try {
-            projectService.create(
-                    project.getTitle(),
-                    project.getNumber(),
-                    project.getStartDate(),
-                    project.getEndDate(),
-                    project.getLeaveApprover());
-            return "redirect:/project/CRUD/all";
-        } catch (Exception e) {
-            model.addAttribute("package", e.getMessage());
-            return "show-error-page";
-        }
-    }
+		if (result.hasErrors()) {
+			try {
+				model.addAttribute("employees", employeeService.retrieveAll());
+				model.addAttribute("startDate", project.getStartDate().toString());
+				model.addAttribute("endDate", project.getEndDate().toString());
+			} catch (Exception e) {
+				model.addAttribute("package", e.getMessage());
+				return "show-error-page";
+			}
+			return "create-project-page";
+		}
 
-    @GetMapping("/all")//localhost:8081/project/CRUD/all
-    public String getControllerGetAllProjects(Model model) {
-        try {
-            ArrayList<Project> allProjects = projectService.retrieveAll();
-            model.addAttribute("projects", allProjects);
-            return "show-all-projects-page";
-        } catch (Exception e) {
-            model.addAttribute("package", e.getMessage());
-            return "show-error-page";
-        }
-    }
+		try {
+			projectService.create(project.getTitle(), project.getNumber(), project.getStartDate(), project.getEndDate(),
+					project.getLeaveApprover());
+			return "redirect:/project/CRUD/all";
+		} catch (Exception e) {
+			model.addAttribute("package", e.getMessage());
+			return "show-error-page";
+		}
+	}
 
-    @GetMapping("/all/{id}")//localhost:8081/project/CRUD/all/1
-    public String getControllerGetProjectById(@PathVariable("id") int id, Model model) {
-        try {
-            Project projectById = projectService.retrieveById(id);
-            model.addAttribute("project", projectById);
-            return "show-project-page";
-        } catch (Exception e) {
-            model.addAttribute("package", e.getMessage());
-            return "show-error-page";
-        }
-    }
+	@GetMapping("/all") // localhost:8081/project/CRUD/all
+	public String getControllerGetAllProjects(Model model) {
+		try {
+			ArrayList<Project> allProjects = projectService.retrieveAll();
+			model.addAttribute("projects", allProjects);
+			return "show-all-projects-page";
+		} catch (Exception e) {
+			model.addAttribute("package", e.getMessage());
+			return "show-error-page";
+		}
+	}
 
+	@GetMapping("/all/{id}") // localhost:8081/project/CRUD/all/1
+	public String getControllerGetProjectById(@PathVariable("id") int id, Model model) {
+		try {
+			Project projectById = projectService.retrieveById(id);
+			model.addAttribute("project", projectById);
+			return "show-project-page";
+		} catch (Exception e) {
+			model.addAttribute("package", e.getMessage());
+			return "show-error-page";
+		}
+	}
 
-    @GetMapping("/update/{id}")
-    public String getControllerUpdateProjectById(@PathVariable int id, Model model) throws Exception {
-        Project foundProject = projectService.retrieveById(id);
-        model.addAttribute("project", foundProject);
-        model.addAttribute("employees", employeeService.retrieveAll());
-        model.addAttribute("startDate", foundProject.getStartDate().toString());
-        model.addAttribute("endDate", foundProject.getEndDate().toString());
-        return "update-project-page";
-    }
+	@GetMapping("/update/{id}")
+	public String getControllerUpdateProjectById(@PathVariable int id, Model model) throws Exception {
+		Project foundProject = projectService.retrieveById(id);
+		model.addAttribute("project", foundProject);
+		model.addAttribute("employees", employeeService.retrieveAll());
+		model.addAttribute("startDate", foundProject.getStartDate().toString());
+		model.addAttribute("endDate", foundProject.getEndDate().toString());
+		return "update-project-page";
+	}
 
+	@PostMapping("/update/{id}")
+	public String postControllerUpdateProjectById(@Valid Project project, BindingResult result,
+			@PathVariable("id") int id, Model model) throws Exception {
 
-    @PostMapping("/update/{id}")
-    public String postControllerUpdateProjectById(
-            @Valid Project project,
-            BindingResult result,
-            @PathVariable("id") int id,
-            Model model) throws Exception {
+		if (result.hasErrors()) {
+			project.setIdProject(id);
+			model.addAttribute("project", project);
+			model.addAttribute("employees", employeeService.retrieveAll());
+			model.addAttribute("startDate", project.getStartDate().toString());
+			model.addAttribute("endDate", project.getEndDate().toString());
+			return "update-project-page";
+		}
 
-        if (result.hasErrors()) {
-            project.setIdProject(id);
-            model.addAttribute("project", project);
-            model.addAttribute("employees", employeeService.retrieveAll());
-            model.addAttribute("startDate", project.getStartDate().toString());
-            model.addAttribute("endDate", project.getEndDate().toString());
-            return "update-project-page";
-        }
+		try {
+			Integer leaveApproverId = project.getLeaveApprover() != null ? project.getLeaveApprover().getIdEmployee()
+					: null;
+			Employee leaveApprover = leaveApproverId != null ? employeeService.retrieveById(leaveApproverId) : null;
+			project.setLeaveApprover(leaveApprover);
 
-        try {
-            Integer leaveApproverId = project.getLeaveApprover() != null ? project.getLeaveApprover().getIdEmployee() : null;
-            Employee leaveApprover = leaveApproverId != null ? employeeService.retrieveById(leaveApproverId) : null;
-            project.setLeaveApprover(leaveApprover);
+			projectService.updateById(id, project.getTitle(), project.getNumber(), project.getStartDate(),
+					project.getEndDate(), leaveApprover);
 
-            projectService.updateById(
-                    id,
-                    project.getTitle(),
-                    project.getNumber(),
-                    project.getStartDate(),
-                    project.getEndDate(),
-                    leaveApprover
-            );
+			return "redirect:/project/CRUD/all";
+		} catch (Exception e) {
+			model.addAttribute("package", e.getMessage());
+			return "show-error-page";
+		}
+	}
 
-            return "redirect:/project/CRUD/all";
-        } catch (Exception e) {
-            model.addAttribute("package", e.getMessage());
-            return "show-error-page";
-        }
-    }
-
-
-
-
-
-    @GetMapping("/delete/{id}")//localhost:8081/project/CRUD/delete/2
-    public String getControllerDeleteProjectById(@PathVariable("id") int id, Model model) {
-        try {
-            projectService.deleteById(id);
-            model.addAttribute("projects", projectService.retrieveAll());
-            return "show-all-projects-page";
-        } catch (Exception e) {
-            model.addAttribute("package", e.getMessage());
-            return "show-error-page";
-        }
-    }
+	@GetMapping("/delete/{id}") // localhost:8081/project/CRUD/delete/2
+	public String getControllerDeleteProjectById(@PathVariable("id") int id, Model model) {
+		try {
+			projectService.deleteById(id);
+			model.addAttribute("projects", projectService.retrieveAll());
+			return "show-all-projects-page";
+		} catch (Exception e) {
+			model.addAttribute("package", e.getMessage());
+			return "show-error-page";
+		}
+	}
 }

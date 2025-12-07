@@ -1,62 +1,64 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <body>
 
-<h2>Create Project</h2>
-<p>Enter information about the project:</p>
+	<h2>Create Project</h2>
+	<p>Enter information about the project:</p>
 
-<form th:action="@{/project/CRUD/create}" th:object="${project}" method="post">
-    <table border="1" cellpadding="5">
-        <tr>
-            <td>Title:</td>
-            <td>
-                <input type="text" th:field="*{title}" />
-                <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></div>
-            </td>
-        </tr>
-        <tr>
-            <td>Number:</td>
-            <td>
-                <input type="text" th:field="*{number}" />
-                <div th:if="${#fields.hasErrors('number')}" th:errors="*{number}" style="color:red"></div>
-            </td>
-        </tr>
-        <tr>
-            <td>Start Date:</td>
-            <td>
-                <input type="date" th:field="*{startDate}" />
-                <div th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}" style="color:red"></div>
-            </td>
-        </tr>
-        <tr>
-            <td>End Date:</td>
-            <td>
-                <input type="date" th:field="*{endDate}" />
-                <div th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}" style="color:red"></div>
-            </td>
-        </tr>
-        <tr>
-            <td>Leave Approver:</td>
-            <td>
-                <select th:field="*{leaveApprover}">
-                    <option th:each="emp : ${employees}" 
-                            th:value="${emp.idEmployee}" 
-                            th:text="${emp.name + ' ' + emp.surname}">
-                    </option>
-                </select>
-                <div th:if="${#fields.hasErrors('leaveApprover')}" th:errors="*{leaveApprover}" style="color:red"></div>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2">
-                <button type="submit">Create</button>
-            </td>
-        </tr>
-    </table>
-</form>
+	<form th:action="@{/project/CRUD/create}" th:object="${project}" method="post">
+		<table border="1" cellpadding="5">
+			<tr>
+				<td>Title:</td>
+				<td>
+					<input type="text" th:field="*{title}" />
+					<div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></div>
+				</td>
+			</tr>
+			<tr>
+				<td>Number:</td>
+				<td>
+					<input type="text" th:field="*{number}" />
+					<div th:if="${#fields.hasErrors('number')}" th:errors="*{number}" style="color:red"></div>
+				</td>
+			</tr>
+			<tr>
+				<td>Start Date:</td>
+				<td>
+					<input type="date" class="form-control" name="startDate" th:value="${startDate}" />
+					<div th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}" style="color:red"></div>
+				</td>
+			</tr>
+			<tr>
+				<td>End Date:</td>
+				<td>
+					<input type="date" class="form-control" name="endDate" th:value="${endDate}" />
+					<div th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}" style="color:red"></div>
+				</td>
+			</tr>
+			<tr>
+				<td>Leave Approver:</td>
+				<td>
+					<select th:field="*{leaveApprover}">
+						<option th:each="emp : ${employees}" th:value="${emp.idEmployee}"
+							th:text="${emp.name + ' ' + emp.surname}">
+						</option>
+					</select>
+					<div th:if="${#fields.hasErrors('leaveApprover')}" th:errors="*{leaveApprover}" style="color:red">
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<button type="submit">Create</button>
+				</td>
+			</tr>
+		</table>
+	</form>
 
-<br>
-<a th:href="@{/project/CRUD/all}">Back</a>
+	<br>
+	<a th:href="@{/project/CRUD/all}">Back</a>
 
 </body>
+
 </html>

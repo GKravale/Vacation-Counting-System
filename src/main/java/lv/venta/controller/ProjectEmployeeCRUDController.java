@@ -37,6 +37,7 @@ public class ProjectEmployeeCRUDController {
 		try {
 			model.addAttribute("employees", employeeService.retrieveAll());
 			model.addAttribute("projects", projectService.retrieveAll());
+			
 		} catch (Exception e) {
 			model.addAttribute("package", e.getMessage());
 			return "show-error-page";
@@ -57,6 +58,8 @@ public class ProjectEmployeeCRUDController {
 			try {
 				model.addAttribute("employees", employeeService.retrieveAll());
 				model.addAttribute("projects", projectService.retrieveAll());
+	            model.addAttribute("startDate", projectEmployee.getStartDate().toString());
+	            model.addAttribute("endDate", projectEmployee.getEndDate().toString());
 			} catch (Exception e) {
 				model.addAttribute("package", e.getMessage());
 				return "show-error-page";

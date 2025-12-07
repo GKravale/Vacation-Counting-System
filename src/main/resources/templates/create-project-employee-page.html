@@ -43,7 +43,7 @@
 			<tr>
 				<td>Start Date:</td>
 				<td>
-					<input type="date" th:field="*{startDate}" />
+					<input type="date" class="form-control" name="startDate" th:value="${startDate}" />
 					<div th:if="${#fields.hasErrors('startDate')}" style="color:red;">
 						<span th:errors="*{startDate}"></span>
 					</div>
@@ -52,7 +52,7 @@
 			<tr>
 				<td>End Date:</td>
 				<td>
-					<input type="date" th:field="*{endDate}" />
+					<input type="date" class="form-control" name="endDate" th:value="${endDate}" />
 					<div th:if="${#fields.hasErrors('endDate')}" style="color:red;">
 						<span th:errors="*{endDate}"></span>
 					</div>

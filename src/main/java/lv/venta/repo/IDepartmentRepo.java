@@ -14,4 +14,6 @@ public interface IDepartmentRepo extends JpaRepository<Department, Integer>{
 
 	boolean existsByTitle(String title);
 
+	Department findByTitle(String title);
+
 }
