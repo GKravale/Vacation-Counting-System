@@ -36,14 +36,48 @@ public class SecurityConfig {
 	public SecurityFilterChain configureUrlsSecurity(HttpSecurity http) throws Exception {
 
 		http.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/CRUD/department/all").permitAll()
-				.requestMatchers("/CRUD/department/all/**").hasAuthority("ADMIN"));
+				.requestMatchers("/department/CRUD/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/department/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/department/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/department/CRUD/delete/**").hasAuthority("ADMIN")
+				
+				.requestMatchers("/employee/CRUD/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/employee/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/delete/**").hasAuthority("ADMIN")
+				
+				
+				.requestMatchers("/project/CRUD/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/project/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/delete/**").hasAuthority("ADMIN")
+				
+				
+				.requestMatchers("/projectEmployee/CRUD/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/projectEmployee/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/projectEmployee/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/projectEmployee/CRUD/delete/**").hasAuthority("ADMIN")
+				
+				.requestMatchers("/scienceBase/CRUD/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/scienceBase/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/scienceBase/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/scienceBase/CRUD/delete/**").hasAuthority("ADMIN")
+				
+				.requestMatchers("/scienceBaseElection/CRUD/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/scienceBaseElection/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/scienceBaseElection/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/scienceBaseElection/CRUD/delete/**").hasAuthority("ADMIN")
+				
+				.requestMatchers("/structuralUnit/CRUD/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/structuralUnit/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/structuralUnit/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/structuralUnit/CRUD/delete/**").hasAuthority("ADMIN")
+				);
 
 		http.formLogin(auth -> auth.permitAll());
 
 		http.csrf(auth -> auth.disable());
 
-		http.headers(frame -> frame.frameOptions(option -> option.disable()));
 		return http.build();
 
 	}
