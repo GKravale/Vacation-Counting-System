@@ -2,7 +2,6 @@ package lv.venta.model;
 
 import java.util.Collection;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -13,7 +12,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -34,7 +32,7 @@ public class StructuralUnit {
 	private int idStructuralUnit;
 
 	@NotNull
-	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪa-zāčēģīķļņšū ]+")
+	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪŽa-zāčēģīķļņšū ]+")
 	@Size(min = 3, max = 20)
 	@Column(name = "Title")
 	private String title;

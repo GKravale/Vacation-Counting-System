@@ -37,7 +37,7 @@ public class ProjectEmployee {
 	private Project project;
 
 	@NotNull
-	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅ]{1}[a-zēūīļķģšāžčņ ]+")
+	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅŽ]{1}[a-zēūīļķģšāžčņ ]+")
 	@Size(min = 3, max = 25)
 	@Column(name = "position")
 	private String position;

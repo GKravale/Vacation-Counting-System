@@ -27,13 +27,13 @@ public class Project {
 	private int idProject;
 	
 	@NotNull
-	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪa-zāčēģīķļņšū0-9/-]+")
+	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪŽa-zāčēģīķļņšū0-9/-]+")
 	@Size(min = 3, max = 20)
 	@Column(name = "title")
 	private String title;
 	
 	@NotNull
-	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪa-zāčēģīķļņšū0-9/-]+")
+	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪŽa-zāčēģīķļņšū0-9/-]+")
 	@Size(min = 3, max = 20)
 	@Column(name = "number")
 	private String number;

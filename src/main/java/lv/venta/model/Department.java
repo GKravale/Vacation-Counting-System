@@ -34,7 +34,7 @@ public class Department {
 	private int idDepartment;
 
 	@NotNull
-	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅa-zēūīļķģšāžčņ ]+")
+	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅŽa-zēūīļķģšāžčņ ]+")
 	@Size(min = 3, max = 30)
 	@Column(name = "title")
 	private String title;

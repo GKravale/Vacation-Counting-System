@@ -3,7 +3,6 @@ package lv.venta.model;
 import java.util.Collection;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,7 +15,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -45,7 +43,7 @@ public class Employee {
 	private String name;
 	
 	@NotNull
-	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅž]{1}[a-zēūīļķģšāžčņ]+")
+	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅŽ]{1}[a-zēūīļķģšāžčņ]+")
 	@Size(min = 3, max = 20)
 	@Column(name = "surname")
 	private String surname;

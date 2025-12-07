@@ -35,7 +35,7 @@ public class ScienceBase {
 	private int idScienceBase;
 	
 	@NotNull
-	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪa-zāčēģīķļņšū ]+")
+	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪŽa-zāčēģīķļņšū ]+")
 	@Size(min = 3, max = 20)
 	@Column(name = "position_title")
 	private String positionTitle;
