@@ -2,6 +2,7 @@ package lv.venta.service.impl;
 
 import lv.venta.model.Employee;
 import lv.venta.model.LeaveApplication;
+import lv.venta.model.Status;
 import lv.venta.repo.ILeaveApplicationRepo;
 import lv.venta.service.ILeaveApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +19,7 @@ public class LeaveApplicationService implements ILeaveApplicationService {
 
     @Override
     public void create(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
-                       Boolean isApprovedByAll, Employee employee) throws Exception {
+                       Boolean isApprovedByAll, Employee employee, Status status) throws Exception {
 
         if (leaveStartDate == null || leaveEndDate == null || applicationDate == null || isApprovedByAll == null) {
             throw new Exception("Ievades parametri nevar būt tukši.");
@@ -27,7 +28,7 @@ public class LeaveApplicationService implements ILeaveApplicationService {
         if (!leaveApplicationRepo.existsByLeaveStartDateAndLeaveEndDateAndEmployee(leaveStartDate, leaveEndDate,
                 employee)) {
             LeaveApplication newLeaveApplication = new LeaveApplication(leaveStartDate, leaveEndDate, applicationDate
-                    , isApprovedByAll, employee);
+                    , isApprovedByAll, employee, status);
             leaveApplicationRepo.save(newLeaveApplication);
         } else {
             throw new Exception("Šāds iesniegums jau eksistē.");
@@ -60,6 +61,8 @@ public class LeaveApplicationService implements ILeaveApplicationService {
         leaveApplication.setLeaveStartDate(leaveStartDate);
         leaveApplication.setLeaveEndDate(leaveEndDate);
         leaveApplication.setApplicationDate(LocalDate.now());
+
+        //TODO status
 
         leaveApplicationRepo.save(leaveApplication);
 

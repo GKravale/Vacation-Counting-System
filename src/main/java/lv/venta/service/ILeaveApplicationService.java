@@ -2,6 +2,7 @@ package lv.venta.service;
 
 import lv.venta.model.Employee;
 import lv.venta.model.LeaveApplication;
+import lv.venta.model.Status;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
 public interface ILeaveApplicationService {
 
     void create(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
-                Boolean isApprovedByAll, Employee employee) throws Exception;
+                Boolean isApprovedByAll, Employee employee, Status status) throws Exception;
 
     LeaveApplication retrieveById(int idLeaveApplication) throws Exception;
 
