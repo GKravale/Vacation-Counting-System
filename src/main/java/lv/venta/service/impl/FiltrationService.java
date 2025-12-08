@@ -13,7 +13,7 @@ public class FiltrationService implements IFiltrationService {
     private IEmployeeRepo employeeRepo;
 
     @Autowired
-    private IProjectEmployee projectEmployeeRepo;
+    private IProjectEmployeeRepo projectEmployeeRepo;
 
     @Autowired
     private IScienceBaseElectionRepo scienceBaseElectionRepo;
@@ -44,7 +44,7 @@ public class FiltrationService implements IFiltrationService {
     public Collection<ScienceBaseElection> retrieveAllSBElectionsByEmployeeId(int idEmployee) throws Exception {
         Employee employee =
                 employeeRepo.findById(idEmployee).orElseThrow(() -> new Exception("Darbinieks ar ID: (" + idEmployee + ") nav atrasts."));
-        return employee.getScienceBaseElections();
+        return employee.getScienceBaseElection();
     }
 
     @Override
