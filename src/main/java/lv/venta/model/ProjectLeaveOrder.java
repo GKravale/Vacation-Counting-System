@@ -16,26 +16,24 @@ public class ProjectLeaveOrder {
 
     // ATVAĻINĀJUMU_RĪKOJUMS_PROJEKTIEM
 
-    @Setter(value = AccessLevel.NONE)
+    // @Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_project_leave_order")
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int idProjectLeaveOrder;
 
     @NotNull
-    //TODO @Pattern(regexp = "")
-    @Min(3)
-    @Max(10)
+    @Pattern(regexp = "[A-Z/0-9\\-]{6}")
     @Column(name = "order_nr")
-    private int orderNr;
+    private String orderNr;
 
-    @NotNull
+    // @NotNull
     @Column(name = "order_date")
     private LocalDate orderDate;
 
     @NotNull
     @Min(1)
-    @Max(20) // japarliecinas cik daudz var iznemt vienaa reizee
+    @Max(56)
     @Column(name = "leave_days")
     private float leaveDays;
 
@@ -51,7 +49,7 @@ public class ProjectLeaveOrder {
     @JoinColumn(name = "id_project_employee")
     private ProjectEmployee projectEmployee;
 
-    public ProjectLeaveOrder(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ProjectEmployee projectEmployee) {
+    public ProjectLeaveOrder(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ProjectEmployee projectEmployee) {
         setOrderNr(orderNr);
         setOrderDate(orderDate);
         setLeaveDays(leaveDays);

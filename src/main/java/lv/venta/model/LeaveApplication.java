@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Setter
 @Getter
@@ -16,7 +17,7 @@ public class LeaveApplication {
 
     // ATVAĻINĀJUMA_IESNIEGUMS
 
-    @Setter(value = AccessLevel.NONE)
+    //@Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_leave_application")
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -30,7 +31,7 @@ public class LeaveApplication {
     @Column(name = "leave_end_date")
     private LocalDate leaveEndDate;
 
-    @NotNull
+    // @NotNull
     @Column(name = "application_date")
     private LocalDate applicationDate;
 
@@ -42,17 +43,24 @@ public class LeaveApplication {
     @JoinColumn(name = "id_employee")
     private Employee employee;
 
-    @OneToOne(mappedBy = "leaveApplication")
-    private LeaveApplicationApproval leaveApplicationApproval;
+    @NotNull
+    @Column(name = "status")
+    private Status status;
 
-    @OneToOne(mappedBy = "leaveApplication")
-    private SBLeaveApplicationApproval sBleaveApplicationApproval;
+    @OneToMany(mappedBy = "leaveApplication", cascade = CascadeType.ALL)
+    private List<LeaveApplicationApproval> leaveApplicationApprovalList;
 
-    public LeaveApplication(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate, boolean isApprovedByAll, Employee employee) {
+    @OneToMany(mappedBy = "leaveApplication", cascade = CascadeType.ALL)
+    private List<SBLeaveApplicationApproval> sBLeaveApplicationApprovalList;
+
+    public LeaveApplication(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
+                            boolean isApprovedByAll, Employee employee, Status status) {
         setLeaveStartDate(leaveStartDate);
         setLeaveEndDate(leaveEndDate);
         setApplicationDate(applicationDate);
         setApprovedByAll(isApprovedByAll);
         setEmployee(employee);
+        setStatus(status);
     }
+
 }

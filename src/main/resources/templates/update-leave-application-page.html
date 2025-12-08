@@ -1,0 +1,31 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Labot atvaļinājuma iesniegumu</p>
+
+<form action="#"
+      th:action="@{/application/update/{id}(id=${leaveApplication.idLeaveApplication})}"
+      th:object="${leaveApplication}"
+      method="post">
+    <table>
+        <tr>
+            <td>Ievadi atvaļinājuma sākuma datumu:</td>
+            <td>
+                <input type="date" th:field="*{leaveStartDate}"/>
+            </td>
+        </tr>
+        <tr>
+            <td>Ievadi atvaļinājuma beigu datumu:</td>
+            <td>
+                <input type="date" th:field="*{leaveEndDate}"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <button type="submit">Saglabāt izmaiņas</button>
+            </td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>

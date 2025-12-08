@@ -1,0 +1,43 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Labot rīkojumu</p>
+
+<form action="#"
+      th:action="@{/project/order/update/{id}(id=${updatedProjectLeaveOrder.idProjectLeaveOrder})}"
+      th:object="${updatedProjectLeaveOrder}"
+      method="post">
+
+    <table>
+
+        <input type="hidden" th:field="*{orderNr}" />
+        <input type="hidden" th:field="*{leaveDays}" />
+        <input type="hidden" th:field="*{orderDate}" />
+        <input type="hidden" th:field="*{projectEmployee.idProjectEmployee}" />
+
+        <tr>
+            <td>Ievadi perioda sākumu:</td>
+            <td>
+                <input type="date" th:field="*{periodStartDate}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Ievadi perioda beigas:</td>
+            <td>
+                <input type="date" th:field="*{periodEndDate}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <button type="submit">Saglabāt izmaiņas</button>
+            </td>
+        </tr>
+
+    </table>
+
+</form>
+
+</body>
+</html>

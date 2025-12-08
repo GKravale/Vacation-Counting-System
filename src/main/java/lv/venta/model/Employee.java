@@ -15,6 +15,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -30,7 +31,7 @@ public class Employee {
 
     // DARBINIEKS
 	
-	//@Setter(value = AccessLevel.NONE)
+	// @Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_employee")
 	@GeneratedValue(strategy = GenerationType.AUTO)
@@ -80,7 +81,7 @@ public class Employee {
     @OneToMany(mappedBy = "employee")
     @ToString.Exclude
     private Collection<ScienceBaseElection> scienceBaseElection;
-    
+
     @Column(name = "is_deleted")
 	private boolean deleted = false;
 

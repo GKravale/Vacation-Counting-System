@@ -1,9 +1,7 @@
 package lv.venta.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -18,26 +16,24 @@ public class SBLeaveOrder {
 
     // ATVAĻINĀJUMA_RĪKOJUMI_ZIN_BĀZEI
 
-    @Setter(value = AccessLevel.NONE)
+    // @Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_science_base_leave_order")
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int idProjectLeaveOrder;
+    private int idSBLeaveOrder;
 
     @NotNull
-    //TODO @Pattern(regexp = "")
-    @Min(3)
-    @Max(10)
+    @Pattern(regexp = "[A-Z/0-9\\-]{6}")
     @Column(name = "order_nr")
-    private int orderNr;
+    private String orderNr;
 
-    @NotNull
+    // @NotNull
     @Column(name = "order_date")
     private LocalDate orderDate;
 
     @NotNull
     @Min(1)
-    @Max(20) // japarliecinas cik daudz var iznemt vienaa reizee
+    @Max(56)
     @Column(name = "leave_days")
     private float leaveDays;
 
@@ -53,7 +49,7 @@ public class SBLeaveOrder {
     @JoinColumn(name = "id_science_base_election")
     private ScienceBaseElection scienceBaseElection;
 
-    public SBLeaveOrder(int orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) {
+    public SBLeaveOrder(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) {
         setOrderNr(orderNr);
         setOrderDate(orderDate);
         setLeaveDays(leaveDays);

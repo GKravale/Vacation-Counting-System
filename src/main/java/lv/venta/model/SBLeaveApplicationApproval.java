@@ -2,6 +2,7 @@ package lv.venta.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -16,14 +17,14 @@ public class SBLeaveApplicationApproval {
 
     // IESNIEGUMA_SASKAŅOJUMS_ZIN_BĀZEI
 
-    @Setter(value = AccessLevel.NONE)
+    // @Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_leave_application_approval")
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int idSBLeaveApplicationApproval;
 
+    // @NotNull
     @Column(name = "approval_date")
-    @NotNull
     private LocalDate approvalDate;
 
     @NotNull
@@ -34,18 +35,24 @@ public class SBLeaveApplicationApproval {
     @JoinColumn(name = "id_employee")
     private Employee approver;
 
-    @OneToOne // TODO japarliecinas vai tiesam OneToOne vai ManyToOne
+    @ManyToOne
     @JoinColumn(name = "id_leave_application")
     private LeaveApplication leaveApplication;
 
-    // TODO OneToMany?
-    // TODO iDZinātnesBāzesIevēlēšana
+    @ManyToOne
+    @JoinColumn(name = "id_science_base_election")
+    private ScienceBaseElection scienceBaseElection;
 
+    @Column(name = "rejection_reason")
+    @Pattern(regexp = "^[A-Za-zĀ-ž0-9 .,!?()'\"\\-]{1,500}$")
+    private String rejectionReason;
 
-    public SBLeaveApplicationApproval(LocalDate approvalDate, boolean isApproved, Employee approver, LeaveApplication leaveApplication) {
+    public SBLeaveApplicationApproval(LocalDate approvalDate, boolean isApproved, Employee approver,
+                                      LeaveApplication leaveApplication, ScienceBaseElection scienceBaseElection) {
         setApprovalDate(approvalDate);
         setApproved(isApproved);
         setApprover(approver);
         setLeaveApplication(leaveApplication);
+        setScienceBaseElection(scienceBaseElection);
     }
 }

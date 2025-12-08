@@ -1,0 +1,59 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Jauns rīkojums zinātnes bāzei</p>
+
+<form action="#"
+      th:action="@{/sciencebase/order/create}"
+      th:object="${createSBLeaveOrder}"
+      method="post">
+
+    <table>
+
+        <tr>
+            <td>Ievadi rīkojuma Nr:</td>
+            <td>
+                <input type="text" th:field="*{orderNr}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Ievadi atvaļinājuma dienas:</td>
+            <td>
+                <input type="number" th:field="*{leaveDays}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Ievadi perioda sākumu:</td>
+            <td>
+                <input type="date" th:field="*{periodStartDate}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Ievadi perioda beigas:</td>
+            <td>
+                <input type="date" th:field="*{periodEndDate}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Zinātnes bāzes ievēlēšanas ID:</td>
+            <td>
+                <input type="number" th:field="*{scienceBaseElection.idScienceBaseElection}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <button type="submit">Saglabāt</button>
+            </td>
+        </tr>
+
+    </table>
+
+</form>
+
+</body>
+</html>

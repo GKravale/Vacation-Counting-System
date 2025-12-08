@@ -16,7 +16,7 @@ public class SBLeaveCalculation {
 
     // ATVAĻINĀJUMU_APRĒĶINS_ZIN_BĀZEI
 
-    @Setter(value = AccessLevel.NONE)
+    // @Setter(value = AccessLevel.NONE)
     @Id
     @Column(name = "id_science_base_leave_calculation")
     @GeneratedValue(strategy = GenerationType.AUTO)

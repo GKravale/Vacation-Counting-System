@@ -1,0 +1,38 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Labot atvaļinājuma aprēķinu</p>
+
+<form action="#"
+      th:action="@{/project/calculation/update/{id}(id=${updatedProjectLeaveCalculation.idProjectLeaveCalculation})}"
+      th:object="${updatedProjectLeaveCalculation}"
+      method="post">
+
+    <table>
+
+        <tr>
+            <td>Ievadi kopējās atvaļinājuma dienas:</td>
+            <td>
+                <input type="number" th:field="*{totalLeaveDays}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Ievadi atlikušās atvaļinājuma dienas:</td>
+            <td>
+                <input type="number" th:field="*{remainingLeaveDays}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <button type="submit">Saglabāt izmaiņas</button>
+            </td>
+        </tr>
+
+    </table>
+
+</form>
+
+</body>
+</html>

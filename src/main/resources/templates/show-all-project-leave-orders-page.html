@@ -1,0 +1,30 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Rīkojumi projektiem:</p>
+
+<table>
+    <tr>
+        <td>ID</td>
+        <td>Rīkojuma Nr.</td>
+        <td>Rīkojuma datums</td>
+        <td>Atvaļinājuma dienas</td>
+        <td>Perioda sākums</td>
+        <td>Perioda beigas</td>
+        <td>Darbinieks</td>
+    </tr>
+
+    <tr th:each="order : ${allProjectLeaveOrders}">
+        <td th:text="${order.idProjectLeaveOrder}"></td>
+        <td th:text="${order.orderNr}"></td>
+        <td th:text="${order.orderDate}"></td>
+        <td th:text="${order.leaveDays}"></td>
+        <td th:text="${order.periodStartDate}"></td>
+        <td th:text="${order.periodEndDate}"></td>
+        <td th:text="${order.projectEmployee.idProjectEmployee}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

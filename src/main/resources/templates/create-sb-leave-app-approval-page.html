@@ -1,0 +1,52 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Jauns iesnieguma apstiprinājums (ScienceBase)</p>
+
+<form action="#"
+      th:action="@{/sciencebase/application/approval/create}"
+      th:object="${createSBLeaveAppApproval}"
+      method="post">
+
+    <table>
+
+        <tr>
+            <td>Vai apstiprināts?</td>
+            <td>
+                <input type="checkbox" th:field="*{approved}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Apstiprinātājs:</td>
+            <td>
+                <input type="number" th:field="*{approver.idEmployee}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Iesnieguma ID:</td>
+            <td>
+                <input type="number" th:field="*{leaveApplication.idLeaveApplication}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Zinātnes bāzes ievēlēšanas ID:</td>
+            <td>
+                <input type="number" th:field="*{scienceBaseElection.idScienceBaseElection}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <button type="submit">Saglabāt</button>
+            </td>
+        </tr>
+
+    </table>
+
+</form>
+
+</body>
+</html>

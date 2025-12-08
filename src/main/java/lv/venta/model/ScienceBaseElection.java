@@ -19,7 +19,7 @@ import lombok.ToString;
 @Entity
 public class ScienceBaseElection {
 
-	@Setter(value = AccessLevel.NONE)
+	// @Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_science_base_election")
 	@GeneratedValue(strategy = GenerationType.AUTO)
@@ -44,8 +44,11 @@ public class ScienceBaseElection {
     @OneToMany(mappedBy = "scienceBaseElection")
     private List<SBLeaveCalculation> sbLeaveCalculationList;
 
-	@Column(name = "is_deleted")
-	private boolean deleted = false;
+    @OneToMany(mappedBy = "scienceBaseElection", cascade = CascadeType.ALL)
+    private List<SBLeaveApplicationApproval> sBLeaveApplicationApprovalList;
+
+    @Column(name = "is_deleted")
+    private boolean deleted = false;
 
 	public ScienceBaseElection(ScienceBase scienceBase, Employee employee, LocalDate startDate, LocalDate endDate, boolean deleted) {
 		setScienceBase(scienceBase);
@@ -54,7 +57,4 @@ public class ScienceBaseElection {
 		setEndDate(endDate);
 		setDeleted(deleted);
 	}
-	
-	
-
 }

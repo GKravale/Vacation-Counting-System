@@ -1,0 +1,31 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Rīkojumi zinātnes bāzei:</p>
+
+<table>
+
+    <tr>
+        <td>ID</td>
+        <td>Rīkojuma Nr.</td>
+        <td>Rīkojuma datums</td>
+        <td>Atvaļinājuma dienas</td>
+        <td>Perioda sākums</td>
+        <td>Perioda beigas</td>
+        <td>Zinātnes bāzes ievēlēšana</td>
+    </tr>
+
+    <tr th:each="order : ${allSBLeaveOrders}">
+        <td th:text="${order.idSBLeaveOrder}"></td>
+        <td th:text="${order.orderNr}"></td>
+        <td th:text="${order.orderDate}"></td>
+        <td th:text="${order.leaveDays}"></td>
+        <td th:text="${order.periodStartDate}"></td>
+        <td th:text="${order.periodEndDate}"></td>
+        <td th:text="${order.scienceBaseElection.idScienceBaseElection}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

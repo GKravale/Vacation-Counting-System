@@ -1,0 +1,45 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<p>Jauns atvaļinājuma aprēķins zinātnes bāzei</p>
+
+<form action="#"
+      th:action="@{/sciencebase/calculation/create}"
+      th:object="${createSBLeaveCalculation}"
+      method="post">
+
+    <table>
+
+        <tr>
+            <td>Kopējais atvaļinājuma dienu skaits:</td>
+            <td>
+                <input type="number" th:field="*{totalLeaveDays}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Atlikušās atvaļinājuma dienas:</td>
+            <td>
+                <input type="number" th:field="*{remainingLeaveDays}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Zinātnes bāzes ievēlēšanas ID:</td>
+            <td>
+                <input type="number" th:field="*{scienceBaseElection.idScienceBaseElection}"/>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <button type="submit">Saglabāt</button>
+            </td>
+        </tr>
+
+    </table>
+
+</form>
+
+</body>
+</html>
