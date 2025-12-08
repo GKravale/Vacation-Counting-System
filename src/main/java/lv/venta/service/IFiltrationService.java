@@ -1,6 +1,7 @@
 package lv.venta.service;
 
 import lv.venta.model.Project;
+import lv.venta.model.ScienceBase;
 import lv.venta.model.ScienceBaseElection;
 
 import java.util.Collection;
@@ -10,7 +11,7 @@ public interface IFiltrationService {
 
     Collection<Project> retrieveAllProjectsByEmployeeId(int idEmployee) throws Exception;
 
-    Collection<ScienceBaseElection> retrieveAllSBElectionsByEmployeeId(int idEmployee) throws Exception;
+    Collection<ScienceBase> retrieveAllScienceBasesByEmployeeId(int idEmployee) throws Exception;
 
     float retrieveRemainingLeaveDaysByEmployeeAndProject(int employeeId, int projectId) throws Exception;
 

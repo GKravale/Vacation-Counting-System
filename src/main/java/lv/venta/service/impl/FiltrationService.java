@@ -6,6 +6,7 @@ import lv.venta.service.IFiltrationService;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.Collection;
+import java.util.List;
 
 public class FiltrationService implements IFiltrationService {
 
@@ -24,6 +25,12 @@ public class FiltrationService implements IFiltrationService {
     @Autowired
     private ISBLeaveCalculationRepo sbLeaveCalculationRepo;
 
+    @Autowired
+    private IProjectRepo projectRepo;
+
+    @Autowired
+    private IScienceBaseRepo scienceBaseRepo;
+
     @Override
     public String retrieveEmployeeNameAndSurnameById(int idEmployee) throws Exception {
         Employee employee =
@@ -34,17 +41,22 @@ public class FiltrationService implements IFiltrationService {
 
     @Override
     public Collection<Project> retrieveAllProjectsByEmployeeId(int idEmployee) throws Exception {
-        Employee employee =
-                employeeRepo.findById(idEmployee).orElseThrow(() -> new Exception("Darbinieks ar ID: (" + idEmployee + ") nav atrasts."));
-        return employee.getProjects();
+        List<Project> projects = projectRepo.findByProjectEmployees_Employee_IdEmployee(idEmployee);
 
+        if (projects.isEmpty()) {
+            throw new Exception("Darbinieks ar ID (" + idEmployee + ") nav piesaistīts nevienam projektam.");
+        }
+        return projects;
     }
 
     @Override
-    public Collection<ScienceBaseElection> retrieveAllSBElectionsByEmployeeId(int idEmployee) throws Exception {
-        Employee employee =
-                employeeRepo.findById(idEmployee).orElseThrow(() -> new Exception("Darbinieks ar ID: (" + idEmployee + ") nav atrasts."));
-        return employee.getScienceBaseElection();
+    public Collection<ScienceBase> retrieveAllScienceBasesByEmployeeId(int idEmployee) throws Exception {
+        List<ScienceBase> scienceBases = scienceBaseRepo.findByScienceBaseElections_Employee_IdEmployee(idEmployee);
+
+        if (scienceBases.isEmpty()) {
+            throw new Exception("Darbinieks ar ID (" + idEmployee + ") nav piesaistīts nevienai zinātnes bāzei.");
+        }
+        return scienceBases;
     }
 
     @Override
