@@ -76,7 +76,7 @@ public class VacationCountingSystemApplication {
                 projectEmployeeRepo.save(pE1);
                 projectEmployeeRepo.save(pE2);
 
-                LeaveApplication lApp1 = new LeaveApplication(LocalDate.now(), LocalDate.now(), LocalDate.now(), false, e1);
+                LeaveApplication lApp1 = new LeaveApplication(LocalDate.now(), LocalDate.now(), LocalDate.now(), false, e1, Status.SUBMITTED);
                 leaveApplicationRepo.save(lApp1);
 
                 LeaveApplicationApproval lAppA1 = new LeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, pE1);
