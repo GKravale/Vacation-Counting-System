@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Department Details</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <td th:text="${department.idDepartment}"></td>
+    </tr>
+    <tr>
+        <th>Title</th>
+        <td th:text="${department.title}"></td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/department/CRUD/all}">Back</a> |
+<a th:href="@{/department/CRUD/update/{id}(id=${department.idDepartment})}">Edit</a> |
+<a th:href="@{/department/CRUD/delete/{id}(id=${department.idDepartment})}">Delete</a>
+
+</body>
+</html>

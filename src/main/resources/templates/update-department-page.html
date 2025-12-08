@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Update Department</h2>
+<p>Edit the department information:</p>
+
+<form th:action="@{|/department/CRUD/update/${department.idDepartment}|}" 
+      th:object="${department}" 
+      method="post">
+
+    <table border="1" cellpadding="5">
+
+        <input type="hidden" th:field="*{idDepartment}" />
+
+
+        <tr>
+            <td>Title:</td>
+            <td>
+                <input type="text" th:field="*{title}" />
+                <div th:if="${#fields.hasErrors('title')}" 
+                     th:errors="*{title}"
+                     style="color:red">
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+                <button type="submit">Update</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+<br>
+<a th:href="@{/department/CRUD/all}">Back to All Departments</a>
+
+</body>
+</html>

@@ -12,7 +12,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -26,14 +25,14 @@ import lombok.ToString;
 @Entity
 public class StructuralUnit {
 
-	@Setter(value = AccessLevel.NONE)
+	//@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_structural_unit")
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private int idStructuralUnit;
 
 	@NotNull
-	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪa-zāčēģīķļņšū ]+")
+	@Pattern(regexp = "[A-ZĀČĒĢĪĶĻŅŠŪŽa-zāčēģīķļņšū ]+")
 	@Size(min = 3, max = 20)
 	@Column(name = "Title")
 	private String title;
@@ -41,9 +40,13 @@ public class StructuralUnit {
 	@OneToMany(mappedBy = "structuralUnit")
 	@ToString.Exclude
 	private Collection<ScienceBase> scienceBase;
+	
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
 
-	public StructuralUnit(String title) {
+	public StructuralUnit(String title, boolean deleted) {
 		setTitle(title);
+		setDeleted(deleted);
 	}
 
 }

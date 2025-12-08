@@ -12,7 +12,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -26,16 +25,16 @@ import lombok.ToString;
 @Entity
 public class Department {
 
-    // NODAĻA
-	
-	@Setter(value = AccessLevel.NONE)
+	// NODAĻA
+	@NotNull
+	// @Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_department")
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private int idDepartment;
-	
+
 	@NotNull
-	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅa-zēūīļķģšāžčņ ]+")
+	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅŽa-zēūīļķģšāžčņ ]+")
 	@Size(min = 3, max = 30)
 	@Column(name = "title")
 	private String title;
@@ -44,10 +43,12 @@ public class Department {
 	@ToString.Exclude
 	private Collection<Employee> employees;
 
-	public Department(String title) {
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
+
+	public Department(String title, boolean deleted) {
 		setTitle(title);
+		setDeleted(deleted);
 	}
-	
-	
 
 }
