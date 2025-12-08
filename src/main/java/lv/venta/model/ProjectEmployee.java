@@ -7,7 +7,6 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,26 +20,24 @@ import lombok.ToString;
 @Entity
 public class ProjectEmployee {
 
-    // PROJEKTS_DARBINIEKS
+	// PROJEKTS_DARBINIEKS
 
-	@Setter(value = AccessLevel.NONE)
+	//@Setter(value = AccessLevel.NONE)
 	@Id
 	@Column(name = "id_project_employee")
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private int idProjectEmployee;
 
-    @ManyToOne
-    @JoinColumn(name = "id_employee")
-    @ToString.Exclude
-    private Employee employee;
+	@ManyToOne
+	@JoinColumn(name = "id_employee")
+	private Employee employee;
 
-    @ManyToOne
-    @JoinColumn(name = "id_project")
-    @ToString.Exclude
-    private Project project;
+	@ManyToOne
+	@JoinColumn(name = "id_project")
+	private Project project;
 
 	@NotNull
-	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅ]{1}[a-zēūīļķģšāžčņ ]+")
+	@Pattern(regexp = "[A-ZĒŪĪĻĶĢŠĀČŅŽ]{1}[a-zēūīļķģšāžčņ ]+")
 	@Size(min = 3, max = 25)
 	@Column(name = "position")
 	private String position;
@@ -53,20 +50,22 @@ public class ProjectEmployee {
 	@NotNull
 	private LocalDate endDate;
 
-    @OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
-    private List<ProjectLeaveOrder> projectLeaveOrderList;
+	@OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
+	private List<ProjectLeaveOrder> projectLeaveOrderList;
 
-    @OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
-    private List<LeaveApplicationApproval> leaveApplicationApprovalList;
+	@OneToMany(mappedBy = "projectEmployee", cascade = CascadeType.ALL)
+	private List<LeaveApplicationApproval> leaveApplicationApprovalList;
 
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
 
-    public ProjectEmployee(Employee employee, Project project, String position,
-                           LocalDate startDate, LocalDate endDate) {
+	public ProjectEmployee(Employee employee, Project project, String position, LocalDate startDate, LocalDate endDate, boolean deleted) {
 		setEmployee(employee);
 		setProject(project);
 		setPosition(position);
 		setStartDate(startDate);
 		setEndDate(endDate);
+		setDeleted(deleted);
 	}
 
 }

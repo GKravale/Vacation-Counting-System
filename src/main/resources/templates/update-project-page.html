@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Update Project</h2>
+<p>Edit the project information:</p>
+
+<form th:action="@{/project/CRUD/update/{id}(id=${project.idProject})}"
+      th:object="${project}"
+      method="post">
+
+    <table border="1" cellpadding="5">
+
+        <input type="hidden" th:field="*{idProject}" />
+
+        <tr>
+            <td>Title:</td>
+            <td>
+                <input type="text" th:field="*{title}" />
+                <div th:if="${#fields.hasErrors('title')}"
+                     th:errors="*{title}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Number:</td>
+            <td>
+                <input type="text" th:field="*{number}" />
+                <div th:if="${#fields.hasErrors('number')}"
+                     th:errors="*{number}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Start Date:</td>
+            <td>
+                <input type="date" class="form-control" name="startDate" th:value="${startDate}" />
+                <div th:if="${#fields.hasErrors('startDate')}"
+                     th:errors="*{startDate}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>End Date:</td>
+            <td>
+                <input type="date" class="form-control" name="endDate" th:value="${endDate}" />
+                <div th:if="${#fields.hasErrors('endDate')}"
+                     th:errors="*{endDate}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Leave Approver:</td>
+            <td>
+                <select th:field="*{leaveApprover.idEmployee}">
+                    <option th:each="emp : ${employees}"
+                            th:value="${emp.idEmployee}"
+                            th:text="${emp.name + ' ' + emp.surname}"
+                            th:selected="${project.leaveApprover != null 
+                                          && emp.idEmployee == project.leaveApprover.idEmployee}">
+                    </option>
+                </select>
+
+                <div th:if="${#fields.hasErrors('leaveApprover')}"
+                     th:errors="*{leaveApprover}"
+                     style="color:red;">
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+                <button type="submit">Update</button>
+            </td>
+        </tr>
+
+    </table>
+</form>
+
+<br>
+<a th:href="@{/project/CRUD/all}">Back to All Projects</a>
+
+</body>
+</html>

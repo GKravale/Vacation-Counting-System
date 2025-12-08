@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Science Base Details</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <td th:text="${scienceBase.idScienceBase}"></td>
+    </tr>
+    <tr>
+        <th>Position Title</th>
+        <td th:text="${scienceBase.positionTitle}"></td>
+    </tr>
+    <tr>
+        <th>Structural Unit</th>
+        <td th:text="${scienceBase.structuralUnit.title}"></td>
+    </tr>
+    <tr>
+        <th>Approver</th>
+        <td th:text="${scienceBase.approver.name + ' ' + scienceBase.approver.surname}"></td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/scienceBase/CRUD/all}">Back</a> |
+<a th:href="@{/scienceBase/CRUD/update/{id}(id=${scienceBase.idScienceBase})}">Edit</a> |
+<a th:href="@{/scienceBase/CRUD/delete/{id}(id=${scienceBase.idScienceBase})}">Delete</a>
+
+</body>
+</html>

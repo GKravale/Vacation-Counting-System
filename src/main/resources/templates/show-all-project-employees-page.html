@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>All Project Employees</h2>
+<a th:href="@{/projectEmployee/CRUD/create}">Create New</a>
+<br><br>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Position</th>
+			<th>Employee</th>
+			<th>Project</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="pe : ${projectEmployees}">
+            <td th:text="${pe.idProjectEmployee}"></td>
+            <td th:text="${pe.position}"></td>
+			<td th:text="${pe.employee.name + ' ' + pe.employee.surname}"></td>
+			<td th:text="${pe.project.title}"></td>
+            <td th:text="${pe.startDate}"></td>
+            <td th:text="${pe.endDate}"></td>
+
+            <td>
+                <a th:href="@{/projectEmployee/CRUD/all/{id}(id=${pe.idProjectEmployee})}">View</a> |
+                <a th:href="@{/projectEmployee/CRUD/update/{id}(id=${pe.idProjectEmployee})}">Edit</a> |
+                <a th:href="@{/projectEmployee/CRUD/delete/{id}(id=${pe.idProjectEmployee})}">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
