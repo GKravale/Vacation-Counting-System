@@ -2,7 +2,7 @@ package lv.venta.service.impl;
 
 import lv.venta.model.ProjectEmployee;
 import lv.venta.model.ProjectLeaveOrder;
-import lv.venta.repo.IProjectEmployee;
+import lv.venta.repo.IProjectEmployeeRepo;
 import lv.venta.repo.IProjectLeaveOrderRepo;
 import lv.venta.service.IProjectLeaveOrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +18,7 @@ public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
     private IProjectLeaveOrderRepo projectLeaveOrderRepo;
 
     @Autowired
-    private IProjectEmployee projectEmployeeRepo;
+    private IProjectEmployeeRepo projectEmployeeRepo;
 
     @Override
     public void create(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,

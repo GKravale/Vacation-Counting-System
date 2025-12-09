@@ -11,5 +11,5 @@ public interface IScienceBaseRepo extends JpaRepository<ScienceBase, Integer>{
 
 	ArrayList<ScienceBase> findByDeletedFalse();
 
-    List<ScienceBase> findByScienceBaseElections_Employee_IdEmployee(int idEmployee);
+    List<ScienceBase> findByScienceBaseElection_Employee_IdEmployee(int idEmployee);
 }

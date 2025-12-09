@@ -4,10 +4,12 @@ import lv.venta.model.*;
 import lv.venta.repo.*;
 import lv.venta.service.IFiltrationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.Collection;
 import java.util.List;
 
+@Service
 public class FiltrationService implements IFiltrationService {
 
     @Autowired
@@ -51,7 +53,7 @@ public class FiltrationService implements IFiltrationService {
 
     @Override
     public Collection<ScienceBase> retrieveAllScienceBasesByEmployeeId(int idEmployee) throws Exception {
-        List<ScienceBase> scienceBases = scienceBaseRepo.findByScienceBaseElections_Employee_IdEmployee(idEmployee);
+        List<ScienceBase> scienceBases = scienceBaseRepo.findByScienceBaseElection_Employee_IdEmployee(idEmployee);
 
         if (scienceBases.isEmpty()) {
             throw new Exception("Darbinieks ar ID (" + idEmployee + ") nav piesaistīts nevienai zinātnes bāzei.");
