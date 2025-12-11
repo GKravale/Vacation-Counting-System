@@ -80,7 +80,7 @@ public class LeaveApplicationController {
             try {
                 leaveApplicationService.create(leaveApplication.getLeaveStartDate(),
                         leaveApplication.getLeaveEndDate(), leaveApplication.getApplicationDate(),
-                        leaveApplication.isApprovedByAll(), leaveApplication.getEmployee());
+                        leaveApplication.isApprovedByAll(), leaveApplication.getEmployee(), leaveApplication.getStatus());
                 return "redirect:/application/show/all";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());

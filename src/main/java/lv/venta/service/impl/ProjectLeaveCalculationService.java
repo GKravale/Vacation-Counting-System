@@ -2,7 +2,7 @@ package lv.venta.service.impl;
 
 import lv.venta.model.ProjectEmployee;
 import lv.venta.model.ProjectLeaveCalculation;
-import lv.venta.repo.IProjectEmployee;
+import lv.venta.repo.IProjectEmployeeRepo;
 import lv.venta.repo.IProjectLeaveCalculationRepo;
 import lv.venta.service.IProjectLeaveCalculationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +17,7 @@ public class ProjectLeaveCalculationService implements IProjectLeaveCalculationS
     private IProjectLeaveCalculationRepo projectLeaveCalculationRepo;
 
     @Autowired
-    private IProjectEmployee projectEmployeeRepo;
+    private IProjectEmployeeRepo projectEmployeeRepo;
 
     @Override
     public void create(float totalLeaveDays, float remainingLeaveDays, ProjectEmployee projectEmployee) throws Exception {

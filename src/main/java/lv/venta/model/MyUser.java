@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -44,11 +45,16 @@ public class MyUser {
 	@ManyToOne
 	@JoinColumn(name = "AId")
 	private MyAuthority authority;
+	
+	@OneToOne
+	@JoinColumn(name = "idEmployee")
+	private Employee employee;
 
-	public MyUser(String username, String password, MyAuthority autority) {
+	public MyUser(String username, String password, MyAuthority autority, Employee employee) {
 		setUsername(username);
 		setPassword(password);
 		setAuthority(autority);
+		setEmployee(employee);
 	}
 
 }

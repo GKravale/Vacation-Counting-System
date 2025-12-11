@@ -103,8 +103,8 @@ public class VacationCountingSystemApplication {
                 authRepo.save(auth1);
                 authRepo.save(auth2);
 
-                MyUser u1 = new MyUser("user", encoder.encode("user"), auth1);
-                MyUser u2 = new MyUser("admin", encoder.encode("admin"), auth2);
+                MyUser u1 = new MyUser("user", encoder.encode("user"), auth1, e1);
+                MyUser u2 = new MyUser("admin", encoder.encode("admin"), auth2, e2);
                 userRepo.save(u1);
                 userRepo.save(u2);
 			}

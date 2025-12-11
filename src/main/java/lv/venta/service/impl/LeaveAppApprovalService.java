@@ -4,7 +4,7 @@ import lv.venta.model.*;
 import lv.venta.repo.IEmployeeRepo;
 import lv.venta.repo.ILeaveApplicationApprovalRepo;
 import lv.venta.repo.ILeaveApplicationRepo;
-import lv.venta.repo.IProjectEmployee;
+import lv.venta.repo.IProjectEmployeeRepo;
 import lv.venta.service.ILeaveAppApprovalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -22,7 +22,7 @@ public class LeaveAppApprovalService implements ILeaveAppApprovalService {
     private IEmployeeRepo employeeRepo;
 
     @Autowired
-    private IProjectEmployee projectEmployeeRepo;
+    private IProjectEmployeeRepo projectEmployeeRepo;
 
     @Autowired
     private ILeaveApplicationRepo leaveApplicationRepo;
