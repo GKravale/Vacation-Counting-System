@@ -37,11 +37,15 @@ public class SBLeaveCalculation {
     @ManyToOne
     @JoinColumn(name = "id_science_base_election")
     private ScienceBaseElection scienceBaseElection;
+    
+    @Column(name = "is_deleted")
+	private boolean deleted = false;
 
-    public SBLeaveCalculation(float totalLeaveDays, float remainingLeaveDays, ScienceBaseElection scienceBaseElection) {
+    public SBLeaveCalculation(float totalLeaveDays, float remainingLeaveDays, ScienceBaseElection scienceBaseElection, boolean deleted) {
         setTotalLeaveDays(totalLeaveDays);
         setRemainingLeaveDays(remainingLeaveDays);
         setScienceBaseElection(scienceBaseElection);
+        setDeleted(deleted);
     }
 
 }

@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -37,7 +38,7 @@ public class LeaveAppApprovalService implements ILeaveAppApprovalService {
 
         if (!leaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
             LeaveApplicationApproval newLeaveApplicationApproval = new LeaveApplicationApproval(approvalDate,
-                    isApproved, approver, leaveApplication, projectEmployee);
+                    isApproved, approver, leaveApplication, projectEmployee, false);
             leaveAppApprovalRepo.save(newLeaveApplicationApproval);
         } else {
             throw new Exception("Šāds iesnieguma apstiprinājums jau eksistē.");
@@ -55,10 +56,43 @@ public class LeaveAppApprovalService implements ILeaveAppApprovalService {
 
     @Override
     public List<LeaveApplicationApproval> retrieveAll() throws Exception {
-        if (leaveAppApprovalRepo.count() == 0) {
+        ArrayList<LeaveApplicationApproval> lAppApproval = new ArrayList<>(leaveAppApprovalRepo.findByDeletedFalse());
+    	if (lAppApproval.isEmpty()) {
             throw new Exception("Datubāzē nav neviena iesnieguma apstiprinājuma.");
         }
-        return leaveAppApprovalRepo.findAll();
+    	
+    	Employee fakeEmp = new Employee();
+        fakeEmp.setName("N/A");
+        fakeEmp.setSurname("N/A");
+
+        LeaveApplication fakeLeave = new LeaveApplication();
+        fakeLeave.setIdLeaveApplication(0);
+
+        ProjectEmployee fakeProjectEmp = new ProjectEmployee();
+        fakeProjectEmp.setIdProjectEmployee(0);
+
+        for (LeaveApplicationApproval app : lAppApproval) {
+
+            // Approver
+            Employee emp = app.getApprover();
+            if (emp != null && emp.isDeleted()) {
+                app.setApprover(fakeEmp);
+            }
+
+            // LeaveApplication
+            LeaveApplication leave = app.getLeaveApplication();
+            if (leave != null && leave.isDeleted()) {
+                app.setLeaveApplication(fakeLeave);
+            }
+
+            // ProjectEmployee
+            ProjectEmployee pe = app.getProjectEmployee();
+            if (pe != null && pe.isDeleted()) {
+                app.setProjectEmployee(fakeProjectEmp);
+            }
+        }
+
+        return lAppApproval;
     }
 
     @Override

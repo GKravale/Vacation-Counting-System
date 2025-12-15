@@ -22,7 +22,7 @@ public class SBLeaveCalculationService implements ISBLeaveCalculationService {
         }
         if (!sBLeaveCalculationRepo.existsByScienceBaseElection(scienceBaseElection)) {
             SBLeaveCalculation newSBLCalculation = new SBLeaveCalculation(totalLeaveDays, remainingLeaveDays,
-                    scienceBaseElection);
+                    scienceBaseElection, false);
             sBLeaveCalculationRepo.save(newSBLCalculation);
         } else {
             throw new Exception("Atvaļinājuma aprēķins zinātnes bāzes ievēlētam darbiniekam " + scienceBaseElection + " " + "jau eksistē.");

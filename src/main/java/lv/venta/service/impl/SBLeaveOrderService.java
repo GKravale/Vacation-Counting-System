@@ -31,7 +31,7 @@ public class SBLeaveOrderService implements ISBLeaveOrderService {
 
         if (!sBLeaveOrderRepo.existsByOrderNr(orderNr)) {
             SBLeaveOrder newSBLeaveOrder = new SBLeaveOrder(orderNr, orderDate, leaveDays, periodStartDate,
-                    periodEndDate, scienceBaseElection);
+                    periodEndDate, scienceBaseElection, false);
             sBLeaveOrderRepo.save(newSBLeaveOrder);
         } else {
             throw new Exception("Rīkojums ar Nr: (" + orderNr + ") jau eksistē.");

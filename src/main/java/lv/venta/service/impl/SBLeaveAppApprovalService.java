@@ -28,7 +28,7 @@ public class SBLeaveAppApprovalService implements ISBLeaveAppApprovalService {
 
         if (!sBLeaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
             SBLeaveApplicationApproval newSBLeaveApplicationApproval = new SBLeaveApplicationApproval(approvalDate,
-                    isApproved, approver, leaveApplication, scienceBaseElection);
+                    isApproved, approver, leaveApplication, scienceBaseElection, false);
             sBLeaveAppApprovalRepo.save(newSBLeaveApplicationApproval);
         } else {
             throw new Exception("Šāds iesnieguma apstiprinājums jau eksistē.");

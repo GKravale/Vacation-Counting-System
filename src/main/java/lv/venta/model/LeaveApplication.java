@@ -52,15 +52,19 @@ public class LeaveApplication {
 
     @OneToMany(mappedBy = "leaveApplication", cascade = CascadeType.ALL)
     private List<SBLeaveApplicationApproval> sBLeaveApplicationApprovalList;
+    
+    @Column(name = "is_deleted")
+	private boolean deleted = false;
 
     public LeaveApplication(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
-                            boolean isApprovedByAll, Employee employee, Status status) {
+                            boolean isApprovedByAll, Employee employee, Status status, boolean deleted) {
         setLeaveStartDate(leaveStartDate);
         setLeaveEndDate(leaveEndDate);
         setApplicationDate(applicationDate);
         setApprovedByAll(isApprovedByAll);
         setEmployee(employee);
         setStatus(status);
+        setDeleted(deleted);
     }
 
 }

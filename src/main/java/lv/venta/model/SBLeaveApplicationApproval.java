@@ -46,13 +46,17 @@ public class SBLeaveApplicationApproval {
     @Column(name = "rejection_reason")
     @Pattern(regexp = "^[A-Za-zĀ-ž0-9 .,!?()'\"\\-]{1,500}$")
     private String rejectionReason;
+    
+    @Column(name = "is_deleted")
+	private boolean deleted = false;
 
     public SBLeaveApplicationApproval(LocalDate approvalDate, boolean isApproved, Employee approver,
-                                      LeaveApplication leaveApplication, ScienceBaseElection scienceBaseElection) {
+                                      LeaveApplication leaveApplication, ScienceBaseElection scienceBaseElection, boolean deleted) {
         setApprovalDate(approvalDate);
         setApproved(isApproved);
         setApprover(approver);
         setLeaveApplication(leaveApplication);
         setScienceBaseElection(scienceBaseElection);
+        setDeleted(deleted);
     }
 }

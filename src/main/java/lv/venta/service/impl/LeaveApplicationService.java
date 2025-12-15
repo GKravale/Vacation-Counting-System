@@ -28,7 +28,7 @@ public class LeaveApplicationService implements ILeaveApplicationService {
         if (!leaveApplicationRepo.existsByLeaveStartDateAndLeaveEndDateAndEmployee(leaveStartDate, leaveEndDate,
                 employee)) {
             LeaveApplication newLeaveApplication = new LeaveApplication(leaveStartDate, leaveEndDate, applicationDate
-                    , isApprovedByAll, employee, status);
+                    , isApprovedByAll, employee, status, false);
             leaveApplicationRepo.save(newLeaveApplication);
         } else {
             throw new Exception("Šāds iesniegums jau eksistē.");

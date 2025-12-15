@@ -14,47 +14,52 @@ import java.time.LocalDate;
 @Table(name = "science_base_leave_order")
 public class SBLeaveOrder {
 
-    // ATVAĻINĀJUMA_RĪKOJUMI_ZIN_BĀZEI
+	// ATVAĻINĀJUMA_RĪKOJUMI_ZIN_BĀZEI
 
-    // @Setter(value = AccessLevel.NONE)
-    @Id
-    @Column(name = "id_science_base_leave_order")
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private int idSBLeaveOrder;
+	// @Setter(value = AccessLevel.NONE)
+	@Id
+	@Column(name = "id_science_base_leave_order")
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private int idSBLeaveOrder;
 
-    @NotNull
-    @Pattern(regexp = "[A-Z/0-9\\-]{6}")
-    @Column(name = "order_nr")
-    private String orderNr;
+	@NotNull
+	@Pattern(regexp = "[A-Z/0-9\\-]{6}")
+	@Column(name = "order_nr")
+	private String orderNr;
 
-    // @NotNull
-    @Column(name = "order_date")
-    private LocalDate orderDate;
+	// @NotNull
+	@Column(name = "order_date")
+	private LocalDate orderDate;
 
-    @NotNull
-    @Min(1)
-    @Max(56)
-    @Column(name = "leave_days")
-    private float leaveDays;
+	@NotNull
+	@Min(1)
+	@Max(56)
+	@Column(name = "leave_days")
+	private float leaveDays;
 
-    @NotNull
-    @Column(name = "period_start_date")
-    private LocalDate periodStartDate;
+	@NotNull
+	@Column(name = "period_start_date")
+	private LocalDate periodStartDate;
 
-    @NotNull
-    @Column(name = "period_end_date")
-    private LocalDate periodEndDate;
+	@NotNull
+	@Column(name = "period_end_date")
+	private LocalDate periodEndDate;
 
-    @ManyToOne
-    @JoinColumn(name = "id_science_base_election")
-    private ScienceBaseElection scienceBaseElection;
+	@ManyToOne
+	@JoinColumn(name = "id_science_base_election")
+	private ScienceBaseElection scienceBaseElection;
 
-    public SBLeaveOrder(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) {
-        setOrderNr(orderNr);
-        setOrderDate(orderDate);
-        setLeaveDays(leaveDays);
-        setPeriodStartDate(periodStartDate);
-        setPeriodEndDate(periodEndDate);
-        setScienceBaseElection(scienceBaseElection);
-    }
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
+
+	public SBLeaveOrder(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
+			LocalDate periodEndDate, ScienceBaseElection scienceBaseElection, boolean deleted) {
+		setOrderNr(orderNr);
+		setOrderDate(orderDate);
+		setLeaveDays(leaveDays);
+		setPeriodStartDate(periodStartDate);
+		setPeriodEndDate(periodEndDate);
+		setScienceBaseElection(scienceBaseElection);
+		setDeleted(deleted);
+	}
 }

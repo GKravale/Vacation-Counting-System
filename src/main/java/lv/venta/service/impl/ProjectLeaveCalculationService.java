@@ -26,7 +26,7 @@ public class ProjectLeaveCalculationService implements IProjectLeaveCalculationS
         }
         if (!projectLeaveCalculationRepo.existsByProjectEmployee(projectEmployee)) {
             ProjectLeaveCalculation newPLCalculation = new ProjectLeaveCalculation(totalLeaveDays, remainingLeaveDays
-                    , projectEmployee);
+                    , projectEmployee, false);
             projectLeaveCalculationRepo.save(newPLCalculation);
         } else {
             throw new Exception("Atvaļinājuma aprēķins projekta darbiniekam " + projectEmployee + " jau eksistē.");

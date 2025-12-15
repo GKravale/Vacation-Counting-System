@@ -72,6 +72,8 @@ public class SecurityConfig {
 				.requestMatchers("/structuralUnit/CRUD/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/structuralUnit/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/structuralUnit/CRUD/delete/**").hasAuthority("ADMIN")
+				
+				.requestMatchers("/application/approval/**").hasAnyAuthority("USER", "ADMIN")
 				);
 
 		http.formLogin(auth -> auth.permitAll());

@@ -32,7 +32,7 @@ public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
 
         if (!projectLeaveOrderRepo.existsByOrderNr(orderNr)) {
             ProjectLeaveOrder newProjectLeaveOrder = new ProjectLeaveOrder(orderNr, orderDate, leaveDays,
-                    periodStartDate, periodEndDate, projectEmployee);
+                    periodStartDate, periodEndDate, projectEmployee, false);
             projectLeaveOrderRepo.save(newProjectLeaveOrder);
         } else {
             throw new Exception("Rīkojums ar Nr: (" + orderNr + ") jau eksistē.");

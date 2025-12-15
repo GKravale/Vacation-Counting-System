@@ -34,10 +34,14 @@ public class ProjectLeaveCalculation {
     @ManyToOne
     @JoinColumn(name = "project_employee")
     private ProjectEmployee projectEmployee;
+    
+    @Column(name = "is_deleted")
+	private boolean deleted = false;
 
-    public ProjectLeaveCalculation(float totalLeaveDays, float remainingLeaveDays, ProjectEmployee projectEmployee) {
+    public ProjectLeaveCalculation(float totalLeaveDays, float remainingLeaveDays, ProjectEmployee projectEmployee, boolean deleted) {
         setTotalLeaveDays(totalLeaveDays);
         setRemainingLeaveDays(remainingLeaveDays);
         setProjectEmployee(projectEmployee);
+        setDeleted(deleted);
     }
 }

@@ -14,47 +14,52 @@ import java.time.LocalDate;
 @Table(name = "project_leave_order")
 public class ProjectLeaveOrder {
 
-    // ATVAĻINĀJUMU_RĪKOJUMS_PROJEKTIEM
+	// ATVAĻINĀJUMU_RĪKOJUMS_PROJEKTIEM
 
-    // @Setter(value = AccessLevel.NONE)
-    @Id
-    @Column(name = "id_project_leave_order")
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private int idProjectLeaveOrder;
+	// @Setter(value = AccessLevel.NONE)
+	@Id
+	@Column(name = "id_project_leave_order")
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private int idProjectLeaveOrder;
 
-    @NotNull
-    @Pattern(regexp = "[A-Z/0-9\\-]{6}")
-    @Column(name = "order_nr")
-    private String orderNr;
+	@NotNull
+	@Pattern(regexp = "[A-Z/0-9\\-]{6}")
+	@Column(name = "order_nr")
+	private String orderNr;
 
-    // @NotNull
-    @Column(name = "order_date")
-    private LocalDate orderDate;
+	// @NotNull
+	@Column(name = "order_date")
+	private LocalDate orderDate;
 
-    @NotNull
-    @Min(1)
-    @Max(56)
-    @Column(name = "leave_days")
-    private float leaveDays;
+	@NotNull
+	@Min(1)
+	@Max(56)
+	@Column(name = "leave_days")
+	private float leaveDays;
 
-    @NotNull
-    @Column(name = "period_start_date")
-    private LocalDate periodStartDate;
+	@NotNull
+	@Column(name = "period_start_date")
+	private LocalDate periodStartDate;
 
-    @NotNull
-    @Column(name = "period_end_date")
-    private LocalDate periodEndDate;
+	@NotNull
+	@Column(name = "period_end_date")
+	private LocalDate periodEndDate;
 
-    @ManyToOne
-    @JoinColumn(name = "id_project_employee")
-    private ProjectEmployee projectEmployee;
+	@ManyToOne
+	@JoinColumn(name = "id_project_employee")
+	private ProjectEmployee projectEmployee;
 
-    public ProjectLeaveOrder(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate, LocalDate periodEndDate, ProjectEmployee projectEmployee) {
-        setOrderNr(orderNr);
-        setOrderDate(orderDate);
-        setLeaveDays(leaveDays);
-        setPeriodStartDate(periodStartDate);
-        setPeriodEndDate(periodEndDate);
-        setProjectEmployee(projectEmployee);
-    }
+	@Column(name = "is_deleted")
+	private boolean deleted = false;
+
+	public ProjectLeaveOrder(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
+			LocalDate periodEndDate, ProjectEmployee projectEmployee, boolean deleted) {
+		setOrderNr(orderNr);
+		setOrderDate(orderDate);
+		setLeaveDays(leaveDays);
+		setPeriodStartDate(periodStartDate);
+		setPeriodEndDate(periodEndDate);
+		setProjectEmployee(projectEmployee);
+		setDeleted(deleted);
+	}
 }
