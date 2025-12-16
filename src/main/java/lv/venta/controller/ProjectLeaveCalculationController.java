@@ -35,7 +35,7 @@ public class ProjectLeaveCalculationController {
         }
     }
 
-    @GetMapping("/show/{id}")
+    @GetMapping("/show/all/{id}")
     public String getControllerShowProjectLeaveCalculationsByID(@PathVariable(name = "id") Integer id, Model model) {
         try {
             ProjectLeaveCalculation projectLeaveCalculation = projectLeaveCalculationService.retrieveById(id);

@@ -36,7 +36,7 @@ public class SBLeaveAppApprovalController {
         }
     }
 
-    @GetMapping("/show/{id}")
+    @GetMapping("/show/all/{id}")
     public String getControllerShowSBLeaveAppApprovalsByID(@PathVariable(name = "id") Integer id, Model model) {
         try {
             SBLeaveApplicationApproval sBLeaveApplicationApproval = sBLeaveAppApprovalService.retrieveById(id);

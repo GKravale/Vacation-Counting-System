@@ -37,7 +37,7 @@ public class LeaveApplicationController {
         }
     }
 
-    @GetMapping("/show/{id}")
+    @GetMapping("/show/all/{id}")
     public String getControllerShowLeaveApplicationByID(@PathVariable(name = "id") Integer id, Model model) {
         try {
             LeaveApplication leaveApplication = leaveApplicationService.retrieveById(id);

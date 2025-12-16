@@ -37,7 +37,7 @@ public class SBLeaveOrderController {
         }
     }
 
-    @GetMapping("/show/{id}")
+    @GetMapping("/show/all/{id}")
     public String getControllerShowBSLeaveOrderByID(@PathVariable(name = "id") Integer id, Model model) {
         try {
             SBLeaveOrder sbLeaveOrder = sbLeaveOrderService.retrieveById(id);

@@ -39,7 +39,7 @@ public class LeaveAppApprovalController {
         }
     }
 
-    @GetMapping("/show/{id}")
+    @GetMapping("/show/all/{id}")
     public String getControllerShowLeaveAppApprovalsByID(@PathVariable(name = "id") Integer id, Model model) {
         try {
             LeaveApplicationApproval leaveApplicationApproval = leaveAppApprovalService.retrieveById(id);

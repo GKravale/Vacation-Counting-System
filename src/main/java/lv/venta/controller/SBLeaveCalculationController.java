@@ -35,7 +35,7 @@ public class SBLeaveCalculationController {
         }
     }
 
-    @GetMapping("/show/{id}")
+    @GetMapping("/show/all/{id}")
     public String getControllerShowSBLeaveCalculationsByID(@PathVariable(name = "id") Integer id, Model model) {
         try {
             SBLeaveCalculation sbLeaveCalculation = sbLeaveCalculationService.retrieveById(id);

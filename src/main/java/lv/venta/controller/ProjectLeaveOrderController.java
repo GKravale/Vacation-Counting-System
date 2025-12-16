@@ -37,7 +37,7 @@ public class ProjectLeaveOrderController {
         }
     }
 
-    @GetMapping("/show/{id}")
+    @GetMapping("/show/all/{id}")
     public String getControllerShowProjectLeaveOrderByID(@PathVariable(name = "id") Integer id, Model model) {
         try {
             ProjectLeaveOrder projectLeaveOrder = projectLeaveOrderService.retrieveById(id);
