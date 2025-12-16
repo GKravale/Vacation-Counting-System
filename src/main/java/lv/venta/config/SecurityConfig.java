@@ -74,6 +74,18 @@ public class SecurityConfig {
 				.requestMatchers("/structuralUnit/CRUD/delete/**").hasAuthority("ADMIN")
 				
 				.requestMatchers("/application/approval/**").hasAnyAuthority("USER", "ADMIN")
+				
+				.requestMatchers("/application/**").hasAnyAuthority("USER", "ADMIN")
+				
+				.requestMatchers("/project/calculation/**").hasAnyAuthority("USER", "ADMIN")
+				
+				.requestMatchers("/project/order/**").hasAnyAuthority("USER", "ADMIN")
+				
+				.requestMatchers("/sciencebase/application/approval/**").hasAnyAuthority("USER", "ADMIN")
+				
+				.requestMatchers("/sciencebase/calculation/**").hasAnyAuthority("USER", "ADMIN")
+				
+				.requestMatchers("/sciencebase/order/**").hasAnyAuthority("USER", "ADMIN")
 				);
 
 		http.formLogin(auth -> auth.permitAll());

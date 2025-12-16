@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -41,16 +42,41 @@ public class LeaveApplicationService implements ILeaveApplicationService {
         if (idLeaveApplication < 0) {
             throw new Exception("Id nevar būt negatīvs");
         }
+        
+        LeaveApplication lApp = leaveApplicationRepo.findById(idLeaveApplication).get();
+        if(lApp.isDeleted()) {
+        	throw new Exception("Leave Application with given id has been deleted");
+        }
+        
+        Employee emp = lApp.getEmployee();
+        if(emp != null && emp.isDeleted()) {
+        	Employee fakeEmp = new Employee();
+    		fakeEmp.setName("N/A");
+    		fakeEmp.setSurname("N/A");
+    		lApp.setEmployee(fakeEmp);
+        }
 
-        return leaveApplicationRepo.findById(idLeaveApplication).orElseThrow(() -> new Exception("Iesniegums ar ID: " + idLeaveApplication + " neeksistē"));
+        return lApp;
     }
 
     @Override
     public List<LeaveApplication> retrieveAll() throws Exception {
-        if (leaveApplicationRepo.count() == 0) {
+        ArrayList<LeaveApplication> lApp = new ArrayList<>(leaveApplicationRepo.findByDeletedFalse());
+    	if (lApp.isEmpty()) {
             throw new Exception("Datubāzē nav neviena iesnieguma.");
         }
-        return leaveApplicationRepo.findAll();
+    	
+        for (LeaveApplication leaveApp : lApp) {
+        	Employee emp = leaveApp.getEmployee();
+        	if(emp != null && emp.isDeleted()) {
+        		Employee fakeEmp = new Employee();
+        		fakeEmp.setName("N/A");
+        		fakeEmp.setSurname("N/A");
+        		leaveApp.setEmployee(fakeEmp);
+        	}
+        }
+        
+        return lApp;
     }
 
     @Override
@@ -77,9 +103,9 @@ public class LeaveApplicationService implements ILeaveApplicationService {
 
         LeaveApplication leaveApplication = retrieveById(idLeaveApplication);
 
-        //TODO  soft delete
+        leaveApplication.setDeleted(true);
 
-        leaveApplicationRepo.delete(leaveApplication);
+        leaveApplicationRepo.save(leaveApplication);
     }
 
 }

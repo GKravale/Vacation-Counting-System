@@ -16,107 +16,139 @@ import java.util.List;
 @Service
 public class LeaveAppApprovalService implements ILeaveAppApprovalService {
 
-    @Autowired
-    private ILeaveApplicationApprovalRepo leaveAppApprovalRepo;
+	@Autowired
+	private ILeaveApplicationApprovalRepo leaveAppApprovalRepo;
 
-    @Autowired
-    private IEmployeeRepo employeeRepo;
+	@Autowired
+	private IEmployeeRepo employeeRepo;
 
-    @Autowired
-    private IProjectEmployeeRepo projectEmployeeRepo;
+	@Autowired
+	private IProjectEmployeeRepo projectEmployeeRepo;
 
-    @Autowired
-    private ILeaveApplicationRepo leaveApplicationRepo;
+	@Autowired
+	private ILeaveApplicationRepo leaveApplicationRepo;
 
-    @Override
-    public void create(LocalDate approvalDate, Boolean isApproved, Employee approver,
-                       LeaveApplication leaveApplication, ProjectEmployee projectEmployee) throws Exception {
+	@Override
+	public void create(LocalDate approvalDate, Boolean isApproved, Employee approver, LeaveApplication leaveApplication,
+			ProjectEmployee projectEmployee) throws Exception {
 
-        if (approvalDate == null || approver == null || leaveApplication == null || isApproved == null || projectEmployee == null) {
-            throw new Exception("Ievades parametri nevar būt tukši.");
-        }
+		if (approvalDate == null || approver == null || leaveApplication == null || isApproved == null
+				|| projectEmployee == null) {
+			throw new Exception("Ievades parametri nevar būt tukši.");
+		}
 
-        if (!leaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
-            LeaveApplicationApproval newLeaveApplicationApproval = new LeaveApplicationApproval(approvalDate,
-                    isApproved, approver, leaveApplication, projectEmployee, false);
-            leaveAppApprovalRepo.save(newLeaveApplicationApproval);
-        } else {
-            throw new Exception("Šāds iesnieguma apstiprinājums jau eksistē.");
-        }
-    }
+		if (!leaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
+			LeaveApplicationApproval newLeaveApplicationApproval = new LeaveApplicationApproval(approvalDate,
+					isApproved, approver, leaveApplication, projectEmployee, false);
+			leaveAppApprovalRepo.save(newLeaveApplicationApproval);
+		} else {
+			throw new Exception("Šāds iesnieguma apstiprinājums jau eksistē.");
+		}
+	}
 
-    @Override
-    public LeaveApplicationApproval retrieveById(int idLeaveApplicationApproval) throws Exception {
-        if (idLeaveApplicationApproval < 0) {
-            throw new Exception("Id nevar būt negatīvs");
-        }
-        return leaveAppApprovalRepo.findById(idLeaveApplicationApproval).orElseThrow(() -> new Exception("Iesnieguma "
-                + "apstiprinājums ar ID: " + idLeaveApplicationApproval + " neeksistē"));
-    }
+	@Override
+	public LeaveApplicationApproval retrieveById(int idLeaveApplicationApproval) throws Exception {
+		if (idLeaveApplicationApproval < 0) {
+			throw new Exception("Id nevar būt negatīvs");
+		}
 
-    @Override
-    public List<LeaveApplicationApproval> retrieveAll() throws Exception {
-        ArrayList<LeaveApplicationApproval> lAppApproval = new ArrayList<>(leaveAppApprovalRepo.findByDeletedFalse());
-    	if (lAppApproval.isEmpty()) {
-            throw new Exception("Datubāzē nav neviena iesnieguma apstiprinājuma.");
-        }
-    	
-    	Employee fakeEmp = new Employee();
-        fakeEmp.setName("N/A");
-        fakeEmp.setSurname("N/A");
+		LeaveApplicationApproval lAppApproval = leaveAppApprovalRepo.findById(idLeaveApplicationApproval).get();
 
-        LeaveApplication fakeLeave = new LeaveApplication();
-        fakeLeave.setIdLeaveApplication(0);
+		if (lAppApproval.isDeleted()) {
+			throw new Exception("Leave Application Approval with given id has been deleted");
+		}
 
-        ProjectEmployee fakeProjectEmp = new ProjectEmployee();
-        fakeProjectEmp.setIdProjectEmployee(0);
+		// Approver
+		Employee emp = lAppApproval.getApprover();
+		if (emp != null && emp.isDeleted()) {
+			Employee fakeEmp = new Employee();
+			fakeEmp.setName("N/A");
+			fakeEmp.setSurname("N/A");
+			lAppApproval.setApprover(fakeEmp);
+		}
 
-        for (LeaveApplicationApproval app : lAppApproval) {
+		// LeaveApplication
+		LeaveApplication leaveApp = lAppApproval.getLeaveApplication();
+		if (leaveApp != null && leaveApp.isDeleted()) {
+			LeaveApplication fakeLeaveApp = new LeaveApplication();
+			fakeLeaveApp.setIdLeaveApplication(0);
+			lAppApproval.setLeaveApplication(fakeLeaveApp);
+		}
 
-            // Approver
-            Employee emp = app.getApprover();
-            if (emp != null && emp.isDeleted()) {
-                app.setApprover(fakeEmp);
-            }
+		// ProjectEmployee
+		ProjectEmployee pe = lAppApproval.getProjectEmployee();
+		if (pe != null && pe.isDeleted()) {
+			ProjectEmployee fakeProjectEmp = new ProjectEmployee();
+			fakeProjectEmp.setIdProjectEmployee(0);
+			lAppApproval.setProjectEmployee(fakeProjectEmp);
+		}
 
-            // LeaveApplication
-            LeaveApplication leave = app.getLeaveApplication();
-            if (leave != null && leave.isDeleted()) {
-                app.setLeaveApplication(fakeLeave);
-            }
+		return lAppApproval;
+	}
 
-            // ProjectEmployee
-            ProjectEmployee pe = app.getProjectEmployee();
-            if (pe != null && pe.isDeleted()) {
-                app.setProjectEmployee(fakeProjectEmp);
-            }
-        }
+	@Override
+	public List<LeaveApplicationApproval> retrieveAll() throws Exception {
+		ArrayList<LeaveApplicationApproval> lAppApproval = new ArrayList<>(leaveAppApprovalRepo.findByDeletedFalse());
+		if (lAppApproval.isEmpty()) {
+			throw new Exception("Datubāzē nav neviena iesnieguma apstiprinājuma.");
+		}
 
-        return lAppApproval;
-    }
+		Employee fakeEmp = new Employee();
+		fakeEmp.setName("N/A");
+		fakeEmp.setSurname("N/A");
 
-    @Override
-    public void updateById(int idLeaveApplicationApproval, Boolean isApproved, Employee approver) throws Exception {
-        LeaveApplicationApproval leaveApplicationApproval = retrieveById(idLeaveApplicationApproval);
+		LeaveApplication fakeLeave = new LeaveApplication();
+		fakeLeave.setIdLeaveApplication(0);
 
-        leaveApplicationApproval.setApproved(isApproved);
-        leaveApplicationApproval.setApprover(approver);
-        leaveApplicationApproval.setApprovalDate(LocalDate.now());
+		ProjectEmployee fakeProjectEmp = new ProjectEmployee();
+		fakeProjectEmp.setIdProjectEmployee(0);
 
-        leaveAppApprovalRepo.save(leaveApplicationApproval);
-    }
+		for (LeaveApplicationApproval app : lAppApproval) {
 
-    @Override
-    public void deleteById(int idLeaveApplicationApproval) throws Exception {
+			// Approver
+			Employee emp = app.getApprover();
+			if (emp != null && emp.isDeleted()) {
+				app.setApprover(fakeEmp);
+			}
 
-        if (idLeaveApplicationApproval < 0) {
-            throw new Exception("Id nevar būt negatīvs");
-        }
+			// LeaveApplication
+			LeaveApplication leave = app.getLeaveApplication();
+			if (leave != null && leave.isDeleted()) {
+				app.setLeaveApplication(fakeLeave);
+			}
 
-        LeaveApplicationApproval leaveApplicationApproval = retrieveById(idLeaveApplicationApproval);
+			// ProjectEmployee
+			ProjectEmployee pe = app.getProjectEmployee();
+			if (pe != null && pe.isDeleted()) {
+				app.setProjectEmployee(fakeProjectEmp);
+			}
+		}
 
-        //TODO soft delete?
+		return lAppApproval;
+	}
 
-        leaveAppApprovalRepo.delete(leaveApplicationApproval);
-    }
+	@Override
+	public void updateById(int idLeaveApplicationApproval, Boolean isApproved, Employee approver) throws Exception {
+		LeaveApplicationApproval leaveApplicationApproval = retrieveById(idLeaveApplicationApproval);
+
+		leaveApplicationApproval.setApproved(isApproved);
+		leaveApplicationApproval.setApprover(approver);
+		leaveApplicationApproval.setApprovalDate(LocalDate.now());
+
+		leaveAppApprovalRepo.save(leaveApplicationApproval);
+	}
+
+	@Override
+	public void deleteById(int idLeaveApplicationApproval) throws Exception {
+
+		if (idLeaveApplicationApproval < 0) {
+			throw new Exception("Id nevar būt negatīvs");
+		}
+
+		LeaveApplicationApproval leaveApplicationApproval = retrieveById(idLeaveApplicationApproval);
+
+		leaveApplicationApproval.setDeleted(true);
+
+		leaveAppApprovalRepo.save(leaveApplicationApproval);
+	}
 }

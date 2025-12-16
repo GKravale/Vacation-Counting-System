@@ -9,6 +9,5 @@ import lv.venta.model.Employee;
 public interface IEmployeeRepo extends JpaRepository<Employee, Integer>{
 
 	ArrayList<Employee> findByDeletedFalse();
-	ArrayList<Employee> findByDepartmentDeletedFalse();
 
 }

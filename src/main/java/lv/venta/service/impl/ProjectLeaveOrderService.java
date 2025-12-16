@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -45,16 +46,41 @@ public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
         if (idProjectLeaveOrder < 0) {
             throw new Exception("Id nevar būt negatīvs");
         }
+        
+        ProjectLeaveOrder pLO = projectLeaveOrderRepo.findById(idProjectLeaveOrder).get();
+        
+        if (pLO.isDeleted()) {
+			throw new Exception("Project Leave Order with given id has been deleted");
+		}
 
-        return projectLeaveOrderRepo.findById(idProjectLeaveOrder).orElseThrow(() -> new Exception("Rīkojums ar ID: " + idProjectLeaveOrder + " neeksistē"));
+		ProjectEmployee projEmp = pLO.getProjectEmployee();
+		if (projEmp != null && projEmp.isDeleted()) {
+			ProjectEmployee fakeProjEmp = new ProjectEmployee();
+			fakeProjEmp.setIdProjectEmployee(0);
+			pLO.setProjectEmployee(fakeProjEmp);
+		}
+
+		return pLO;
     }
 
     @Override
     public List<ProjectLeaveOrder> retrieveAll() throws Exception {
-        if (projectLeaveOrderRepo.count() == 0) {
+        
+    	ArrayList<ProjectLeaveOrder> projectLeaveOrders = new ArrayList<>(projectLeaveOrderRepo.findByDeletedFalse());
+    	if (projectLeaveOrders.isEmpty()) {
             throw new Exception("Datubāzē nav neviena rīkojuma.");
         }
-        return projectLeaveOrderRepo.findAll();
+    	
+    	for (ProjectLeaveOrder pLO : projectLeaveOrders) {
+			ProjectEmployee projEmp = pLO.getProjectEmployee();
+			if (projEmp != null && projEmp.isDeleted()) {
+				ProjectEmployee fakeProjEmp = new ProjectEmployee();
+				fakeProjEmp.setIdProjectEmployee(0);
+				pLO.setProjectEmployee(fakeProjEmp);
+			}
+		}
+    	
+        return projectLeaveOrders;
     }
 
     @Override
@@ -79,14 +105,9 @@ public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
 
         ProjectLeaveOrder projectLeaveOrder = retrieveById(idProjectLeaveOrder);
 
-        ProjectEmployee projectEmployee = projectLeaveOrder.getProjectEmployee();
+        projectLeaveOrder.setDeleted(true);
 
-        if (projectEmployee != null && projectEmployeeRepo.existsById(projectEmployee.getIdProjectEmployee())) {
-            throw new Exception("Atvaļinājuma rīkojumu nevar dzēst, jo tas ir piesaistīts esošam projekta " +
-                    "darbiniekam" + ".");
-        }
-
-        projectLeaveOrderRepo.delete(projectLeaveOrder);
+        projectLeaveOrderRepo.save(projectLeaveOrder);
     }
 
 }
