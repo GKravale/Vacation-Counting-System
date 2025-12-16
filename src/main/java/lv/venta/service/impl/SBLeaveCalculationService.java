@@ -1,8 +1,5 @@
 package lv.venta.service.impl;
 
-import lv.venta.model.Employee;
-import lv.venta.model.LeaveApplication;
-import lv.venta.model.SBLeaveApplicationApproval;
 import lv.venta.model.SBLeaveCalculation;
 import lv.venta.model.ScienceBaseElection;
 import lv.venta.repo.ISBLeaveCalculationRepo;

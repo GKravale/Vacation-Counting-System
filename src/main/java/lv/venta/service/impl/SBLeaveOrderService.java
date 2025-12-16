@@ -9,82 +9,103 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class SBLeaveOrderService implements ISBLeaveOrderService {
 
-    @Autowired
-    private ISBLeaveOrderRepo sBLeaveOrderRepo;
+	@Autowired
+	private ISBLeaveOrderRepo sBLeaveOrderRepo;
 
-    @Autowired
-    private IScienceBaseElectionRepo scienceBaseElectionRepo;
+	@Autowired
+	private IScienceBaseElectionRepo scienceBaseElectionRepo;
 
-    @Override
-    public void create(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
-                       LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) throws Exception {
+	@Override
+	public void create(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
+			LocalDate periodEndDate, ScienceBaseElection scienceBaseElection) throws Exception {
 
-        if (orderDate == null || periodStartDate == null || periodEndDate == null || scienceBaseElection == null || orderNr == null || leaveDays < 3) {
+		if (orderDate == null || periodStartDate == null || periodEndDate == null || scienceBaseElection == null
+				|| orderNr == null || leaveDays < 3) {
 
-            throw new Exception("Ievades parametri nav pareizi vai tie nevar būt tukši.");
-        }
+			throw new Exception("Ievades parametri nav pareizi vai tie nevar būt tukši.");
+		}
 
-        if (!sBLeaveOrderRepo.existsByOrderNr(orderNr)) {
-            SBLeaveOrder newSBLeaveOrder = new SBLeaveOrder(orderNr, orderDate, leaveDays, periodStartDate,
-                    periodEndDate, scienceBaseElection, false);
-            sBLeaveOrderRepo.save(newSBLeaveOrder);
-        } else {
-            throw new Exception("Rīkojums ar Nr: (" + orderNr + ") jau eksistē.");
-        }
+		if (!sBLeaveOrderRepo.existsByOrderNr(orderNr)) {
+			SBLeaveOrder newSBLeaveOrder = new SBLeaveOrder(orderNr, orderDate, leaveDays, periodStartDate,
+					periodEndDate, scienceBaseElection, false);
+			sBLeaveOrderRepo.save(newSBLeaveOrder);
+		} else {
+			throw new Exception("Rīkojums ar Nr: (" + orderNr + ") jau eksistē.");
+		}
 
-    }
+	}
 
-    @Override
-    public SBLeaveOrder retrieveById(int idSBLeaveOrder) throws Exception {
+	@Override
+	public SBLeaveOrder retrieveById(int idSBLeaveOrder) throws Exception {
 
-        if (idSBLeaveOrder < 0) {
-            throw new Exception("Id nevar būt negatīvs");
-        }
+		if (idSBLeaveOrder < 0) {
+			throw new Exception("Id nevar būt negatīvs");
+		}
+		SBLeaveOrder sbLeaveOrder = sBLeaveOrderRepo.findById(idSBLeaveOrder).get();
 
-        return sBLeaveOrderRepo.findById(idSBLeaveOrder).orElseThrow(() -> new Exception("Rīkojums ar ID: " + idSBLeaveOrder + " neeksistē"));
-    }
+		// ScienceBaseElection
+		ScienceBaseElection sbe = sbLeaveOrder.getScienceBaseElection();
+		if (sbe != null && sbe.isDeleted()) {
+			ScienceBaseElection fakeSBE = new ScienceBaseElection();
+			fakeSBE.setIdScienceBaseElection(0);
+			sbLeaveOrder.setScienceBaseElection(fakeSBE);
+		}
+		
+		return sbLeaveOrder;
+		
+	}
 
-    @Override
-    public List<SBLeaveOrder> retrieveAll() throws Exception {
-        if (sBLeaveOrderRepo.count() == 0) {
-            throw new Exception("Datubāzē nav neviena rīkojuma.");
-        }
-        return sBLeaveOrderRepo.findAll();
-    }
+	@Override
+	public List<SBLeaveOrder> retrieveAll() throws Exception {
+		ArrayList<SBLeaveOrder> sbLeaveOrder = new ArrayList<>(sBLeaveOrderRepo.findByDeletedFalse());
+		if (sbLeaveOrder.isEmpty()) {
+			throw new Exception("Datubāzē nav neviena rīkojuma.");
+		}
 
-    @Override
-    public void updateById(int idSBLeaveOrder, LocalDate periodStartDate, LocalDate periodEndDate) throws Exception {
+		ScienceBaseElection fakeSBE = new ScienceBaseElection();
+		fakeSBE.setIdScienceBaseElection(0);
 
-        SBLeaveOrder sBLeaveOrder = retrieveById(idSBLeaveOrder);
+		for (SBLeaveOrder sbLO : sbLeaveOrder) {
 
-        sBLeaveOrder.setPeriodStartDate(periodStartDate);
-        sBLeaveOrder.setPeriodEndDate(periodEndDate);
+			// ScienceBaseElection
+			ScienceBaseElection sbe = sbLO.getScienceBaseElection();
+			if (sbe != null && sbe.isDeleted()) {
+				sbLO.setScienceBaseElection(fakeSBE);
+			}
+		}
 
-        sBLeaveOrderRepo.save(sBLeaveOrder);
+		return sbLeaveOrder;
+	}
 
-    }
+	@Override
+	public void updateById(int idSBLeaveOrder, LocalDate periodStartDate, LocalDate periodEndDate) throws Exception {
 
-    @Override
-    public void deleteById(int idSBLeaveOrder) throws Exception {
+		SBLeaveOrder sBLeaveOrder = retrieveById(idSBLeaveOrder);
 
-        if (idSBLeaveOrder < 0) {
-            throw new Exception("Id nevar būt negatīvs");
-        }
+		sBLeaveOrder.setPeriodStartDate(periodStartDate);
+		sBLeaveOrder.setPeriodEndDate(periodEndDate);
 
-        SBLeaveOrder sBLeaveOrder = retrieveById(idSBLeaveOrder);
+		sBLeaveOrderRepo.save(sBLeaveOrder);
 
-        ScienceBaseElection scienceBaseElection = sBLeaveOrder.getScienceBaseElection();
+	}
 
-        if (scienceBaseElection != null && scienceBaseElectionRepo.existsById(scienceBaseElection.getIdScienceBaseElection())) {
-            throw new Exception("Atvaļinājuma rīkojumu nevar dzēst, jo tas ir piesaistīts esošam zinātnes bāzes darbiniekam" +
-                    ".");
-        }
+	@Override
+	public void deleteById(int idSBLeaveOrder) throws Exception {
 
-        sBLeaveOrderRepo.delete(sBLeaveOrder);
-    }
+		if (idSBLeaveOrder < 0) {
+			throw new Exception("Id nevar būt negatīvs");
+		}
+
+		SBLeaveOrder sBLeaveOrder = retrieveById(idSBLeaveOrder);
+
+		sBLeaveOrder.setDeleted(true);
+
+		sBLeaveOrderRepo.save(sBLeaveOrder);
+	}
 }
