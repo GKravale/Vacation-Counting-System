@@ -1,7 +1,11 @@
 package lv.venta.controller;
 
 import jakarta.validation.Valid;
+import lv.venta.dto.PendingLeaveApprovalDTO;
 import lv.venta.model.*;
+import lv.venta.repo.ILeaveApplicationApprovalRepo;
+import lv.venta.repo.ILeaveApplicationRepo;
+import lv.venta.repo.ISBLeaveApplicationApprovalRepo;
 import lv.venta.service.IFiltrationService;
 import lv.venta.service.ILeaveApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +16,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.Collection;
 import java.util.List;
 
 @Controller
@@ -24,6 +27,15 @@ public class LeaveApplicationController {
 
     @Autowired
     private IFiltrationService filtrationService;
+
+    @Autowired
+    private ILeaveApplicationRepo leaveApplicationRepo;
+
+    @Autowired
+    private ILeaveApplicationApprovalRepo leaveAppApprovalRepo;
+
+    @Autowired
+    private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
 
     private final String error = "error-page";
 
@@ -64,36 +76,35 @@ public class LeaveApplicationController {
         }
     }
 
-    @GetMapping("/create")
-    public String getControllerCreateLeaveApplication(Model model) {
-        LeaveApplication leaveApplication = new LeaveApplication();
-        model.addAttribute("createLeaveApplication", leaveApplication);
-        return "create-leave-application-page";
-    }
-
-    @PostMapping("/create")
-    public String postControllerCreateLeaveApplication(@Valid LeaveApplication leaveApplication, BindingResult result
-            , Model model) {
-        leaveApplication.setApplicationDate(LocalDate.now());
-        if (result.hasErrors()) {
-            model.addAttribute("createLeaveApplication", leaveApplication);
-            System.out.println(result.getAllErrors());
-            return "create-leave-application-page";
-        } else {
-            try {
-                leaveApplicationService.create(leaveApplication.getLeaveStartDate(),
-                        leaveApplication.getLeaveEndDate(), leaveApplication.getApplicationDate(),
-                        leaveApplication.isApprovedByAll(), leaveApplication.getEmployee(),
-                        leaveApplication.getStatus());
-                return "redirect:/application/show/all";
-            } catch (Exception e) {
-                model.addAttribute("error", e.getMessage());
-                return error;
-            }
-        }
-
-    }
-
+//    @GetMapping("/create")
+//    public String getControllerCreateLeaveApplication(Model model) {
+//        LeaveApplication leaveApplication = new LeaveApplication();
+//        model.addAttribute("createLeaveApplication", leaveApplication);
+//        return "create-leave-application-page";
+//    }
+//
+//    @PostMapping("/create")
+//    public String postControllerCreateLeaveApplication(@Valid LeaveApplication leaveApplication, BindingResult result
+//            , Model model) {
+//        leaveApplication.setApplicationDate(LocalDate.now());
+//        if (result.hasErrors()) {
+//            model.addAttribute("createLeaveApplication", leaveApplication);
+//            System.out.println(result.getAllErrors());
+//            return "create-leave-application-page";
+//        } else {
+//            try {
+//                leaveApplicationService.create(leaveApplication.getLeaveStartDate(),
+//                        leaveApplication.getLeaveEndDate(), leaveApplication.getApplicationDate(),
+//                        leaveApplication.isApprovedByAll(), leaveApplication.getEmployee(),
+//                        leaveApplication.getStatus());
+//                return "redirect:/application/show/all";
+//            } catch (Exception e) {
+//                model.addAttribute("error", e.getMessage());
+//                return error;
+//            }
+//        }
+//
+//    }
 
     @GetMapping("/update/{id}")
     public String getControllerUpdateLeaveApplicationById(@PathVariable(name = "id") int id, Model model) {
@@ -157,26 +168,27 @@ public class LeaveApplicationController {
         model.addAttribute("employeeId", idEmployee);
         model.addAttribute("projects", filtrationService.retrieveAllProjectsByEmployeeId(idEmployee));
         model.addAttribute("scienceBases", filtrationService.retrieveAllScienceBasesByEmployeeId(idEmployee));
+        model.addAttribute("totalRemainingDays", filtrationService.retrieveAllRemainingLeaveDaysByEmployee(idEmployee));
 
         return "create-leave-application-info-page";
     }
 
+
     @PostMapping("/info/create")
-    public String postCreateLeaveApplicationInfo(@Valid @ModelAttribute("createLeaveApplication") LeaveApplication leaveApplication,
-                                                 BindingResult result, String sourceType, int sourceId, Model model) throws Exception {
+    public String postCreateLeaveApplicationInfo(@Valid @ModelAttribute("createLeaveApplication") LeaveApplication leaveApplication, BindingResult result, Model model) {
         try {
             int employeeId = leaveApplication.getEmployee().getIdEmployee();
+
             leaveApplication.setApplicationDate(LocalDate.now());
             leaveApplication.setStatus(Status.SUBMITTED);
 
             if (result.hasErrors()) {
                 System.out.println(result.getAllErrors());
-
                 model.addAttribute("employeeName", filtrationService.retrieveEmployeeNameAndSurnameById(employeeId));
                 model.addAttribute("employeeId", employeeId);
                 model.addAttribute("projects", filtrationService.retrieveAllProjectsByEmployeeId(employeeId));
                 model.addAttribute("scienceBases", filtrationService.retrieveAllScienceBasesByEmployeeId(employeeId));
-
+                model.addAttribute("totalRemainingDays", filtrationService.retrieveAllRemainingLeaveDaysByEmployee(employeeId));
                 return "create-leave-application-info-page";
             }
 
@@ -187,14 +199,7 @@ public class LeaveApplicationController {
                 throw new Exception("Beigu datums nevar būt agrāks par sākuma datumu.");
             }
 
-            float allowedDays;
-
-            if (sourceType.equals("PROJECT")) {
-                allowedDays = filtrationService.retrieveRemainingLeaveDaysByEmployeeAndProject(employeeId, sourceId);
-            } else {
-                allowedDays = filtrationService.retrieveRemainingLeaveDaysByEmployeeAndScienceBase(employeeId,
-                        sourceId);
-            }
+            float allowedDays = filtrationService.retrieveAllRemainingLeaveDaysByEmployee(employeeId);
 
             if (requestedDays > allowedDays) {
                 throw new Exception("Pieprasīts (" + requestedDays + ") dienas, bet pieejamas tikai (" + allowedDays + ") dienas.");
@@ -205,11 +210,63 @@ public class LeaveApplicationController {
                     leaveApplication.getEmployee(), leaveApplication.getStatus());
 
             return "redirect:/application/show/all";
+
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
             return "error-page";
         }
     }
 
+
+    @GetMapping("/pending")
+    public String showPendingApprovals(Model model) {
+
+        int idApprover = 1; //TODO user
+
+        List<PendingLeaveApprovalDTO> approvals =
+                filtrationService.getPendingApprovalsForApprover(idApprover);
+
+        model.addAttribute("approvals", approvals);
+
+        return "pending-approvals-page";
+    }
+
+    @GetMapping("/pending/{id}")
+    public String showApprovalForm(@PathVariable int id, Model model) throws Exception {
+
+        int idApprover = 1; //TODO user
+
+        List<PendingLeaveApprovalDTO> approvals = filtrationService.getPendingApprovalsForApprover(idApprover);
+
+        PendingLeaveApprovalDTO selected = null;
+
+        for (PendingLeaveApprovalDTO dto : approvals) {
+            if (dto.getLeaveApplicationId() == id) {
+                selected = dto;
+                break;
+            }
+        }
+
+        if (selected == null) {
+            throw new Exception("Iesniegums nav atrasts vai jau apstiprināts");
+        }
+
+        model.addAttribute("approval", selected);
+
+        return "approve-leave-application-page";
+    }
+
+
+
+    @PostMapping("/pending/{id}")
+    public String submitApproval(@PathVariable int id, @RequestParam boolean approved, @RequestParam(required = false) String rejectionReason)
+            throws Exception {
+
+        int idApprover = 1;
+
+        leaveApplicationService.approveLeaveApplication(id, idApprover, approved, rejectionReason);
+
+        return "redirect:/application/pending";
+    }
 
 }
