@@ -3,6 +3,7 @@ package lv.venta.controller;
 import java.util.ArrayList;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -22,14 +23,16 @@ public class DepartmentCRUDController {
 
 	@Autowired
 	private ICRUDDepartmentService departmentService;
-
+	
+	
 	@GetMapping("/create")
 	public String getControllerCreateDepartment(Model model) {
 		Department department = new Department();
 		model.addAttribute("department", department);
 		return "create-department-page";
 	}
-
+	
+	
 	@PostMapping("/create") // localhost:8081/department/CRUD/create
 	public String postControllerCreateDepartment(@Valid Department department, BindingResult result, Model model) {
 		if (department == null) {
@@ -108,7 +111,9 @@ public class DepartmentCRUDController {
 			return "show-error-page";
 		}
 	}
-
+	
+	
+	//@PreAuthorize("hasAuthority('ADMIN')")
 	@GetMapping("/delete/{id}") // localhost:8081/department/CRUD/delete/2
 	public String getControllerDeleteById(@PathVariable(name = "id") int id, Model model) {
 		try {

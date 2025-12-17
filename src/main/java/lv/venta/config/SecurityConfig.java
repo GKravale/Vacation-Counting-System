@@ -3,6 +3,7 @@ package lv.venta.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
@@ -12,6 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import lv.venta.service.impl.MyUserDetailsManagerServiceImpl;
 
 @Configuration
+@EnableMethodSecurity
 @EnableWebSecurity
 public class SecurityConfig {
 	@Bean
@@ -43,13 +45,15 @@ public class SecurityConfig {
 				.requestMatchers("/department/CRUD/delete/**").hasAuthority("ADMIN")
 
 				.requestMatchers("/employee/CRUD/all").hasAnyAuthority("USER", "ADMIN")
-				.requestMatchers("/employee/CRUD/all/**").hasAuthority("ADMIN").requestMatchers("/employee/CRUD/create")
-				.hasAuthority("ADMIN").requestMatchers("/employee/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/create").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/employee/CRUD/delete/**").hasAuthority("ADMIN")
 
 				.requestMatchers("/project/CRUD/all").hasAnyAuthority("USER", "ADMIN")
-				.requestMatchers("/project/CRUD/all/**").hasAuthority("ADMIN").requestMatchers("/project/CRUD/create")
-				.hasAuthority("ADMIN").requestMatchers("/project/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/create").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/project/CRUD/delete/**").hasAuthority("ADMIN")
 
 				.requestMatchers("/projectEmployee/CRUD/all").hasAnyAuthority("USER", "ADMIN")
