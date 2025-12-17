@@ -1,0 +1,27 @@
+<h2>Filter employees by project</h2>
+
+<form method="post" th:action="@{/employee/filter/project}">
+    <input type="text" name="project"
+           placeholder="Project title"
+           th:value="${searchedValue}">
+    <button type="submit">Search</button>
+</form>
+
+<p th:if="${searchedValue}">
+    Project searched: <b th:text="${searchedValue}"></b>
+</p>
+
+<table border="1" th:if="${employees}">
+    <tr>
+		<th>ID</th>
+		<th>Name</th>
+		<th>Surname</th>
+		<th>Department</th>
+    </tr>
+    <tr th:each="e : ${employees}">
+		<td th:text="${e.idEmployee}"></td>
+        <td th:text="${e.name}"></td>
+        <td th:text="${e.surname}"></td>
+		<td th:text="${e.department.title}"></td>
+    </tr>
+</table>

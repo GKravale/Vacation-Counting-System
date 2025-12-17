@@ -33,7 +33,7 @@ public class MyAuthority {
 	private int aId;
 
 	@NotNull
-	@Pattern(regexp = "[A-Z_]{3,10}")
+	@Pattern(regexp = "[A-Z_]{3,20}")
 	@Column(name = "Title")
 	private String title;
 

@@ -40,8 +40,10 @@ public class VacationCountingSystemApplication {
 
 				Employee e1 = new Employee("Karina", "Šķirmante", d1, false);
 				Employee e2 = new Employee("Viktorija", "Stoļenkova", d2, false);
+				Employee e3 = new Employee("Guna", "Kravale", d2, false);
 				employeeRepo.save(e1);
 				employeeRepo.save(e2);
+				employeeRepo.save(e3);
 
 				StructuralUnit sU1 = new StructuralUnit("ITF", false);
 				StructuralUnit sU2 = new StructuralUnit("VSRC", false);
@@ -98,13 +100,17 @@ public class VacationCountingSystemApplication {
 				PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
 				MyAuthority auth1 = new MyAuthority("USER");
 				MyAuthority auth2 = new MyAuthority("ADMIN");
+				MyAuthority auth3 = new MyAuthority("USER_ACCEPT");
 				authRepo.save(auth1);
 				authRepo.save(auth2);
-
+				authRepo.save(auth3);
+				
 				MyUser u1 = new MyUser("user", encoder.encode("user"), auth1, e1);
 				MyUser u2 = new MyUser("admin", encoder.encode("admin"), auth2, e2);
+				MyUser u3 = new MyUser("approver", encoder.encode("approver"), auth3, e3);
 				userRepo.save(u1);
 				userRepo.save(u2);
+				userRepo.save(u3);
 			}
 		};
 	}

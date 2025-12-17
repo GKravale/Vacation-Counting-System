@@ -35,93 +35,90 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain configureUrlsSecurity(HttpSecurity http) throws Exception {
 
-		http.authorizeHttpRequests(auth -> auth
+		http.authorizeHttpRequests(auth -> auth.requestMatchers("/").hasAnyAuthority("ADMIN", "USER")
 				.requestMatchers("/department/CRUD/all").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/department/CRUD/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/delete/**").hasAuthority("ADMIN")
-				
+
 				.requestMatchers("/employee/CRUD/all").hasAnyAuthority("USER", "ADMIN")
-				.requestMatchers("/employee/CRUD/all/**").hasAuthority("ADMIN")
-				.requestMatchers("/employee/CRUD/create").hasAuthority("ADMIN")
-				.requestMatchers("/employee/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/all/**").hasAuthority("ADMIN").requestMatchers("/employee/CRUD/create")
+				.hasAuthority("ADMIN").requestMatchers("/employee/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/employee/CRUD/delete/**").hasAuthority("ADMIN")
-				
-				
+
 				.requestMatchers("/project/CRUD/all").hasAnyAuthority("USER", "ADMIN")
-				.requestMatchers("/project/CRUD/all/**").hasAuthority("ADMIN")
-				.requestMatchers("/project/CRUD/create").hasAuthority("ADMIN")
-				.requestMatchers("/project/CRUD/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/all/**").hasAuthority("ADMIN").requestMatchers("/project/CRUD/create")
+				.hasAuthority("ADMIN").requestMatchers("/project/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/project/CRUD/delete/**").hasAuthority("ADMIN")
-				
-				
+
 				.requestMatchers("/projectEmployee/CRUD/all").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/projectEmployee/CRUD/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/projectEmployee/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/projectEmployee/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/projectEmployee/CRUD/delete/**").hasAuthority("ADMIN")
-				
+
 				.requestMatchers("/scienceBase/CRUD/all").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/scienceBase/CRUD/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/scienceBase/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/scienceBase/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/scienceBase/CRUD/delete/**").hasAuthority("ADMIN")
-				
+
 				.requestMatchers("/scienceBaseElection/CRUD/all").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/scienceBaseElection/CRUD/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/scienceBaseElection/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/scienceBaseElection/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/scienceBaseElection/CRUD/delete/**").hasAuthority("ADMIN")
-				
+
 				.requestMatchers("/structuralUnit/CRUD/all").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/structuralUnit/CRUD/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/structuralUnit/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/structuralUnit/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/structuralUnit/CRUD/delete/**").hasAuthority("ADMIN")
-				
+
 				.requestMatchers("/application/approval/show/all").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/application/approval/show/all/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/application/approval/remove/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/application/approval/create").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/application/approval/update/**").hasAnyAuthority("USER", "ADMIN")
-				
+
 				.requestMatchers("/application/show/all").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/application/show/all/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/application/remove/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/application/create").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/application/update/**").hasAnyAuthority("USER", "ADMIN")
-				
-				.requestMatchers("/project/calculation/all").hasAnyAuthority("USER", "ADMIN")
-				.requestMatchers("/project/calculation/all/**").hasAnyAuthority("USER", "ADMIN")
+
+				.requestMatchers("/project/calculation/show/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/project/calculation/show/all/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/project/calculation/remove/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/project/calculation/create").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/project/calculation/update/**   ").hasAnyAuthority("USER", "ADMIN")
-				
-				.requestMatchers("/project/order/all").hasAnyAuthority("USER", "ADMIN")
-				.requestMatchers("/project/order/all/**").hasAnyAuthority("USER", "ADMIN")
+
+				.requestMatchers("/project/order/show/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/project/order/show/all/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/project/order/remove/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/project/order/create").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/project/order/update/**").hasAnyAuthority("USER", "ADMIN")
-				
-				
-				.requestMatchers("/sciencebase/application/approval/all").hasAnyAuthority("USER", "ADMIN")
-				.requestMatchers("/sciencebase/application/approval/all/**").hasAnyAuthority("USER", "ADMIN")
+
+				.requestMatchers("/sciencebase/application/approval/show/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/sciencebase/application/approval/show/all/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/application/approval/remove/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/application/approval/create").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/application/approval/update/**").hasAnyAuthority("USER", "ADMIN")
-				
-				.requestMatchers("/sciencebase/calculation/all").hasAnyAuthority("USER", "ADMIN")
-				.requestMatchers("/sciencebase/calculation/all/**").hasAnyAuthority("USER", "ADMIN")
+
+				.requestMatchers("/sciencebase/calculation/show/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/sciencebase/calculation/show/all/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/calculation/remove/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/calculation/create").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/calculation/update/**").hasAnyAuthority("USER", "ADMIN")
-				
-				.requestMatchers("/sciencebase/order/all").hasAnyAuthority("USER", "ADMIN")
-				.requestMatchers("/sciencebase/order/all/**").hasAnyAuthority("USER", "ADMIN")
+
+				.requestMatchers("/sciencebase/order/show/all").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/sciencebase/order/show/all/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/order/remove/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/order/create").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/order/update/**").hasAnyAuthority("USER", "ADMIN")
+				
+				.requestMatchers("/employee/filter/**").hasAnyAuthority("USER", "ADMIN")
 				);
 
 		http.formLogin(auth -> auth.permitAll());
