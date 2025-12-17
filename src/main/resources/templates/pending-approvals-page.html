@@ -12,7 +12,6 @@
         <th>Darbinieks</th>
         <th>No</th>
         <th>Līdz</th>
-        <th>Status</th>
         <th>Darbība</th>
     </tr>
     </thead>
@@ -23,7 +22,6 @@
         <td th:text="${a.employeeName + ' ' + a.employeeSurname}"></td>
         <td th:text="${a.startDate}"></td>
         <td th:text="${a.endDate}"></td>
-        <td th:text="${a.status.status}"></td>
         <td>
             <a th:href="@{/application/pending/{id}(id=${a.leaveApplicationId})}">
                 <button type="button">Skatīt</button>
