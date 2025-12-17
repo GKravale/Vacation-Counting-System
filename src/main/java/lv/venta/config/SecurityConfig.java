@@ -75,11 +75,12 @@ public class SecurityConfig {
 
                 .requestMatchers("/application/approval/**").hasAuthority("ADMIN")
                 .requestMatchers("/application/**").hasAuthority("ADMIN")
-                .requestMatchers("project/calculation/**").hasAuthority("ADMIN")
-                .requestMatchers("project/order/**").hasAuthority("ADMIN")
-                .requestMatchers("sciencebase/application/approval/**").hasAuthority("ADMIN")
-                .requestMatchers("sciencebase/calculation/**").hasAuthority("ADMIN")
-                .requestMatchers("sciencebase/order/**").hasAuthority("ADMIN"));
+                .requestMatchers("/project/calculation/**").hasAuthority("ADMIN")
+                .requestMatchers("/project/order/**").hasAuthority("ADMIN")
+                .requestMatchers("/sciencebase/application/approval/**").hasAuthority("ADMIN")
+                .requestMatchers("/sciencebase/calculation/**").hasAuthority("ADMIN")
+                .requestMatchers("/sciencebase/order/**").hasAuthority("ADMIN")
+                .requestMatchers("/application/approval/pending/**").hasAuthority("ADMIN"));
 
 		http.formLogin(auth -> auth.permitAll());
 
