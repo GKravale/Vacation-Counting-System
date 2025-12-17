@@ -1,11 +1,13 @@
 package lv.venta.service.impl;
 
+import lv.venta.dto.PendingLeaveApprovalDTO;
 import lv.venta.model.*;
 import lv.venta.repo.*;
 import lv.venta.service.IFiltrationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -32,6 +34,15 @@ public class FiltrationService implements IFiltrationService {
 
     @Autowired
     private IScienceBaseRepo scienceBaseRepo;
+
+    @Autowired
+    private ILeaveApplicationApprovalRepo leaveApplicationApprovalRepo;
+
+    @Autowired
+    private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
+
+    @Autowired
+    private ILeaveApplicationRepo leaveApplicationRepo;
 
     @Override
     public String retrieveEmployeeNameAndSurnameById(int idEmployee) throws Exception {
@@ -79,5 +90,42 @@ public class FiltrationService implements IFiltrationService {
 
         return calculation.getRemainingLeaveDays();
     }
+
+    @Override
+    public float retrieveAllRemainingLeaveDaysByEmployee(int employeeId) throws Exception {
+        float totalDays = 0;
+
+        Collection<Project> projects = retrieveAllProjectsByEmployeeId(employeeId);
+
+        for (Project p : projects) {
+            totalDays += retrieveRemainingLeaveDaysByEmployeeAndProject(employeeId, p.getIdProject());
+        }
+
+        Collection<ScienceBase> scienceBases = retrieveAllScienceBasesByEmployeeId(employeeId);
+
+        for (ScienceBase sb : scienceBases) {
+            totalDays += retrieveRemainingLeaveDaysByEmployeeAndScienceBase(employeeId, sb.getIdScienceBase());
+        }
+
+        return totalDays;
+    }
+
+
+    @Override
+    public List<PendingLeaveApprovalDTO> getPendingApprovalsForApprover(int approverId) {
+
+        List<PendingLeaveApprovalDTO> result = new ArrayList<>();
+
+        for (LeaveApplication leaveApplication : leaveApplicationRepo.findByIsApprovedByAllFalse()) {
+
+            Employee employee = leaveApplication.getEmployee();
+
+            result.add(new PendingLeaveApprovalDTO(leaveApplication.getIdLeaveApplication(), employee.getName(),
+                    employee.getSurname(), leaveApplication.getLeaveStartDate(), leaveApplication.getLeaveEndDate()));
+        }
+
+        return result;
+    }
+
 
 }
