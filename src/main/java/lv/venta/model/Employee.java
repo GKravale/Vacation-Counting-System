@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -84,6 +85,10 @@ public class Employee {
 
     @Column(name = "is_deleted")
 	private boolean deleted = false;
+    
+    @OneToOne(mappedBy = "employee")
+    @ToString.Exclude
+    private MyUser user;
 
 	public Employee(String name, String surname, Department department, boolean deleted) {
 		setName(name);
