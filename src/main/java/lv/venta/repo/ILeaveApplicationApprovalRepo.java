@@ -4,8 +4,14 @@ import lv.venta.model.LeaveApplication;
 import lv.venta.model.LeaveApplicationApproval;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
 
 public interface ILeaveApplicationApprovalRepo extends JpaRepository<LeaveApplicationApproval, Integer> {
-    boolean existsByApprovalDateAndLeaveApplication(LocalDate approvalDate, LeaveApplication leaveApplication);
+
+    Optional<LeaveApplicationApproval> findByLeaveApplication_IdLeaveApplicationAndApprover_IdEmployee(int leaveApplicationId, int approverId);
+
+    List<LeaveApplicationApproval> findByApprover_IdEmployeeAndApprovalDateIsNull(int approverId);
+
+    boolean existsByLeaveApplicationAndApprovalDateIsNull(LeaveApplication leaveApplication);
 }
