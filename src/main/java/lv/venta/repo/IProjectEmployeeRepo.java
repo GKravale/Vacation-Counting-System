@@ -1,6 +1,7 @@
 package lv.venta.repo;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -10,4 +11,5 @@ public interface IProjectEmployeeRepo extends JpaRepository<ProjectEmployee, Int
 
 	ArrayList<ProjectEmployee> findByDeletedFalse();
 
+    List<ProjectEmployee> findByEmployee_IdEmployee(int idEmployee);
 }
