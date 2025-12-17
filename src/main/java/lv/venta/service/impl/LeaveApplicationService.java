@@ -1,15 +1,15 @@
 package lv.venta.service.impl;
 
-import lv.venta.model.Employee;
-import lv.venta.model.LeaveApplication;
-import lv.venta.model.Status;
-import lv.venta.repo.ILeaveApplicationRepo;
+import jakarta.transaction.Transactional;
+import lv.venta.model.*;
+import lv.venta.repo.*;
 import lv.venta.service.ILeaveApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class LeaveApplicationService implements ILeaveApplicationService {
@@ -17,7 +17,20 @@ public class LeaveApplicationService implements ILeaveApplicationService {
     @Autowired
     private ILeaveApplicationRepo leaveApplicationRepo;
 
+    @Autowired
+    private ILeaveApplicationApprovalRepo leaveApplicationApprovalRepo;
+
+    @Autowired
+    private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
+
+    @Autowired
+    private IProjectEmployeeRepo projectEmployeeRepo;
+
+    @Autowired
+    private IScienceBaseElectionRepo scienceBaseElectionRepo;
+
     @Override
+    @Transactional
     public void create(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
                        Boolean isApprovedByAll, Employee employee, Status status) throws Exception {
 
@@ -27,9 +40,49 @@ public class LeaveApplicationService implements ILeaveApplicationService {
 
         if (!leaveApplicationRepo.existsByLeaveStartDateAndLeaveEndDateAndEmployee(leaveStartDate, leaveEndDate,
                 employee)) {
+
             LeaveApplication newLeaveApplication = new LeaveApplication(leaveStartDate, leaveEndDate, applicationDate
-                    , isApprovedByAll, employee, status);
+                    , false, employee, Status.SUBMITTED);
+
             leaveApplicationRepo.save(newLeaveApplication);
+
+            List<ProjectEmployee> projectEmployees =
+                    projectEmployeeRepo.findByEmployee_IdEmployee(employee.getIdEmployee());
+
+            for (ProjectEmployee projectEmployee : projectEmployees) {
+
+                LeaveApplicationApproval approval = new LeaveApplicationApproval();
+
+                approval.setLeaveApplication(newLeaveApplication);
+                approval.setApprover(projectEmployee.getProject().getLeaveApprover());
+                approval.setProjectEmployee(projectEmployee);
+                approval.setApproved(false);
+                approval.setApprovalDate(null);
+                approval.setRejectionReason(null);
+
+                leaveApplicationApprovalRepo.save(approval);
+            }
+
+            List<ScienceBaseElection> elections =
+                    scienceBaseElectionRepo.findByEmployee_IdEmployee(employee.getIdEmployee());
+
+            for (ScienceBaseElection scienceBaseElection : elections) {
+
+                SBLeaveApplicationApproval approval = new SBLeaveApplicationApproval();
+
+                approval.setLeaveApplication(newLeaveApplication);
+                approval.setApprover(scienceBaseElection.getScienceBase().getApprover());
+                approval.setScienceBaseElection(scienceBaseElection);
+                approval.setApproved(false);
+                approval.setApprovalDate(null);
+                approval.setRejectionReason(null);
+
+                sbLeaveApplicationApprovalRepo.save(approval);
+
+                newLeaveApplication.setStatus(Status.PENDING_APPROVAL);
+                leaveApplicationRepo.save(newLeaveApplication);
+            }
+
         } else {
             throw new Exception("Šāds iesniegums jau eksistē.");
         }
@@ -54,8 +107,7 @@ public class LeaveApplicationService implements ILeaveApplicationService {
     }
 
     @Override
-    public void updateById(int idLeaveApplication, LocalDate leaveStartDate,
-                           LocalDate leaveEndDate) throws Exception {
+    public void updateById(int idLeaveApplication, LocalDate leaveStartDate, LocalDate leaveEndDate) throws Exception {
         LeaveApplication leaveApplication = retrieveById(idLeaveApplication);
 
         leaveApplication.setLeaveStartDate(leaveStartDate);
@@ -82,4 +134,78 @@ public class LeaveApplicationService implements ILeaveApplicationService {
         leaveApplicationRepo.delete(leaveApplication);
     }
 
+    @Override
+    @Transactional
+    public void approveLeaveApplication(int leaveApplicationId, int approverId, boolean approved,
+                                        String rejectionReason) throws Exception {
+
+        if (approved) {
+            rejectionReason = null;
+        }
+
+        LeaveApplication leaveApplication =
+                leaveApplicationRepo.findById(leaveApplicationId).orElseThrow(() -> new Exception("Iesniegums nav " + "atrasts"));
+
+        boolean found = false;
+
+        Optional<LeaveApplicationApproval> projectApproval =
+                leaveApplicationApprovalRepo.findByLeaveApplication_IdLeaveApplicationAndApprover_IdEmployee(leaveApplicationId, approverId);
+
+        if (projectApproval.isPresent()) {
+            LeaveApplicationApproval approval = projectApproval.get();
+            approval.setApproved(approved);
+            approval.setRejectionReason(rejectionReason);
+            approval.setApprovalDate(LocalDate.now());
+            leaveApplicationApprovalRepo.save(approval);
+            found = true;
+
+            if (!approved) {
+                leaveApplication.setStatus(Status.REJECTED);
+                leaveApplication.setApprovedByAll(false);
+                leaveApplicationRepo.save(leaveApplication);
+                return;
+            }
+        }
+
+        Optional<SBLeaveApplicationApproval> sbApproval =
+                sbLeaveApplicationApprovalRepo.findByLeaveApplication_IdLeaveApplicationAndApprover_IdEmployee(leaveApplicationId, approverId);
+
+        if (sbApproval.isPresent()) {
+            SBLeaveApplicationApproval approval = sbApproval.get();
+            approval.setApproved(approved);
+            approval.setRejectionReason(rejectionReason);
+            approval.setApprovalDate(LocalDate.now());
+            sbLeaveApplicationApprovalRepo.save(approval);
+            found = true;
+
+            if (!approved) {
+                leaveApplication.setStatus(Status.REJECTED);
+                leaveApplication.setApprovedByAll(false);
+                leaveApplicationRepo.save(leaveApplication);
+                return;
+            }
+        }
+
+        if (!found) {
+            throw new Exception("Saskaņojums nav atrasts");
+        }
+
+        updateIsApprovedByAll(leaveApplication);
+    }
+
+
+    private void updateIsApprovedByAll(LeaveApplication leaveApplication) {
+
+        boolean hasPendingProject =
+                leaveApplicationApprovalRepo.existsByLeaveApplicationAndApprovalDateIsNull(leaveApplication);
+
+        boolean hasPendingSB =
+                sbLeaveApplicationApprovalRepo.existsByLeaveApplicationAndApprovalDateIsNull(leaveApplication);
+
+        if (!hasPendingProject && !hasPendingSB) {
+            leaveApplication.setApprovedByAll(true);
+            leaveApplication.setStatus(Status.APPROVED);
+            leaveApplicationRepo.save(leaveApplication);
+        }
+    }
 }
