@@ -30,18 +30,18 @@ public class LeaveAppApprovalService implements ILeaveAppApprovalService {
     @Override
     public void create(LocalDate approvalDate, Boolean isApproved, Employee approver,
                        LeaveApplication leaveApplication, ProjectEmployee projectEmployee) throws Exception {
-
-        if (approvalDate == null || approver == null || leaveApplication == null || isApproved == null || projectEmployee == null) {
-            throw new Exception("Ievades parametri nevar būt tukši.");
-        }
-
-        if (!leaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
-            LeaveApplicationApproval newLeaveApplicationApproval = new LeaveApplicationApproval(approvalDate,
-                    isApproved, approver, leaveApplication, projectEmployee);
-            leaveAppApprovalRepo.save(newLeaveApplicationApproval);
-        } else {
-            throw new Exception("Šāds iesnieguma apstiprinājums jau eksistē.");
-        }
+//
+//        if (approvalDate == null || approver == null || leaveApplication == null || isApproved == null || projectEmployee == null) {
+//            throw new Exception("Ievades parametri nevar būt tukši.");
+//        }
+//
+//        if (!leaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
+//            LeaveApplicationApproval newLeaveApplicationApproval = new LeaveApplicationApproval(approvalDate,
+//                    isApproved, approver, leaveApplication, projectEmployee);
+//            leaveAppApprovalRepo.save(newLeaveApplicationApproval);
+//        } else {
+//            throw new Exception("Šāds iesnieguma apstiprinājums jau eksistē.");
+//        }
     }
 
     @Override
