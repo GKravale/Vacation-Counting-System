@@ -21,18 +21,18 @@ public class SBLeaveAppApprovalService implements ISBLeaveAppApprovalService {
     @Override
     public void create(LocalDate approvalDate, Boolean isApproved, Employee approver,
                        LeaveApplication leaveApplication, ScienceBaseElection scienceBaseElection) throws Exception {
-
-        if (approvalDate == null || approver == null || leaveApplication == null || isApproved == null || scienceBaseElection == null) {
-            throw new Exception("Ievades parametri nevar būt tukši.");
-        }
-
-        if (!sBLeaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
-            SBLeaveApplicationApproval newSBLeaveApplicationApproval = new SBLeaveApplicationApproval(approvalDate,
-                    isApproved, approver, leaveApplication, scienceBaseElection);
-            sBLeaveAppApprovalRepo.save(newSBLeaveApplicationApproval);
-        } else {
-            throw new Exception("Šāds iesnieguma apstiprinājums jau eksistē.");
-        }
+//
+//        if (approvalDate == null || approver == null || leaveApplication == null || isApproved == null || scienceBaseElection == null) {
+//            throw new Exception("Ievades parametri nevar būt tukši.");
+//        }
+//
+//        if (!sBLeaveAppApprovalRepo.existsByApprovalDateAndLeaveApplication(approvalDate, leaveApplication)) {
+//            SBLeaveApplicationApproval newSBLeaveApplicationApproval = new SBLeaveApplicationApproval(approvalDate,
+//                    isApproved, approver, leaveApplication, scienceBaseElection);
+//            sBLeaveAppApprovalRepo.save(newSBLeaveApplicationApproval);
+//        } else {
+//            throw new Exception("Šāds iesnieguma apstiprinājums jau eksistē.");
+//        }
     }
 
     @Override
