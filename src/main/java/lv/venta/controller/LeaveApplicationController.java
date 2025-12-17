@@ -5,10 +5,12 @@ import lv.venta.dto.PendingLeaveApprovalDTO;
 import lv.venta.model.*;
 import lv.venta.repo.ILeaveApplicationApprovalRepo;
 import lv.venta.repo.ILeaveApplicationRepo;
+import lv.venta.repo.IMyUserRepo;
 import lv.venta.repo.ISBLeaveApplicationApprovalRepo;
 import lv.venta.service.IFiltrationService;
 import lv.venta.service.ILeaveApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -38,6 +40,21 @@ public class LeaveApplicationController {
     private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
 
     private final String error = "error-page";
+
+    @Autowired
+    private IMyUserRepo userRepo;
+
+    private int getLoggedInEmployeeId(Authentication authentication) throws Exception {
+        String username = authentication.getName();
+        MyUser user = userRepo.findByUsername(username);
+
+        if (user == null || user.getEmployee() == null) {
+            throw new Exception("Lietotājam nav piesaistīts darbinieks");
+        }
+
+        return user.getEmployee().getIdEmployee();
+    }
+
 
     @GetMapping("/show/all")
     public String getControllerShowAllLeaveApplications(Model model) {
@@ -153,9 +170,9 @@ public class LeaveApplicationController {
     }
 
     @GetMapping("/info/create")
-    public String getCreateLeaveApplication(Model model) throws Exception {
+    public String getCreateLeaveApplication(Model model, Authentication authentication) throws Exception {
 
-        int idEmployee = 1;
+        int idEmployee = getLoggedInEmployeeId(authentication);
 
         LeaveApplication app = new LeaveApplication();
         Employee emp = new Employee();
@@ -175,20 +192,20 @@ public class LeaveApplicationController {
 
 
     @PostMapping("/info/create")
-    public String postCreateLeaveApplicationInfo(@Valid @ModelAttribute("createLeaveApplication") LeaveApplication leaveApplication, BindingResult result, Model model) {
+    public String postCreateLeaveApplicationInfo(@Valid @ModelAttribute("createLeaveApplication") LeaveApplication leaveApplication, BindingResult result, Model model, Authentication authentication) {
         try {
-            int employeeId = leaveApplication.getEmployee().getIdEmployee();
+            int employeeId = getLoggedInEmployeeId(authentication);
 
             leaveApplication.setApplicationDate(LocalDate.now());
             leaveApplication.setStatus(Status.SUBMITTED);
 
             if (result.hasErrors()) {
-                System.out.println(result.getAllErrors());
                 model.addAttribute("employeeName", filtrationService.retrieveEmployeeNameAndSurnameById(employeeId));
                 model.addAttribute("employeeId", employeeId);
                 model.addAttribute("projects", filtrationService.retrieveAllProjectsByEmployeeId(employeeId));
                 model.addAttribute("scienceBases", filtrationService.retrieveAllScienceBasesByEmployeeId(employeeId));
-                model.addAttribute("totalRemainingDays", filtrationService.retrieveAllRemainingLeaveDaysByEmployee(employeeId));
+                model.addAttribute("totalRemainingDays",
+                        filtrationService.retrieveAllRemainingLeaveDaysByEmployee(employeeId));
                 return "create-leave-application-info-page";
             }
 
@@ -206,8 +223,7 @@ public class LeaveApplicationController {
             }
 
             leaveApplicationService.create(leaveApplication.getLeaveStartDate(), leaveApplication.getLeaveEndDate(),
-                    leaveApplication.getApplicationDate(), leaveApplication.isApprovedByAll(),
-                    leaveApplication.getEmployee(), leaveApplication.getStatus());
+                    leaveApplication.getApplicationDate(), false, leaveApplication.getEmployee(), Status.SUBMITTED);
 
             return "redirect:/application/show/all";
 
@@ -219,12 +235,11 @@ public class LeaveApplicationController {
 
 
     @GetMapping("/pending")
-    public String showPendingApprovals(Model model) {
+    public String showPendingApprovals(Model model, Authentication authentication) throws Exception {
 
-        int idApprover = 1; //TODO user
+        int idApprover = getLoggedInEmployeeId(authentication);
 
-        List<PendingLeaveApprovalDTO> approvals =
-                filtrationService.getPendingApprovalsForApprover(idApprover);
+        List<PendingLeaveApprovalDTO> approvals = filtrationService.getPendingApprovalsForApprover(idApprover);
 
         model.addAttribute("approvals", approvals);
 
@@ -232,9 +247,9 @@ public class LeaveApplicationController {
     }
 
     @GetMapping("/pending/{id}")
-    public String showApprovalForm(@PathVariable int id, Model model) throws Exception {
+    public String showApprovalForm(@PathVariable int id, Model model, Authentication authentication) throws Exception {
 
-        int idApprover = 1; //TODO user
+        int idApprover = getLoggedInEmployeeId(authentication);
 
         List<PendingLeaveApprovalDTO> approvals = filtrationService.getPendingApprovalsForApprover(idApprover);
 
@@ -257,12 +272,12 @@ public class LeaveApplicationController {
     }
 
 
-
     @PostMapping("/pending/{id}")
-    public String submitApproval(@PathVariable int id, @RequestParam boolean approved, @RequestParam(required = false) String rejectionReason)
-            throws Exception {
+    public String submitApproval(@PathVariable int id, @RequestParam boolean approved,
+                                 @RequestParam(required = false) String rejectionReason, Authentication authentication) throws Exception {
 
-        int idApprover = 1;
+
+        int idApprover = getLoggedInEmployeeId(authentication);
 
         leaveApplicationService.approveLeaveApplication(id, idApprover, approved, rejectionReason);
 
