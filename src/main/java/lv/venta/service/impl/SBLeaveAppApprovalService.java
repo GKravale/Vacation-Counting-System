@@ -68,7 +68,7 @@ public class SBLeaveAppApprovalService implements ISBLeaveAppApprovalService {
 			fakeLeaveApp.setIdLeaveApplication(0);
 			sbLeaveAppApproval.setLeaveApplication(fakeLeaveApp);
 		}
-		
+
 		// ScienceBaseElection
 		ScienceBaseElection sbe = sbLeaveAppApproval.getScienceBaseElection();
 		if (sbe != null && sbe.isDeleted()) {
@@ -76,7 +76,7 @@ public class SBLeaveAppApprovalService implements ISBLeaveAppApprovalService {
 			fakeSBE.setIdScienceBaseElection(0);
 			sbLeaveAppApproval.setScienceBaseElection(fakeSBE);
 		}
-		
+
 		return sbLeaveAppApproval;
 
 	}

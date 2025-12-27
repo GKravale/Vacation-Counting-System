@@ -3,6 +3,7 @@ package lv.venta.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -44,7 +45,7 @@ public class LeaveApplicationApproval {
     private ProjectEmployee projectEmployee;
 
     @Column(name = "rejection_reason")
-    @Pattern(regexp = "^[A-Za-zĀ-ž0-9 .,!?()'\"\\-]{1,500}$")
+    @Size(max = 500)
     private String rejectionReason;
     
     @Column(name = "is_deleted")

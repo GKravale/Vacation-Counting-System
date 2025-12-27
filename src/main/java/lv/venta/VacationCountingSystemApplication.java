@@ -73,31 +73,38 @@ public class VacationCountingSystemApplication {
 				projectEmployeeRepo.save(pE1);
 				projectEmployeeRepo.save(pE2);
 
-				LeaveApplication lApp1 = new LeaveApplication(LocalDate.now(), LocalDate.now(), LocalDate.now(), false,
-						e1, Status.SUBMITTED, false);
-				leaveApplicationRepo.save(lApp1);
+//              LeaveApplication lApp1 = new LeaveApplication(LocalDate.now(), LocalDate.now(), LocalDate.now(), false, e1, Status.SUBMITTED);
+//              leaveApplicationRepo.save(lApp1);
 
-				LeaveApplicationApproval lAppA1 = new LeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, pE1,
-						false);
-				leaveApplicationApprovalRepo.save(lAppA1);
+//              LeaveApplicationApproval lAppA1 = new LeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, pE1);
+//              leaveApplicationApprovalRepo.save(lAppA1);
 
-				ProjectLeaveCalculation pLC1 = new ProjectLeaveCalculation(3.0f, 2.0f, pE1, false);
-				projectLeaveCalculationRepo.save(pLC1);
+                ProjectLeaveCalculation pLC1 = new ProjectLeaveCalculation(20.0f,20.0f, pE1);
+                ProjectLeaveCalculation pLC2 = new ProjectLeaveCalculation(20.0f,20.0f, pE2);
+                projectLeaveCalculationRepo.save(pLC1);
+                projectLeaveCalculationRepo.save(pLC2);
 
-				ProjectLeaveOrder pLO1 = new ProjectLeaveOrder("AB-123", LocalDate.now(), 2.0f, LocalDate.now(),
-						LocalDate.now(), pE1, false);
-				projectLeaveOrderRepo.save(pLO1);
+                ProjectLeaveOrder pLO1 = new ProjectLeaveOrder("AB-123", LocalDate.now(), 2.0f, LocalDate.now(),
+                        LocalDate.now(), pE1, false);
+                ProjectLeaveOrder pLO2 = new ProjectLeaveOrder("AB-999", LocalDate.now(), 2.0f, LocalDate.now(),
+                        LocalDate.now(), pE2, false);
+                projectLeaveOrderRepo.save(pLO1);
+                projectLeaveOrderRepo.save(pLO2);
 
-				SBLeaveCalculation sBLC1 = new SBLeaveCalculation(3.0f, 2.0f, sBE1, false);
-				sBLeaveCalculationRepo.save(sBLC1);
+                SBLeaveCalculation sBLC1 = new SBLeaveCalculation(20.0f, 20.0f, sBE1);
+                SBLeaveCalculation sBLC2 = new SBLeaveCalculation(20.0f, 20.0f, sBE2);
+                sBLeaveCalculationRepo.save(sBLC1);
+                sBLeaveCalculationRepo.save(sBLC2);
 
-				SBLeaveOrder sBLO1 = new SBLeaveOrder("AC-123", LocalDate.now(), 2.0f, LocalDate.now(), LocalDate.now(),
-						sBE1, false);
-				sBLeaveOrderRepo.save(sBLO1);
+                SBLeaveOrder sBLO1 = new SBLeaveOrder("AC-123", LocalDate.now(), 2.0f, LocalDate.now(),
+                        LocalDate.now(), sBE1,false);
+                SBLeaveOrder sBLO2 = new SBLeaveOrder("AC-323", LocalDate.now(), 2.0f, LocalDate.now(),
+                        LocalDate.now(), sBE2, false);
+                sBLeaveOrderRepo.save(sBLO1);
+                sBLeaveOrderRepo.save(sBLO2);
 
-				SBLeaveApplicationApproval sBLAppA1 = new SBLeaveApplicationApproval(LocalDate.now(), false, e1, lApp1,
-						sBE1, false);
-				sBLeaveApplicationApprovalRepo.save(sBLAppA1);
+//              SBLeaveApplicationApproval sBLAppA1 = new SBLeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, sBE1);
+//              sBLeaveApplicationApprovalRepo.save(sBLAppA1);
 
 				PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
 				MyAuthority auth1 = new MyAuthority("USER");
@@ -108,7 +115,7 @@ public class VacationCountingSystemApplication {
 				authRepo.save(auth2);
 				authRepo.save(auth3);
 				authRepo.save(auth4);
-				
+
 				MyUser u1 = new MyUser("user", encoder.encode("user"), auth1, e1);
 				MyUser u2 = new MyUser("admin", encoder.encode("admin"), auth2, e2);
 				MyUser u3 = new MyUser("approver", encoder.encode("approver"), auth3, e3);

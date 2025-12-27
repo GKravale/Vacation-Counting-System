@@ -121,7 +121,7 @@ public class SecurityConfig {
 				.requestMatchers("/sciencebase/order/remove/**").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/order/create").hasAnyAuthority("USER", "ADMIN")
 				.requestMatchers("/sciencebase/order/update/**").hasAnyAuthority("USER", "ADMIN")
-				
+
 				.requestMatchers("/employee/filter/**").hasAnyAuthority("USER", "ADMIN")
 				);
 

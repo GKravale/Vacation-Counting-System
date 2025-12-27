@@ -19,4 +19,7 @@ public interface ILeaveApplicationService {
     void updateById(int idLeaveApplication, LocalDate leaveStartDate, LocalDate leaveEndDate) throws Exception;
 
     void deleteById(int idLeaveApplication) throws Exception;
+
+    void approveLeaveApplication(int leaveApplicationId, int approverId, boolean approved,
+                                 String rejectionReason) throws Exception;
 }

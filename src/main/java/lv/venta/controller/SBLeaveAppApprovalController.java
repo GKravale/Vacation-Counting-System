@@ -19,6 +19,8 @@ import java.util.List;
 @RequestMapping("sciencebase/application/approval")
 public class SBLeaveAppApprovalController {
 
+    //TODO nevajadzigs kontrolieris? ja nu vienigi prieks admin
+
     @Autowired
     private ISBLeaveAppApprovalService sBLeaveAppApprovalService;
 

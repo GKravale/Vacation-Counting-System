@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Iesnieguma apstiprināšana</title>
+</head>
+<body>
+
+<h2>Atvaļinājuma iesniegums</h2>
+
+<p>
+    Darbinieks:
+    <b th:text="${approval.employeeName + ' ' + approval.employeeSurname}"></b>
+</p>
+
+<p>
+    Periods:
+    <b th:text="${approval.startDate}"></b>
+    –
+    <b th:text="${approval.endDate}"></b>
+</p>
+
+<hr/>
+
+<form th:action="@{/application/pending/{id}(id=${approval.leaveApplicationId})}"
+      method="post">
+
+    <p>
+        Lēmums:
+        <select name="approved" required>
+            <option value="true">Apstiprināt</option>
+            <option value="false">Noraidīt</option>
+        </select>
+    </p>
+
+    <p>
+        Noraidījuma iemesls (ja noraida):
+        <input type="text" name="rejectionReason"/>
+    </p>
+
+    <button type="submit">Saglabāt</button>
+</form>
+
+</body>
+</html>

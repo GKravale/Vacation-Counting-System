@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Iesniegumi apstiprināšanai</title>
+</head>
+<body>
+
+<table border="1" cellpadding="6">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Darbinieks</th>
+        <th>No</th>
+        <th>Līdz</th>
+        <th>Darbība</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="a : ${approvals}">
+        <td th:text="${a.leaveApplicationId}"></td>
+        <td th:text="${a.employeeName + ' ' + a.employeeSurname}"></td>
+        <td th:text="${a.startDate}"></td>
+        <td th:text="${a.endDate}"></td>
+        <td>
+            <a th:href="@{/application/pending/{id}(id=${a.leaveApplicationId})}">
+                <button type="button">Skatīt</button>
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

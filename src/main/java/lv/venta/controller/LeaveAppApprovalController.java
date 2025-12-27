@@ -22,6 +22,8 @@ import java.util.List;
 @RequestMapping("/application/approval")
 public class LeaveAppApprovalController {
 
+    //TODO nevajadzigs kontrolieris? ja nu vienigi prieks admin
+
     @Autowired
     private ILeaveAppApprovalService leaveAppApprovalService;
 

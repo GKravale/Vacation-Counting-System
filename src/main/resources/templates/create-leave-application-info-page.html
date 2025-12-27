@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Jauns atvaļinājuma iesniegums</h2>
+
+<p th:if="${error}" style="color:red;" th:text="${error}"></p>
+
+<p>
+    Darbinieks: <b th:text="${employeeName}"></b>
+</p>
+
+<p>
+    <b>Kopā pieejamās atvaļinājuma dienas:</b>
+    <span th:text="${totalRemainingDays}"></span>
+</p>
+
+<form th:action="@{/application/info/create}"
+      th:object="${createLeaveApplication}"
+      method="post">
+
+    <input type="hidden" th:field="*{employee.idEmployee}"/>
+    <input type="hidden" th:field="*{status}"/>
+
+    <hr/>
+
+    <h4>Projekti</h4>
+    <ul>
+        <li th:each="p : ${projects}">
+            <b th:text="${p.title}"></b>
+            (ID: <span th:text="${p.idProject}"></span>)
+            —
+            Atlikušās atvaļinājuma dienas:
+            <span th:text="${@filtrationService
+                .retrieveRemainingLeaveDaysByEmployeeAndProject(employeeId, p.idProject)}"></span>
+        </li>
+    </ul>
+
+    <h4>Zinātnes bāzes</h4>
+    <ul>
+        <li th:each="sb : ${scienceBases}">
+            <b th:text="${sb.positionTitle}"></b>
+            (ID: <span th:text="${sb.idScienceBase}"></span>)
+            —
+            Atlikušās atvaļinājuma dienas:
+            <span th:text="${@filtrationService
+                .retrieveRemainingLeaveDaysByEmployeeAndScienceBase(employeeId, sb.idScienceBase)}"></span>
+        </li>
+    </ul>
+    <hr/>
+    <p>
+        Ievadi atvaļinājuma sākuma datumu:
+        <input type="date" th:field="*{leaveStartDate}" required/>
+    </p>
+
+    <p>
+        Ievadi atvaļinājuma beigu datumu:
+        <input type="date" th:field="*{leaveEndDate}" required/>
+    </p>
+    
+    <button type="submit">Saglabāt iesniegumu</button>
+
+</form>
+
+</body>
+</html>
