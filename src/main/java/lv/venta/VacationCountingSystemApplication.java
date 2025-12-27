@@ -79,8 +79,8 @@ public class VacationCountingSystemApplication {
 //              LeaveApplicationApproval lAppA1 = new LeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, pE1);
 //              leaveApplicationApprovalRepo.save(lAppA1);
 
-                ProjectLeaveCalculation pLC1 = new ProjectLeaveCalculation(20.0f,20.0f, pE1);
-                ProjectLeaveCalculation pLC2 = new ProjectLeaveCalculation(20.0f,20.0f, pE2);
+                ProjectLeaveCalculation pLC1 = new ProjectLeaveCalculation(20.0f,20.0f, pE1, false);
+                ProjectLeaveCalculation pLC2 = new ProjectLeaveCalculation(20.0f,20.0f, pE2, false);
                 projectLeaveCalculationRepo.save(pLC1);
                 projectLeaveCalculationRepo.save(pLC2);
 
@@ -91,8 +91,8 @@ public class VacationCountingSystemApplication {
                 projectLeaveOrderRepo.save(pLO1);
                 projectLeaveOrderRepo.save(pLO2);
 
-                SBLeaveCalculation sBLC1 = new SBLeaveCalculation(20.0f, 20.0f, sBE1);
-                SBLeaveCalculation sBLC2 = new SBLeaveCalculation(20.0f, 20.0f, sBE2);
+                SBLeaveCalculation sBLC1 = new SBLeaveCalculation(20.0f, 20.0f, sBE1, false);
+                SBLeaveCalculation sBLC2 = new SBLeaveCalculation(20.0f, 20.0f, sBE2, false);
                 sBLeaveCalculationRepo.save(sBLC1);
                 sBLeaveCalculationRepo.save(sBLC2);
 
