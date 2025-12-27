@@ -41,9 +41,11 @@ public class VacationCountingSystemApplication {
 				Employee e1 = new Employee("Karina", "Šķirmante", d1, false);
 				Employee e2 = new Employee("Viktorija", "Stoļenkova", d2, false);
 				Employee e3 = new Employee("Guna", "Kravale", d2, false);
+				Employee e4 = new Employee("Anna", "Liepiņa", d1, false);
 				employeeRepo.save(e1);
 				employeeRepo.save(e2);
 				employeeRepo.save(e3);
+				employeeRepo.save(e4);
 
 				StructuralUnit sU1 = new StructuralUnit("ITF", false);
 				StructuralUnit sU2 = new StructuralUnit("VSRC", false);
@@ -101,16 +103,20 @@ public class VacationCountingSystemApplication {
 				MyAuthority auth1 = new MyAuthority("USER");
 				MyAuthority auth2 = new MyAuthority("ADMIN");
 				MyAuthority auth3 = new MyAuthority("USER_ACCEPT");
+				MyAuthority auth4 = new MyAuthority("USER_FILTER");
 				authRepo.save(auth1);
 				authRepo.save(auth2);
 				authRepo.save(auth3);
+				authRepo.save(auth4);
 				
 				MyUser u1 = new MyUser("user", encoder.encode("user"), auth1, e1);
 				MyUser u2 = new MyUser("admin", encoder.encode("admin"), auth2, e2);
 				MyUser u3 = new MyUser("approver", encoder.encode("approver"), auth3, e3);
+				MyUser u4 = new MyUser("filter", encoder.encode("filter"), auth4, e4);
 				userRepo.save(u1);
 				userRepo.save(u2);
 				userRepo.save(u3);
+				userRepo.save(u4);
 			}
 		};
 	}
