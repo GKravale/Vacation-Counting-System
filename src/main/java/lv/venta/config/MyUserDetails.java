@@ -35,4 +35,9 @@ public class MyUserDetails implements UserDetails {
 	public String getUsername() {
 		return user.getUsername();
 	}
+	
+	public MyUser getUser() {
+	    return user;
+	}
+
 }

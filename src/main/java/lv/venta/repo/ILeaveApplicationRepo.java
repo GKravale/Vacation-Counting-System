@@ -16,4 +16,6 @@ public interface ILeaveApplicationRepo extends JpaRepository<LeaveApplication, I
 
     List<LeaveApplication> findByIsApprovedByAllFalse();
 
+    List<LeaveApplication> findByEmployee(Employee employee);
+
 }

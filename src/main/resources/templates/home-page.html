@@ -10,28 +10,19 @@
 
 <h1>Vacation Counting System</h1>
 
-<p>Welcome, <span sec:authentication="name"></span>!</p>
+<p>Welcome, <span th:text="${#authentication.principal.user.employee.name}"></span>!</p>
+
 
 <hr>
 
 <h2>Main Menu</h2>
 
-<ul>
-    <li><a th:href="@{/department/CRUD/all}">Departments</a></li>
-    <li><a th:href="@{/employee/CRUD/all}">Employees</a></li>
-    <li><a th:href="@{/project/CRUD/all}">Projects</a></li>
-	<li><a th:href="@{/projectEmployee/CRUD/all}">Project Employee</a></li>
-	<li><a th:href="@{/scienceBase/CRUD/all}">Science Base</a></li>
-	<li><a th:href="@{/scienceBaseElection/CRUD/all}">Science Base Election</a></li>
-	<li><a th:href="@{/structuralUnit/CRUD/all}">Structural Unit</a></li>
-	<li><a th:href="@{/application/approval/show/all}">Leave Application Approval</a></li>
-	<li><a th:href="@{/application/show/all}">Leave Application</a></li>
-	<li><a th:href="@{/project/calculation/show/all}">Project Leave Calculation</a></li>
-	<li><a th:href="@{/project/order/show/all}">Project Leave Order</a></li>
-	<li><a th:href="@{/sciencebase/application/approval/show/all}">Science Base Leave Application Approval</a></li>
-	<li><a th:href="@{/sciencebase/calculation/show/all}">Science Base Leave Calculation</a></li>
-	<li><a th:href="@{/sciencebase/order/show/all}">Science Base Leave Order</a></li>
-</ul>
+
+<div sec:authorize="hasAuthority('USER')">
+    <ul>
+        <li><a th:href="@{/my/profile}">My Profile</a></li>
+    </ul>
+</div>
 
 <div sec:authorize="hasAuthority('ADMIN')">
     <h3>Admin Panel</h3>
