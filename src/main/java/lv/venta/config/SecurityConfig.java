@@ -1,11 +1,16 @@
 package lv.venta.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.ldap.core.support.BaseLdapPathContextSource;
+import org.springframework.ldap.core.support.LdapContextSource;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.ldap.LdapBindAuthenticationManagerFactory;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -16,7 +21,20 @@ import lv.venta.service.impl.MyUserDetailsManagerServiceImpl;
 @EnableMethodSecurity
 @EnableWebSecurity
 public class SecurityConfig {
-	@Bean
+
+	@Value("${spring.ldap.urls}")
+	private String ldapUrls;
+
+	@Value("${spring.ldap.base}")
+	private String ldapBase;
+
+	@Value("${spring.ldap.username}")
+	private String ldapUsername;
+
+	@Value("${spring.ldap.password}")
+	private String ldapPassword;
+
+	/*@Bean
 	public MyUserDetailsManagerServiceImpl loadMyUserDetailsManager() {
 		return new MyUserDetailsManagerServiceImpl();
 	}
@@ -32,16 +50,15 @@ public class SecurityConfig {
 
 		return provider;
 
-	}
+	}*/
 
 	@Bean
 	public SecurityFilterChain configureUrlsSecurity(HttpSecurity http) throws Exception {
 
-		http.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/").hasAnyAuthority("ADMIN", "USER")
-				
+		http.authorizeHttpRequests(auth -> auth.requestMatchers("/").hasAnyAuthority("ADMIN", "USER")
+
 				.requestMatchers("/my/**").hasAnyAuthority("USER", "ADMIN")
-				
+
 				.requestMatchers("/department/CRUD/all").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/create").hasAuthority("ADMIN")
@@ -127,9 +144,8 @@ public class SecurityConfig {
 				.requestMatchers("/sciencebase/order/update/**").hasAuthority("ADMIN")
 
 				.requestMatchers("/employee/filter/**").hasAnyAuthority("USER_FILTER", "ADMIN")
-				
-				.requestMatchers("/application/pending/**").hasAnyAuthority("USER_ACCEPT", "ADMIN")
-				);
+
+				.requestMatchers("/application/pending/**").hasAnyAuthority("USER_ACCEPT", "ADMIN"));
 
 		http.formLogin(auth -> auth.permitAll());
 
@@ -137,6 +153,26 @@ public class SecurityConfig {
 
 		return http.build();
 
+	}
+
+	@Bean
+	AuthenticationManager authenticationManager(BaseLdapPathContextSource contextSource) {
+		LdapBindAuthenticationManagerFactory factory = new LdapBindAuthenticationManagerFactory(contextSource);
+		factory.setUserSearchBase(ldapBase);
+		factory.setUserSearchFilter("sAMAccountName={0}");
+
+		return factory.createAuthenticationManager();
+	}
+
+	@Bean
+	public LdapContextSource contextSource() {
+		LdapContextSource contextSource = new LdapContextSource();
+		contextSource.setUrl(ldapUrls);
+		contextSource.setUserDn(ldapUsername);
+		contextSource.setPassword(ldapPassword);
+		contextSource.setPooled(true);
+
+		return contextSource;
 	}
 
 }
