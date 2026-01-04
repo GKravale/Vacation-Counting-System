@@ -15,8 +15,6 @@
 
 <hr>
 
-<h2>Main Menu</h2>
-
 
 <div sec:authorize="hasAuthority('USER')">
     <ul>
@@ -25,96 +23,100 @@
 </div>
 
 <div sec:authorize="hasAuthority('ADMIN')">
-    <h3>Admin Panel</h3>
+    <h2>Admin Panel</h2>
     <ul>
-		<!-- Department CRUD -->
+		<h3>Department</h3>
         <li><a th:href="@{/department/CRUD/create}">Create Department</a></li>
         <li><a th:href="@{/department/CRUD/all}">View All Departments</a></li>
 		<li><a th:href="@{/department/CRUD/all/1}">View One Department</a></li>
         <li><a th:href="@{/department/CRUD/update/1}">Update Department</a></li>
         <li><a th:href="@{/department/CRUD/delete/1}">Delete Department</a></li>
 
-        <!-- Employee CRUD -->
+        <h3>Employee</h3>
         <li><a th:href="@{/employee/CRUD/create}">Create Employee</a></li>
         <li><a th:href="@{/employee/CRUD/all}">View All Employees</a></li>
 		<li><a th:href="@{/employee/CRUD/all/1}">View One Employee</a></li>
         <li><a th:href="@{/employee/CRUD/update/1}">Update Employee</a></li>
         <li><a th:href="@{/employee/CRUD/delete/1}">Delete Employee</a></li>
 
-        <!-- Project CRUD -->
+        <h3>Project</h3>
         <li><a th:href="@{/project/CRUD/create}">Create Project</a></li>
         <li><a th:href="@{/project/CRUD/all}">View All Projects</a></li>
 		<li><a th:href="@{/project/CRUD/all/1}">View One Project</a></li>
         <li><a th:href="@{/project/CRUD/update/1}">Update Project</a></li>
         <li><a th:href="@{/project/CRUD/delete/1}">Delete Project</a></li>
 
-        <!-- Project Employee CRUD -->
+        <h3>Project Employee</h3>
         <li><a th:href="@{/projectEmployee/CRUD/create}">Create Project Employee</a></li>
         <li><a th:href="@{/projectEmployee/CRUD/all}">View All Project Employees</a></li>
 		<li><a th:href="@{/projectEmployee/CRUD/all/1}">View One Project Employee</a></li>
         <li><a th:href="@{/projectEmployee/CRUD/update/1}">Update Project Employee</a></li>
         <li><a th:href="@{/projectEmployee/CRUD/delete/1}">Delete Project Employee</a></li>
 
-        <!-- Science Base CRUD -->
+        <h3>Science Base</h3>
         <li><a th:href="@{/scienceBase/CRUD/create}">Create Science Base</a></li>
         <li><a th:href="@{/scienceBase/CRUD/all}">View All Science Bases</a></li>
 		<li><a th:href="@{/scienceBase/CRUD/all/1}">View One Science Base</a></li>
         <li><a th:href="@{/scienceBase/CRUD/update/1}">Update Science Base</a></li>
         <li><a th:href="@{/scienceBase/CRUD/delete/1}">Delete Science Base</a></li>
 
-        <!-- Science Base Election CRUD -->
+        <h3>Science Base Election</h3>
         <li><a th:href="@{/scienceBaseElection/CRUD/create}">Create Science Base Election</a></li>
         <li><a th:href="@{/scienceBaseElection/CRUD/all}">View All Science Base Elections</a></li>
 		<li><a th:href="@{/scienceBaseElection/CRUD/all/1}">View One Science Base Election</a></li>
         <li><a th:href="@{/scienceBaseElection/CRUD/update/1}">Update Science Base Election</a></li>
         <li><a th:href="@{/scienceBaseElection/CRUD/delete/1}">Delete Science Base Election</a></li>
 
-        <!-- Structural Unit CRUD -->
+        <h3>Structural Unit</h3>
         <li><a th:href="@{/structuralUnit/CRUD/create}">Create Structural Unit</a></li>
         <li><a th:href="@{/structuralUnit/CRUD/all}">View All Structural Units</a></li>
 		<li><a th:href="@{/structuralUnit/CRUD/all/1}">View One Structural Unit</a></li>
         <li><a th:href="@{/structuralUnit/CRUD/update/1}">Update Structural Unit</a></li>
         <li><a th:href="@{/structuralUnit/CRUD/delete/1}">Delete Structural Unit</a></li>
 
-        <!-- Leave Application / Approval CRUD -->
+        <h3>Leave Application</h3>
         <li><a th:href="@{/application/create}">Create Leave Application</a></li>
         <li><a th:href="@{/application/show/all}">View All Leave Applications</a></li>
 		<li><a th:href="@{/application/show/all/1}">View One Leave Application</a></li>
         <li><a th:href="@{/application/update/1}">Update Leave Application</a></li>
         <li><a th:href="@{/application/remove/1}">Delete Leave Application</a></li>
-
+		
+		<h3>Leave Application Approval</h3>
         <li><a th:href="@{/application/approval/create}">Create Leave Application Approval</a></li>
         <li><a th:href="@{/application/approval/show/all}">View All Leave Application Approvals</a></li>
 		<li><a th:href="@{/application/approval/show/all/1}">View One Leave Application Approval</a></li>
         <li><a th:href="@{/application/approval/update/1}">Update Leave Application Approval</a></li>
         <li><a th:href="@{/application/approval/remove/1}">Delete Leave Application Approval</a></li>
 
-        <!-- Project Leave Calculations / Orders -->
+        <h3>Project Leave Calculation</h3>
         <li><a th:href="@{/project/calculation/create}">Create Project Leave Calculation</a></li>
         <li><a th:href="@{/project/calculation/show/all}">View All Project Leave Calculations</a></li>
 		<li><a th:href="@{/project/calculation/show/all/1}">View One Project Leave Calculation</a></li>
         <li><a th:href="@{/project/calculation/update/1}">Update Project Leave Calculation</a></li>
         <li><a th:href="@{/project/calculation/remove/1}">Delete Project Leave Calculation</a></li>
 
+		<h3>Project Leave Order</h3>
         <li><a th:href="@{/project/order/create}">Create Project Leave Order</a></li>
         <li><a th:href="@{/project/order/show/all}">View All Project Leave Orders</a></li>
 		<li><a th:href="@{/project/order/show/all/1}">View One Project Leave Order</a></li>
         <li><a th:href="@{/project/order/update/1}">Update Project Leave Order</a></li>
         <li><a th:href="@{/project/order/remove/1}">Delete Project Leave Order</a></li>
 
-        <!-- Science Base Leave Calculations / Orders / Approvals -->
+		<h3>Science Base Leave Calculation</h3>
         <li><a th:href="@{/sciencebase/calculation/create}">Create Science Base Leave Calculation</a></li>
         <li><a th:href="@{/sciencebase/calculation/show/all}">View All Science Base Leave Calculations</a></li>
 		<li><a th:href="@{/sciencebase/calculation/show/all/1}">View One Science Base Leave Calculation</a></li>
         <li><a th:href="@{/sciencebase/calculation/update/1}">Update Science Base Leave Calculation</a></li>
         <li><a th:href="@{/sciencebase/calculation/remove/1}">Delete Science Base Leave Calculation</a></li>
 
+		<h3>Science Base Leave Order</h3>
         <li><a th:href="@{/sciencebase/order/create}">Create Science Base Leave Order</a></li>
         <li><a th:href="@{/sciencebase/order/show/all}">View All Science Base Leave Orders</a></li>
 		<li><a th:href="@{/sciencebase/order/show/all/1}">View One Science Base Leave Order</a></li>
         <li><a th:href="@{/sciencebase/order/update/1}">Update Science Base Leave Order</a></li>
         <li><a th:href="@{/sciencebase/order/remove/1}">Delete Science Base Leave Order</a></li>
 
+		<h3>Science Base Leave Approval</h3>
         <li><a th:href="@{/sciencebase/application/approval/create}">Create Science Base Leave Approval</a></li>
         <li><a th:href="@{/sciencebase/application/approval/show/all}">View All Science Base Leave Approvals</a></li>
 		<li><a th:href="@{/sciencebase/application/approval/show/all/1}">View One Science Base Leave Approval</a></li>

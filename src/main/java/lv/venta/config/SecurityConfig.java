@@ -38,7 +38,7 @@ public class SecurityConfig {
 	public SecurityFilterChain configureUrlsSecurity(HttpSecurity http) throws Exception {
 
 		http.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/").hasAnyAuthority("ADMIN", "USER")
+				.requestMatchers("/").hasAnyAuthority("ADMIN", "USER", "USER_ACCEPT", "USER_FILTER")
 				
 				.requestMatchers("/my/**").hasAnyAuthority("USER", "ADMIN")
 				
