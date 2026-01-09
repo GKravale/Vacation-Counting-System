@@ -93,14 +93,14 @@ public class SecurityConfig {
 				.requestMatchers("/application/show/all").hasAuthority("ADMIN")
 				.requestMatchers("/application/show/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/application/remove/**").hasAuthority("ADMIN")
-				.requestMatchers("/application/create").hasAuthority("ADMIN")
+				.requestMatchers("/application/create").hasAnyAuthority("ADMIN", "USER")
 				.requestMatchers("/application/update/**").hasAuthority("ADMIN")
 
 				.requestMatchers("/project/calculation/show/all").hasAuthority("ADMIN")
 				.requestMatchers("/project/calculation/show/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/project/calculation/remove/**").hasAuthority("ADMIN")
 				.requestMatchers("/project/calculation/create").hasAuthority("ADMIN")
-				.requestMatchers("/project/calculation/update/**   ").hasAuthority("ADMIN")
+				.requestMatchers("/project/calculation/update/**").hasAuthority("ADMIN")
 
 				.requestMatchers("/project/order/show/all").hasAuthority("ADMIN")
 				.requestMatchers("/project/order/show/all/**").hasAuthority("ADMIN")
