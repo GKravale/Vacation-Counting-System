@@ -14,4 +14,7 @@ public interface IEmployeeFilterService {
 
 	List<Employee> filterByScienceBase(String scienceBaseTitle);
 
+    List<Employee> getNonElectedEmployeesToday();
+
+    List<Employee> getElectedEmployeesToday();
 }

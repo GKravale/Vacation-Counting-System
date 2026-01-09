@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h2>Darbinieku filtrēšana</h2>
+
+<form method="get" th:action="@{/employee/filter/elected}">
+    <label>
+        <select name="mode" onchange="this.form.submit()">
+            <option value="elected"
+                    th:selected="${mode == 'elected'}">
+                Ievēlētie darbinieki
+            </option>
+            <option value="non-elected"
+                    th:selected="${mode == 'non-elected'}">
+                Neievēlētie darbinieki
+            </option>
+        </select>
+    </label>
+</form>
+
+<br/>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Vārds</th>
+        <th>Uzvārds</th>
+    </tr>
+
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.idEmployee}"></td>
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.surname}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

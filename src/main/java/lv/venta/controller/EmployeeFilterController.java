@@ -1,5 +1,6 @@
 package lv.venta.controller;
 
+import lv.venta.model.Employee;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import lv.venta.service.IEmployeeFilterService;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/employee/filter")
@@ -64,4 +67,21 @@ public class EmployeeFilterController {
 		model.addAttribute("searchedValue", scienceBase);
 		return "employee-filter-sciencebase";
 	}
+
+    @GetMapping("/elected")
+    public String filterEmployees(@RequestParam(defaultValue = "elected") String mode, Model model) {
+
+        List<Employee> employees;
+
+        if (mode.equals("non-elected")) {
+            employees = filterService.getNonElectedEmployeesToday();
+        } else {
+            employees = filterService.getElectedEmployeesToday();
+        }
+
+        model.addAttribute("employees", employees);
+        model.addAttribute("mode", mode);
+
+        return "employee-filter-election-page";
+    }
 }

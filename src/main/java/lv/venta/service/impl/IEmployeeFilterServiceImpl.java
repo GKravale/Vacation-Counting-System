@@ -1,7 +1,10 @@
 package lv.venta.service.impl;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
+import lv.venta.model.ScienceBaseElection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +17,9 @@ public class IEmployeeFilterServiceImpl implements IEmployeeFilterService {
 
 	@Autowired
 	private IEmployeeRepo employeeRepo;
+
+    @Autowired
+    private IScienceBaseElectionRepo scienceBaseElectionRepo;
 
 	@Override
 	public List<Employee> filterBySurname(String surname) {
@@ -34,5 +40,56 @@ public class IEmployeeFilterServiceImpl implements IEmployeeFilterService {
 	public List<Employee> filterByScienceBase(String positionTitle) {
 		return employeeRepo.findByScienceBase_PositionTitleContainingIgnoreCaseAndDeletedFalse(positionTitle);
 	}
+
+    @Override
+    public List<Employee> getNonElectedEmployeesToday() {
+
+        LocalDate today = LocalDate.now();
+
+        List<ScienceBaseElection> elections = scienceBaseElectionRepo.findByDeletedFalseAndStartDateLessThanEqualAndEndDateGreaterThanEqual(today, today);
+
+        List<Integer> electedEmployeeIds = new ArrayList<>();
+
+        for (ScienceBaseElection e : elections) {
+            electedEmployeeIds.add(e.getEmployee().getIdEmployee());
+        }
+
+        if (electedEmployeeIds.isEmpty()) {
+            return employeeRepo.findByDeletedFalse();
+        }
+
+        return employeeRepo.findByIdEmployeeNotInAndDeletedFalse(electedEmployeeIds);
+    }
+
+
+    @Override
+    public List<Employee> getElectedEmployeesToday() {
+
+        LocalDate today = LocalDate.now();
+
+        List<ScienceBaseElection> elections = scienceBaseElectionRepo.findByDeletedFalseAndStartDateLessThanEqualAndEndDateGreaterThanEqual(today, today);
+
+        List<Employee> result = new ArrayList<>();
+
+        for (ScienceBaseElection election : elections) {
+
+            Employee employee = election.getEmployee();
+            boolean alreadyAdded = false;
+
+            for (Employee existing : result) {
+                if (existing.getIdEmployee() == employee.getIdEmployee()) {
+                    alreadyAdded = true;
+                    break;
+                }
+            }
+
+            if (!alreadyAdded) {
+                result.add(employee);
+            }
+        }
+
+        return result;
+    }
+
 
 }
