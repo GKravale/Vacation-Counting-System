@@ -12,7 +12,8 @@ public interface ISBLeaveCalculationRepo extends JpaRepository<SBLeaveCalculatio
 
 	Optional<SBLeaveCalculation> findByScienceBaseElection_Employee_IdEmployeeAndScienceBaseElection_ScienceBase_IdScienceBase(
 			int employeeId, int scienceBaseId);
-	
-	
+
 	ArrayList<SBLeaveCalculation> findByDeletedFalse();
+
+    Optional<SBLeaveCalculation> findByScienceBaseElection(ScienceBaseElection election);
 }

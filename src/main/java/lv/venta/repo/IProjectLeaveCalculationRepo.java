@@ -14,4 +14,5 @@ public interface IProjectLeaveCalculationRepo extends JpaRepository<ProjectLeave
     
     ArrayList<ProjectLeaveCalculation> findByDeletedFalse();
 
+    Optional<ProjectLeaveCalculation> findByProjectEmployee(ProjectEmployee projectEmployee);
 }

@@ -12,7 +12,15 @@ import java.time.LocalDate;
 @Getter
 @NoArgsConstructor
 @ToString
-@Table(name = "science_base_leave_application_approval")
+@Table(
+        name = "science_base_leave_application_approval",
+        uniqueConstraints = @UniqueConstraint(
+                columnNames = {
+                        "id_leave_application",
+                        "id_employee"
+                }
+        )
+)
 @Entity
 public class SBLeaveApplicationApproval {
 

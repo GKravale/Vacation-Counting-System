@@ -12,8 +12,17 @@ import java.time.LocalDate;
 @Getter
 @NoArgsConstructor
 @ToString
-@Table(name = "leave_application_approval")
+@Table(
+        name = "leave_application_approval",
+        uniqueConstraints = @UniqueConstraint(
+                columnNames = {
+                        "id_leave_application",
+                        "id_employee"
+                }
+        )
+)
 @Entity
+
 public class LeaveApplicationApproval {
 
     // IESNIEGUMA_SASKAŅOJUMS
@@ -47,12 +56,13 @@ public class LeaveApplicationApproval {
     @Column(name = "rejection_reason")
     @Size(max = 500)
     private String rejectionReason;
-    
+
     @Column(name = "is_deleted")
-	private boolean deleted = false;
+    private boolean deleted = false;
 
     public LeaveApplicationApproval(LocalDate approvalDate, boolean isApproved, Employee approver,
-                                    LeaveApplication leaveApplication, ProjectEmployee projectEmployee, boolean deleted) {
+                                    LeaveApplication leaveApplication, ProjectEmployee projectEmployee,
+                                    boolean deleted) {
         setApprovalDate(approvalDate);
         setApproved(isApproved);
         setApprover(approver);

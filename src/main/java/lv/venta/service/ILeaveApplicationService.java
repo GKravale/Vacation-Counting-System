@@ -1,5 +1,6 @@
 package lv.venta.service;
 
+import jakarta.transaction.Transactional;
 import lv.venta.model.Employee;
 import lv.venta.model.LeaveApplication;
 import lv.venta.model.Status;
@@ -22,4 +23,7 @@ public interface ILeaveApplicationService {
 
     void approveLeaveApplication(int leaveApplicationId, int approverId, boolean approved,
                                  String rejectionReason) throws Exception;
+
+    @Transactional
+    void createLeaveOrdersFromApprovedApplication(int leaveApplicationId) throws Exception;
 }
