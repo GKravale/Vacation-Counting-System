@@ -34,7 +34,7 @@ public class MyUser {
 
 	@Size(min = 3, max = 20)
 	@Pattern(regexp = "[a-z0-9]+")
-	@Column(name = "Username")
+    @Column(name = "Username", nullable = false, unique = true)
 	@NotNull
 	private String username;
 
