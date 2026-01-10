@@ -8,6 +8,6 @@ import lv.venta.model.MyAuthority;
 
 public interface IMyAuthorityRepo extends CrudRepository<MyAuthority, Integer> {
 
-	List<MyAuthority> findByUsersUsername(String username);
+	List<MyAuthority> findByTitle(String title);
 
 }

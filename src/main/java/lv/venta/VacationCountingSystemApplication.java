@@ -79,34 +79,34 @@ public class VacationCountingSystemApplication {
 //              LeaveApplicationApproval lAppA1 = new LeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, pE1);
 //              leaveApplicationApprovalRepo.save(lAppA1);
 
-                ProjectLeaveCalculation pLC1 = new ProjectLeaveCalculation(20.0f,20.0f, pE1, false);
-                ProjectLeaveCalculation pLC2 = new ProjectLeaveCalculation(20.0f,20.0f, pE2, false);
-                projectLeaveCalculationRepo.save(pLC1);
-                projectLeaveCalculationRepo.save(pLC2);
+				ProjectLeaveCalculation pLC1 = new ProjectLeaveCalculation(20.0f, 20.0f, pE1, false);
+				ProjectLeaveCalculation pLC2 = new ProjectLeaveCalculation(20.0f, 20.0f, pE2, false);
+				projectLeaveCalculationRepo.save(pLC1);
+				projectLeaveCalculationRepo.save(pLC2);
 
-                ProjectLeaveOrder pLO1 = new ProjectLeaveOrder("AB-123", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), pE1, false);
-                ProjectLeaveOrder pLO2 = new ProjectLeaveOrder("AB-999", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), pE2, false);
-                projectLeaveOrderRepo.save(pLO1);
-                projectLeaveOrderRepo.save(pLO2);
+				ProjectLeaveOrder pLO1 = new ProjectLeaveOrder("AB-123", LocalDate.now(), 2.0f, LocalDate.now(),
+						LocalDate.now(), pE1, false);
+				ProjectLeaveOrder pLO2 = new ProjectLeaveOrder("AB-999", LocalDate.now(), 2.0f, LocalDate.now(),
+						LocalDate.now(), pE2, false);
+				projectLeaveOrderRepo.save(pLO1);
+				projectLeaveOrderRepo.save(pLO2);
 
-                SBLeaveCalculation sBLC1 = new SBLeaveCalculation(20.0f, 20.0f, sBE1, false);
-                SBLeaveCalculation sBLC2 = new SBLeaveCalculation(20.0f, 20.0f, sBE2, false);
-                sBLeaveCalculationRepo.save(sBLC1);
-                sBLeaveCalculationRepo.save(sBLC2);
+				SBLeaveCalculation sBLC1 = new SBLeaveCalculation(20.0f, 20.0f, sBE1, false);
+				SBLeaveCalculation sBLC2 = new SBLeaveCalculation(20.0f, 20.0f, sBE2, false);
+				sBLeaveCalculationRepo.save(sBLC1);
+				sBLeaveCalculationRepo.save(sBLC2);
 
-                SBLeaveOrder sBLO1 = new SBLeaveOrder("AC-123", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), sBE1,false);
-                SBLeaveOrder sBLO2 = new SBLeaveOrder("AC-323", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), sBE2, false);
-                sBLeaveOrderRepo.save(sBLO1);
-                sBLeaveOrderRepo.save(sBLO2);
+				SBLeaveOrder sBLO1 = new SBLeaveOrder("AC-123", LocalDate.now(), 2.0f, LocalDate.now(), LocalDate.now(),
+						sBE1, false);
+				SBLeaveOrder sBLO2 = new SBLeaveOrder("AC-323", LocalDate.now(), 2.0f, LocalDate.now(), LocalDate.now(),
+						sBE2, false);
+				sBLeaveOrderRepo.save(sBLO1);
+				sBLeaveOrderRepo.save(sBLO2);
 
 //              SBLeaveApplicationApproval sBLAppA1 = new SBLeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, sBE1);
 //              sBLeaveApplicationApprovalRepo.save(sBLAppA1);
 
-				PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+				//PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
 				MyAuthority auth1 = new MyAuthority("USER");
 				MyAuthority auth2 = new MyAuthority("ADMIN");
 				MyAuthority auth3 = new MyAuthority("USER_ACCEPT");
@@ -116,18 +116,17 @@ public class VacationCountingSystemApplication {
 				authRepo.save(auth3);
 				authRepo.save(auth4);
 
-				/*MyUser u1 = new MyUser("user", encoder.encode("user"), auth1, e1);
-				MyUser u2 = new MyUser("admin", encoder.encode("admin"), auth2, e2);
-				MyUser u3 = new MyUser("approver", encoder.encode("approver"), auth3, e3);
-				MyUser u4 = new MyUser("filter", encoder.encode("filter"), auth4, e4);
-				userRepo.save(u1);
-				userRepo.save(u2);
-				userRepo.save(u3);
-				userRepo.save(u4);*/
-				
-				MyUser u1 = new MyUser("s24stolvikt", auth2, e2);
-				userRepo.save(u1);
-				
+				/*
+				 * MyUser u1 = new MyUser("user", encoder.encode("user"), auth1, e1); MyUser u2
+				 * = new MyUser("admin", encoder.encode("admin"), auth2, e2); MyUser u3 = new
+				 * MyUser("approver", encoder.encode("approver"), auth3, e3); MyUser u4 = new
+				 * MyUser("filter", encoder.encode("filter"), auth4, e4); userRepo.save(u1);
+				 * userRepo.save(u2); userRepo.save(u3); userRepo.save(u4);
+				 */
+
+				// MyUser u1 = new MyUser("s24stolvikt", auth1, e2);
+				// userRepo.save(u1);
+
 			}
 		};
 	}

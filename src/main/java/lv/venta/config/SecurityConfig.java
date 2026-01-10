@@ -15,7 +15,9 @@ import org.springframework.security.config.ldap.LdapBindAuthenticationManagerFac
 import org.springframework.security.ldap.authentication.ad.ActiveDirectoryLdapAuthenticationProvider;
 import org.springframework.security.web.SecurityFilterChain;
 
+import lv.venta.repo.IEmployeeRepo;
 import lv.venta.repo.IMyAuthorityRepo;
+import lv.venta.repo.IMyUserRepo;
 
 @Configuration
 @EnableMethodSecurity
@@ -24,6 +26,12 @@ public class SecurityConfig {
 
 	@Autowired
 	private IMyAuthorityRepo authRepo;
+
+	@Autowired
+	private IMyUserRepo userRepo;
+
+	@Autowired
+	private IEmployeeRepo employeeRepo;
 
 	@Value("${spring.ldap.urls}")
 	private String ldapUrls;
@@ -68,13 +76,15 @@ public class SecurityConfig {
 				.requestMatchers("/department/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/delete/**").hasAuthority("ADMIN")
 
-				.requestMatchers("/employee/CRUD/all").hasAuthority("ADMIN").requestMatchers("/employee/CRUD/all/**")
-				.hasAuthority("ADMIN").requestMatchers("/employee/CRUD/create").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/all").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/employee/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/employee/CRUD/delete/**").hasAuthority("ADMIN")
 
-				.requestMatchers("/project/CRUD/all").hasAuthority("ADMIN").requestMatchers("/project/CRUD/all/**")
-				.hasAuthority("ADMIN").requestMatchers("/project/CRUD/create").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/all").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/all/**").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/project/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/project/CRUD/delete/**").hasAuthority("ADMIN")
 
@@ -110,8 +120,9 @@ public class SecurityConfig {
 
 				.requestMatchers("/application/show/all").hasAuthority("ADMIN")
 				.requestMatchers("/application/show/all/**").hasAuthority("ADMIN")
-				.requestMatchers("/application/remove/**").hasAuthority("ADMIN").requestMatchers("/application/create")
-				.hasAuthority("ADMIN").requestMatchers("/application/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/application/remove/**").hasAuthority("ADMIN")
+				.requestMatchers("/application/create").hasAuthority("ADMIN")
+				.requestMatchers("/application/update/**").hasAuthority("ADMIN")
 
 				.requestMatchers("/project/calculation/show/all").hasAuthority("ADMIN")
 				.requestMatchers("/project/calculation/show/all/**").hasAuthority("ADMIN")
@@ -150,7 +161,7 @@ public class SecurityConfig {
 		http.formLogin(auth -> auth.permitAll());
 
 		http.csrf(auth -> auth.disable());
-		
+
 		http.formLogin(auth -> auth.defaultSuccessUrl("/my/profile", true));
 
 		return http.build();
@@ -185,7 +196,7 @@ public class SecurityConfig {
 		provider.setConvertSubErrorCodesToExceptions(true);
 		provider.setUseAuthenticationRequestCredentials(true);
 
-		DBMapperSecurity mapper = new DBMapperSecurity(authRepo);
+		DBMapperSecurity mapper = new DBMapperSecurity(authRepo, userRepo, employeeRepo);
 		provider.setUserDetailsContextMapper(mapper);
 		return provider;
 	}

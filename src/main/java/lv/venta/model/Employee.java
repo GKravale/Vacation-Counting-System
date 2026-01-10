@@ -88,6 +88,9 @@ public class Employee {
     @OneToOne(mappedBy = "employee")
     @ToString.Exclude
     private MyUser user;
+    
+    @Column(name = "needs_profile_update")
+    private boolean needsProfileUpdate = false;
 
 	public Employee(String name, String surname, Department department, boolean deleted) {
 		setName(name);

@@ -1,68 +1,77 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+
 <head>
-    <title>My Profile</title>
+	<title>My Profile</title>
 </head>
+
 <body>
 
-<h1>My Profile</h1>
+	<p th:if="${profileMessage}" th:text="${profileMessage}" style="color:red;"></p>
 
-<h2>Personal Information</h2>
-<p><b>Name:</b> <span th:text="${employee.name}"></span></p>
-<p><b>Surname:</b> <span th:text="${employee.surname}"></span></p>
-<p><b>Department:</b> <span th:text="${employee.department.title}"></span></p>
+	<form th:if="${employee.needsProfileUpdate}" th:action="@{/my/profile/save}" th:object="${employee}" method="post">
+		<label>Vārds: <input type="text" th:field="*{name}" /></label><br>
+		<label>Uzvārds: <input type="text" th:field="*{surname}" /></label><br>
+		<button type="submit">Saglabāt</button>
+	</form>
 
-<hr>
-
-<h2>Projects</h2>
-<ul>
-    <li th:each="p : ${projects}">
-        <span th:text="${p.project.title}"></span>
-        (<span th:text="${p.position}"></span>)
-    </li>
-</ul>
-
-<hr>
-
-<h2>Science Base Positions</h2>
-
-<ul>
-    <li th:each="sbe : ${scienceBaseElections}">
-        <span th:text="${sbe.scienceBase.positionTitle}"></span>
-        —
-        <span th:text="${sbe.scienceBase.structuralUnit.title}"></span>
-        <br/>
-        <small>
-            Period:
-            <span th:text="${sbe.startDate}"></span>
-            –
-            <span th:text="${sbe.endDate}"></span>
-        </small>
-    </li>
-</ul>
+	<h2>Personal Information</h2>
+	<p><b>Name:</b> <span th:text="${employee.name}"></span></p>
+	<p><b>Surname:</b> <span th:text="${employee.surname}"></span></p>
+	<p><b>Department:</b> <span th:text="${employee.department?.title}">No department</span></p>
 
 
-<hr>
+	<hr>
 
-<h2>Leave Applications</h2>
-<ul>
-    <li th:each="l : ${leaveApplications}">
-        <span th:text="${l.startDate}"></span> –
-        <span th:text="${l.endDate}"></span>
-        (<span th:text="${l.status}"></span>)
-    </li>
-</ul>
+	<h2>Projects</h2>
+	<ul>
+		<li th:each="p : ${projects}">
+			<span th:text="${p.project.title}"></span>
+			(<span th:text="${p.position}"></span>)
+		</li>
+	</ul>
 
-<hr>
+	<hr>
 
-<h2>Approvals</h2>
-<ul>
-    <li th:each="a : ${approvals}">
-        <span th:text="${a.leaveApplication.startDate}"></span>
-        (<span th:text="${a.approvalDate}"></span>)
-    </li>
-</ul>
+	<h2>Science Base Positions</h2>
+
+	<ul>
+		<li th:each="sbe : ${scienceBaseElections}">
+			<span th:text="${sbe.scienceBase.positionTitle}"></span>
+			—
+			<span th:text="${sbe.scienceBase.structuralUnit.title}"></span>
+			<br />
+			<small>
+				Period:
+				<span th:text="${sbe.startDate}"></span>
+				–
+				<span th:text="${sbe.endDate}"></span>
+			</small>
+		</li>
+	</ul>
+
+
+	<hr>
+
+	<h2>Leave Applications</h2>
+	<ul>
+		<li th:each="l : ${leaveApplications}">
+			<span th:text="${l.startDate}"></span> –
+			<span th:text="${l.endDate}"></span>
+			(<span th:text="${l.status}"></span>)
+		</li>
+	</ul>
+
+	<hr>
+
+	<h2>Approvals</h2>
+	<ul>
+		<li th:each="a : ${approvals}">
+			<span th:text="${a.leaveApplication.startDate}"></span>
+			(<span th:text="${a.approvalDate}"></span>)
+		</li>
+	</ul>
 
 </body>
+
 </html>
