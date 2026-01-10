@@ -1,26 +1,29 @@
 package lv.venta.config;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.ldap.core.support.BaseLdapPathContextSource;
 import org.springframework.ldap.core.support.LdapContextSource;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.ldap.LdapBindAuthenticationManagerFactory;
-import org.springframework.security.crypto.factory.PasswordEncoderFactories;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.ldap.authentication.ad.ActiveDirectoryLdapAuthenticationProvider;
 import org.springframework.security.web.SecurityFilterChain;
 
-import lv.venta.service.impl.MyUserDetailsManagerServiceImpl;
+import lv.venta.repo.IMyAuthorityRepo;
 
 @Configuration
 @EnableMethodSecurity
 @EnableWebSecurity
 public class SecurityConfig {
+
+	@Autowired
+	private IMyAuthorityRepo authRepo;
 
 	@Value("${spring.ldap.urls}")
 	private String ldapUrls;
@@ -34,23 +37,23 @@ public class SecurityConfig {
 	@Value("${spring.ldap.password}")
 	private String ldapPassword;
 
-	/*@Bean
-	public MyUserDetailsManagerServiceImpl loadMyUserDetailsManager() {
-		return new MyUserDetailsManagerServiceImpl();
-	}
-
-	@Bean
-	public DaoAuthenticationProvider loadDaoAuthProvider() {
-		PasswordEncoder passEncoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
-		MyUserDetailsManagerServiceImpl service = loadMyUserDetailsManager();
-
-		DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-		provider.setPasswordEncoder(passEncoder);
-		provider.setUserDetailsService(service);
-
-		return provider;
-
-	}*/
+	/*
+	 * @Bean public MyUserDetailsManagerServiceImpl loadMyUserDetailsManager() {
+	 * return new MyUserDetailsManagerServiceImpl(); }
+	 * 
+	 * @Bean public DaoAuthenticationProvider loadDaoAuthProvider() {
+	 * PasswordEncoder passEncoder =
+	 * PasswordEncoderFactories.createDelegatingPasswordEncoder();
+	 * MyUserDetailsManagerServiceImpl service = loadMyUserDetailsManager();
+	 * 
+	 * DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+	 * provider.setPasswordEncoder(passEncoder);
+	 * provider.setUserDetailsService(service);
+	 * 
+	 * return provider;
+	 * 
+	 * }
+	 */
 
 	@Bean
 	public SecurityFilterChain configureUrlsSecurity(HttpSecurity http) throws Exception {
@@ -65,15 +68,13 @@ public class SecurityConfig {
 				.requestMatchers("/department/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/delete/**").hasAuthority("ADMIN")
 
-				.requestMatchers("/employee/CRUD/all").hasAuthority("ADMIN")
-				.requestMatchers("/employee/CRUD/all/**").hasAuthority("ADMIN")
-				.requestMatchers("/employee/CRUD/create").hasAuthority("ADMIN")
+				.requestMatchers("/employee/CRUD/all").hasAuthority("ADMIN").requestMatchers("/employee/CRUD/all/**")
+				.hasAuthority("ADMIN").requestMatchers("/employee/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/employee/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/employee/CRUD/delete/**").hasAuthority("ADMIN")
 
-				.requestMatchers("/project/CRUD/all").hasAuthority("ADMIN")
-				.requestMatchers("/project/CRUD/all/**").hasAuthority("ADMIN")
-				.requestMatchers("/project/CRUD/create").hasAuthority("ADMIN")
+				.requestMatchers("/project/CRUD/all").hasAuthority("ADMIN").requestMatchers("/project/CRUD/all/**")
+				.hasAuthority("ADMIN").requestMatchers("/project/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/project/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/project/CRUD/delete/**").hasAuthority("ADMIN")
 
@@ -109,9 +110,8 @@ public class SecurityConfig {
 
 				.requestMatchers("/application/show/all").hasAuthority("ADMIN")
 				.requestMatchers("/application/show/all/**").hasAuthority("ADMIN")
-				.requestMatchers("/application/remove/**").hasAuthority("ADMIN")
-				.requestMatchers("/application/create").hasAuthority("ADMIN")
-				.requestMatchers("/application/update/**").hasAuthority("ADMIN")
+				.requestMatchers("/application/remove/**").hasAuthority("ADMIN").requestMatchers("/application/create")
+				.hasAuthority("ADMIN").requestMatchers("/application/update/**").hasAuthority("ADMIN")
 
 				.requestMatchers("/project/calculation/show/all").hasAuthority("ADMIN")
 				.requestMatchers("/project/calculation/show/all/**").hasAuthority("ADMIN")
@@ -150,6 +150,8 @@ public class SecurityConfig {
 		http.formLogin(auth -> auth.permitAll());
 
 		http.csrf(auth -> auth.disable());
+		
+		http.formLogin(auth -> auth.defaultSuccessUrl("/my/profile", true));
 
 		return http.build();
 
@@ -173,6 +175,19 @@ public class SecurityConfig {
 		contextSource.setPooled(true);
 
 		return contextSource;
+	}
+
+	@Bean
+	AuthenticationProvider adAuthProvider() {
+		ActiveDirectoryLdapAuthenticationProvider provider = new ActiveDirectoryLdapAuthenticationProvider("vea.lv",
+				"ldap://10.0.0.41:389");
+
+		provider.setConvertSubErrorCodesToExceptions(true);
+		provider.setUseAuthenticationRequestCredentials(true);
+
+		DBMapperSecurity mapper = new DBMapperSecurity(authRepo);
+		provider.setUserDetailsContextMapper(mapper);
+		return provider;
 	}
 
 }

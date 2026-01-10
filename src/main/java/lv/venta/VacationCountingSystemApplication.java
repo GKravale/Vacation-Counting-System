@@ -116,14 +116,18 @@ public class VacationCountingSystemApplication {
 				authRepo.save(auth3);
 				authRepo.save(auth4);
 
-				MyUser u1 = new MyUser("user", encoder.encode("user"), auth1, e1);
+				/*MyUser u1 = new MyUser("user", encoder.encode("user"), auth1, e1);
 				MyUser u2 = new MyUser("admin", encoder.encode("admin"), auth2, e2);
 				MyUser u3 = new MyUser("approver", encoder.encode("approver"), auth3, e3);
 				MyUser u4 = new MyUser("filter", encoder.encode("filter"), auth4, e4);
 				userRepo.save(u1);
 				userRepo.save(u2);
 				userRepo.save(u3);
-				userRepo.save(u4);
+				userRepo.save(u4);*/
+				
+				MyUser u1 = new MyUser("s24stolvikt", auth2, e2);
+				userRepo.save(u1);
+				
 			}
 		};
 	}

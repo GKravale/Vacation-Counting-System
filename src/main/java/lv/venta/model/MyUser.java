@@ -33,26 +33,21 @@ public class MyUser {
 	private int uId;
 
 	@Size(min = 3, max = 20)
-	@Pattern(regexp = "[a-z0-9]+")
+	@Pattern(regexp = "[a-z0-9_]+")
 	@Column(name = "Username")
 	@NotNull
 	private String username;
 
-	@NotNull
-	@Column(name = "Password")
-	private String password;
-
 	@ManyToOne
 	@JoinColumn(name = "AId")
 	private MyAuthority authority;
-	
+
 	@OneToOne
 	@JoinColumn(name = "idEmployee")
 	private Employee employee;
 
-	public MyUser(String username, String password, MyAuthority autority, Employee employee) {
+	public MyUser(String username, MyAuthority autority, Employee employee) {
 		setUsername(username);
-		setPassword(password);
 		setAuthority(autority);
 		setEmployee(employee);
 	}
