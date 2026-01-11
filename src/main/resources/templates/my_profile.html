@@ -9,9 +9,29 @@
 
 	<p th:if="${profileMessage}" th:text="${profileMessage}" style="color:red;"></p>
 
-	<form th:if="${employee.needsProfileUpdate}" th:action="@{/my/profile/save}" th:object="${employee}" method="post">
-		<label>Vārds: <input type="text" th:field="*{name}" /></label><br>
-		<label>Uzvārds: <input type="text" th:field="*{surname}" /></label><br>
+	<form th:if="${editMode or employee.needsProfileUpdate}" th:action="@{/my/profile/save}" th:object="${employee}"
+		method="post">
+		<label>Vārds:
+			<input type="text" th:field="*{name}" />
+		</label>
+		<div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></div>
+
+		<label>Uzvārds:
+			<input type="text" th:field="*{surname}" />
+		</label>
+		<div th:if="${#fields.hasErrors('surname')}" th:errors="*{surname}" style="color:red"></div>
+
+		<label>Departaments:
+			<select th:field="*{department.idDepartment}">
+
+				<option th:each="d : ${departments}" th:value="${d.idDepartment}" th:text="${d.title}">
+				</option>
+			</select>
+		</label>
+
+		<div th:if="${#fields.hasErrors('department')}" th:errors="*{department}" style="color:red"></div>
+
+
 		<button type="submit">Saglabāt</button>
 	</form>
 
