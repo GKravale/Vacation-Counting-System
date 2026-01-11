@@ -83,7 +83,7 @@ public class DBMapperSecurity implements UserDetailsContextMapper {
 			if (firstName.length() >= 3 && lastName.length() >= 3) {
 				employee.setName(firstName);
 				employee.setSurname(lastName);
-				employee.setNeedsProfileUpdate(false);
+				employee.setNeedsProfileUpdate(true);
 			} else {
 				employee.setName("TestaVards");
 				employee.setSurname("TestaUzvards");
