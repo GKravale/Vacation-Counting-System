@@ -78,7 +78,7 @@ public class ICRUDProjectEmployeeServiceImpl implements ICRUDProjectEmployeeServ
 	    }
 
 	    if (pe.getEmployee() != null && pe.getEmployee().isDeleted()) {
-	        pe.setEmployee(new Employee("N/A", "N/A", null, false));
+	        pe.setEmployee(new Employee("N/A", "N/A", null, "N/A", false));
 	    }
 
 	    if (pe.getProject() != null && pe.getProject().isDeleted()) {

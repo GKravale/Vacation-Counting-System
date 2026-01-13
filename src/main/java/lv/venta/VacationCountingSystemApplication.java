@@ -38,10 +38,10 @@ public class VacationCountingSystemApplication {
 				departmentRepo.save(d1);
 				departmentRepo.save(d2);
 
-				Employee e1 = new Employee("Karina", "Šķirmante", d1, false);
-				Employee e2 = new Employee("Viktorija", "Stoļenkova", d2, false);
-				Employee e3 = new Employee("Guna", "Kravale", d2, false);
-				Employee e4 = new Employee("Anna", "Liepiņa", d1, false);
+				Employee e1 = new Employee("Karina", "Šķirmante", d1, "testa@epasts.lv", false);
+				Employee e2 = new Employee("Viktorija", "Stoļenkova", d2, "testa@epasts.lv", false);
+				Employee e3 = new Employee("Guna", "Kravale", d2, "testa@epasts.lv", false);
+				Employee e4 = new Employee("Anna", "Liepiņa", d1, "testa@epasts.lv", false);
 				employeeRepo.save(e1);
 				employeeRepo.save(e2);
 				employeeRepo.save(e3);

@@ -1,56 +1,66 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <body>
 
-<h2>Create Employee</h2>
-<p>Enter information about the employee:</p>
+	<h2>Create Employee</h2>
+	<p>Enter information about the employee:</p>
 
-<form th:action="@{/employee/CRUD/create}" th:object="${employee}" method="post">
-    <table border="1" cellpadding="5">
-        <tr>
-            <td>Name:</td>
-            <td>
-                <input type="text" th:field="*{name}" />
-                <div th:if="${#fields.hasErrors('name')}" style="color:red;">
-                    <span th:errors="*{name}"></span>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td>Surname:</td>
-            <td>
-                <input type="text" th:field="*{surname}" />
-                <div th:if="${#fields.hasErrors('surname')}" style="color:red;">
-                    <span th:errors="*{surname}"></span>
-                </div>
-            </td>
-        </tr>
-		<tr>
-		    <td>Department:</td>
-		    <td>
-		        <select name="departmentId">
-		            <option th:each="dept : ${departments}"
-		                    th:value="${dept.idDepartment}"
-		                    th:text="${dept.title}">
-		            </option>
-		        </select>
+	<form th:action="@{/employee/CRUD/create}" th:object="${employee}" method="post">
+		<table border="1" cellpadding="5">
+			<tr>
+				<td>Name:</td>
+				<td>
+					<input type="text" th:field="*{name}" />
+					<div th:if="${#fields.hasErrors('name')}" style="color:red;">
+						<span th:errors="*{name}"></span>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>Surname:</td>
+				<td>
+					<input type="text" th:field="*{surname}" />
+					<div th:if="${#fields.hasErrors('surname')}" style="color:red;">
+						<span th:errors="*{surname}"></span>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>Department:</td>
+				<td>
+					<select name="departmentId">
+						<option th:each="dept : ${departments}" th:value="${dept.idDepartment}" th:text="${dept.title}">
+						</option>
+					</select>
 
-		        <div th:if="${departmentError != null}" style="color:red;">
-		            <span th:text="${departmentError}"></span>
-		        </div>
-		    </td>
-		</tr>
+					<div th:if="${departmentError != null}" style="color:red;">
+						<span th:text="${departmentError}"></span>
+					</div>
+				</td>
+			</tr>
 
-        <tr>
-            <td colspan="2">
-                <button type="submit">Create</button>
-            </td>
-        </tr>
-    </table>
-</form>
+			<tr>
+				<td>Email:</td>
+				<td>
+					<input type="text" th:field="*{epasts}" />
+					<div th:if="${#fields.hasErrors('epasts')}" style="color:red;">
+						<span th:errors="*{epasts}"></span>
+					</div>
+				</td>
+			</tr>
 
-<br>
-<a th:href="@{/employee/CRUD/all}">Back to All Employees</a>
+			<tr>
+				<td colspan="2">
+					<button type="submit">Create</button>
+				</td>
+			</tr>
+		</table>
+	</form>
+
+	<br>
+	<a th:href="@{/employee/CRUD/all}">Back to All Employees</a>
 
 </body>
+
 </html>

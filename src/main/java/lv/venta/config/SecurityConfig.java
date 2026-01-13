@@ -129,6 +129,8 @@ public class SecurityConfig {
 				.requestMatchers("/employee/filter/**").hasAnyAuthority("USER_FILTER", "ADMIN")
 				
 				.requestMatchers("/application/pending/**").hasAnyAuthority("USER_ACCEPT", "ADMIN")
+				
+				.requestMatchers("/email").hasAnyAuthority("USER_ACCEPT", "ADMIN")
 				);
 
 		http.formLogin(auth -> auth.permitAll());

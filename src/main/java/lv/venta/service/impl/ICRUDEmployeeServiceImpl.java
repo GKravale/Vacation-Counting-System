@@ -21,12 +21,12 @@ public class ICRUDEmployeeServiceImpl implements ICRUDEmployeeService {
 	IDepartmentRepo departmentRepo;
 
 	@Override
-	public void create(String name, String surname, Department department) throws Exception {
-		if (name == null || name.isBlank() || surname == null || surname.isBlank() || department == null) {
+	public void create(String name, String surname, Department department, String epasts) throws Exception {
+		if (name == null || name.isBlank() || surname == null || surname.isBlank() || department == null || epasts == null) {
 			throw new Exception("Employee data is not valid");
 		}
 
-		Employee newEmployee = new Employee(name, surname, department, false);
+		Employee newEmployee = new Employee(name, surname, department, epasts, false);
 		employeeRepo.save(newEmployee);
 
 	}

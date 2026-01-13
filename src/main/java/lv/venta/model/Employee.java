@@ -88,11 +88,17 @@ public class Employee {
     @OneToOne(mappedBy = "employee")
     @ToString.Exclude
     private MyUser user;
+    
+    @NotNull
+	@Pattern(regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")
+	@Column(name = "Epasts")
+	private String epasts;
 
-	public Employee(String name, String surname, Department department, boolean deleted) {
+	public Employee(String name, String surname, Department department, String epasts, boolean deleted) {
 		setName(name);
 		setSurname(surname);
 		setDepartment(department);
+		setEpasts(epasts);
 		setDeleted(deleted);
 	}
 	
