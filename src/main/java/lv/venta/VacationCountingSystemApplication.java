@@ -54,24 +54,40 @@ public class VacationCountingSystemApplication {
 
 				Project p1 = new Project("IVARS", "LZP-2022/1-0083", LocalDate.now(), LocalDate.now(), e1, false);
 				Project p2 = new Project("PIEMERS", "PIEM-2022/1-0083", LocalDate.now(), LocalDate.now(), e2, false);
+				Project p3 = new Project("PROJETS", "PIEM-2022/1-1111", LocalDate.now(), LocalDate.now(), e3, false);
 				projectRepo.save(p1);
 				projectRepo.save(p2);
+				projectRepo.save(p3);
 
 				ScienceBase sB1 = new ScienceBase("Lektors", sU1, e1, false);
 				ScienceBase sB2 = new ScienceBase("Pētniece", sU1, e2, false);
+				ScienceBase sB3 = new ScienceBase("Pētniece", sU2, e3, false);
+				ScienceBase sB4 = new ScienceBase("Lektors", sU2, e3, false);
 				scienceBaseRepo.save(sB1);
 				scienceBaseRepo.save(sB2);
+				scienceBaseRepo.save(sB3);
+				scienceBaseRepo.save(sB4);
 
 				ScienceBaseElection sBE1 = new ScienceBaseElection(sB1, e1, LocalDate.now(), LocalDate.now(), false);
 				ScienceBaseElection sBE2 = new ScienceBaseElection(sB2, e2, LocalDate.now(), LocalDate.now(), false);
+				ScienceBaseElection sBE3 = new ScienceBaseElection(sB3, e3, LocalDate.now(), LocalDate.now(), false);
+				ScienceBaseElection sBE4 = new ScienceBaseElection(sB4, e4, LocalDate.now(), LocalDate.now(), false);
 				scienceBaseElectionRepo.save(sBE1);
 				scienceBaseElectionRepo.save(sBE2);
+				scienceBaseElectionRepo.save(sBE3);
+				scienceBaseElectionRepo.save(sBE4);
 
 				ProjectEmployee pE1 = new ProjectEmployee(e1, p1, "Pētniece", LocalDate.now(), LocalDate.now(), false);
 				ProjectEmployee pE2 = new ProjectEmployee(e2, p2, "Analītiķis", LocalDate.now(), LocalDate.now(),
 						false);
+				ProjectEmployee pE3 = new ProjectEmployee(e3, p3, "Zinātnieks", LocalDate.now(), LocalDate.now(),
+						false);
+				ProjectEmployee pE4 = new ProjectEmployee(e4, p1, "Zinātnieks", LocalDate.now(), LocalDate.now(),
+						false);
 				projectEmployeeRepo.save(pE1);
 				projectEmployeeRepo.save(pE2);
+				projectEmployeeRepo.save(pE3);
+				projectEmployeeRepo.save(pE4);
 
 //              LeaveApplication lApp1 = new LeaveApplication(LocalDate.now(), LocalDate.now(), LocalDate.now(), false, e1, Status.SUBMITTED);
 //              leaveApplicationRepo.save(lApp1);
@@ -79,29 +95,29 @@ public class VacationCountingSystemApplication {
 //              LeaveApplicationApproval lAppA1 = new LeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, pE1);
 //              leaveApplicationApprovalRepo.save(lAppA1);
 
-                ProjectLeaveCalculation pLC1 = new ProjectLeaveCalculation(20.0f,20.0f, pE1, false);
-                ProjectLeaveCalculation pLC2 = new ProjectLeaveCalculation(20.0f,20.0f, pE2, false);
-                projectLeaveCalculationRepo.save(pLC1);
-                projectLeaveCalculationRepo.save(pLC2);
+				ProjectLeaveCalculation pLC1 = new ProjectLeaveCalculation(20.0f, 20.0f, pE1, false);
+				ProjectLeaveCalculation pLC2 = new ProjectLeaveCalculation(20.0f, 20.0f, pE2, false);
+				projectLeaveCalculationRepo.save(pLC1);
+				projectLeaveCalculationRepo.save(pLC2);
 
-                ProjectLeaveOrder pLO1 = new ProjectLeaveOrder("AB-123", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), pE1, false);
-                ProjectLeaveOrder pLO2 = new ProjectLeaveOrder("AB-999", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), pE2, false);
-                projectLeaveOrderRepo.save(pLO1);
-                projectLeaveOrderRepo.save(pLO2);
+				ProjectLeaveOrder pLO1 = new ProjectLeaveOrder("AB-123", LocalDate.now(), 2.0f, LocalDate.now(),
+						LocalDate.now(), pE1, false);
+				ProjectLeaveOrder pLO2 = new ProjectLeaveOrder("AB-999", LocalDate.now(), 2.0f, LocalDate.now(),
+						LocalDate.now(), pE2, false);
+				projectLeaveOrderRepo.save(pLO1);
+				projectLeaveOrderRepo.save(pLO2);
 
-                SBLeaveCalculation sBLC1 = new SBLeaveCalculation(20.0f, 20.0f, sBE1, false);
-                SBLeaveCalculation sBLC2 = new SBLeaveCalculation(20.0f, 20.0f, sBE2, false);
-                sBLeaveCalculationRepo.save(sBLC1);
-                sBLeaveCalculationRepo.save(sBLC2);
+				SBLeaveCalculation sBLC1 = new SBLeaveCalculation(20.0f, 20.0f, sBE1, false);
+				SBLeaveCalculation sBLC2 = new SBLeaveCalculation(20.0f, 20.0f, sBE2, false);
+				sBLeaveCalculationRepo.save(sBLC1);
+				sBLeaveCalculationRepo.save(sBLC2);
 
-                SBLeaveOrder sBLO1 = new SBLeaveOrder("AC-123", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), sBE1,false);
-                SBLeaveOrder sBLO2 = new SBLeaveOrder("AC-323", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), sBE2, false);
-                sBLeaveOrderRepo.save(sBLO1);
-                sBLeaveOrderRepo.save(sBLO2);
+				SBLeaveOrder sBLO1 = new SBLeaveOrder("AC-123", LocalDate.now(), 2.0f, LocalDate.now(), LocalDate.now(),
+						sBE1, false);
+				SBLeaveOrder sBLO2 = new SBLeaveOrder("AC-323", LocalDate.now(), 2.0f, LocalDate.now(), LocalDate.now(),
+						sBE2, false);
+				sBLeaveOrderRepo.save(sBLO1);
+				sBLeaveOrderRepo.save(sBLO2);
 
 //              SBLeaveApplicationApproval sBLAppA1 = new SBLeaveApplicationApproval(LocalDate.now(), false, e1, lApp1, sBE1);
 //              sBLeaveApplicationApprovalRepo.save(sBLAppA1);

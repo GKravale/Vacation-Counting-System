@@ -40,7 +40,7 @@ public class SecurityConfig {
 		http.authorizeHttpRequests(auth -> auth
 				.requestMatchers("/").hasAnyAuthority("ADMIN", "USER", "USER_ACCEPT", "USER_FILTER")
 				
-				.requestMatchers("/my/**").hasAnyAuthority("USER", "ADMIN")
+				.requestMatchers("/my/**").hasAnyAuthority("USER", "ADMIN", "USER_ACCEPT", "USER_FILTER")
 				
 				.requestMatchers("/department/CRUD/all").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/all/**").hasAuthority("ADMIN")
@@ -84,7 +84,7 @@ public class SecurityConfig {
 				.requestMatchers("/structuralUnit/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/structuralUnit/CRUD/delete/**").hasAuthority("ADMIN")
 
-				.requestMatchers("/application/approval/show/all").hasAuthority("ADMIN")
+				.requestMatchers("/application/approval/show/all").hasAnyAuthority("ADMIN", "USER_ACCEPT")
 				.requestMatchers("/application/approval/show/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/application/approval/remove/**").hasAuthority("ADMIN")
 				.requestMatchers("/application/approval/create").hasAuthority("ADMIN")
@@ -134,6 +134,8 @@ public class SecurityConfig {
 		http.formLogin(auth -> auth.permitAll());
 
 		http.csrf(auth -> auth.disable());
+
+		http.formLogin(auth -> auth.defaultSuccessUrl("/my/profile", true));
 
 		return http.build();
 
