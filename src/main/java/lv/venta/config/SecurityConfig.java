@@ -131,6 +131,9 @@ public class SecurityConfig {
 				.requestMatchers("/application/pending/**").hasAnyAuthority("USER_ACCEPT", "ADMIN")
 				
 				.requestMatchers("/email").hasAnyAuthority("USER_ACCEPT", "ADMIN")
+				.requestMatchers("/email/send").hasAnyAuthority("USER_ACCEPT", "ADMIN")
+				
+				.requestMatchers("/create/docx").hasAnyAuthority("USER_ACCEPT", "ADMIN")
 				);
 
 		http.formLogin(auth -> auth.permitAll());
