@@ -38,7 +38,7 @@ public class DBMapperSecurity implements UserDetailsContextMapper {
 			Collection<? extends GrantedAuthority> authorities) {
 
 		MyUser user = userRepo.findByUsername(username);
-
+		System.out.println(user);
 		if (user == null) {
 			user = new MyUser();
 			user.setUsername(username);
@@ -60,6 +60,7 @@ public class DBMapperSecurity implements UserDetailsContextMapper {
 			user.setEmployee(employee);
 			user = userRepo.save(user);
 		} else {
+			System.out.println(user.getEmployee());
 			if (user.getEmployee() == null) {
 				Employee employee = createEmployeeFromUsername(username);
 				employee = employeeRepo.save(employee);
