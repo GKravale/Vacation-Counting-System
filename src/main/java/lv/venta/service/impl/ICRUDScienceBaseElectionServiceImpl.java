@@ -77,7 +77,7 @@ public class ICRUDScienceBaseElectionServiceImpl implements ICRUDScienceBaseElec
 
 	    Employee emp = sbe.getEmployee();
 	    if (emp != null && emp.isDeleted()) {
-	        Employee fakeEmp = new Employee("N/A", "N/A", null, false);
+	        Employee fakeEmp = new Employee("N/A", "N/A", null, "N/A", false);
 	        sbe.setEmployee(fakeEmp);
 	    }
 

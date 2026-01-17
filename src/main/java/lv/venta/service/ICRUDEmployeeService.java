@@ -7,7 +7,7 @@ import lv.venta.model.Employee;
 
 public interface ICRUDEmployeeService {
 
-	public abstract void create(String name, String surname, Department department) throws Exception;
+	public abstract void create(String name, String surname, Department department, String epasts) throws Exception;
 	
 	public abstract ArrayList<Employee> retrieveAll() throws Exception;
 	

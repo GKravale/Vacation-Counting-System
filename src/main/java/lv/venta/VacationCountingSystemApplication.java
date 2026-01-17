@@ -47,17 +47,17 @@ public class VacationCountingSystemApplication {
                 departmentRepo.save(d2);
                 departmentRepo.save(d3);
                 departmentRepo.save(d4);
-
-                Employee e1 = new Employee("Karina", "Šķirmante", d1, false);
-                Employee e2 = new Employee("Viktorija", "Stoļenkova", d2, false);
-                Employee e3 = new Employee("Guna", "Kravale", d2, false);
-                Employee e4 = new Employee("Anna", "Liepiņa", d1, false);
-                Employee e5 = new Employee("Ieva", "Kozlova", d2, false);
-                Employee e6 = new Employee("Vairis", "Caune", d4, false);
-                Employee e7 = new Employee("Mārcis", "Donerblics", d1, false);
-                Employee e8 = new Employee("Baiba", "Ziemele", d3, false);
-                Employee e9 = new Employee("Jānis", "Kalniņš", d4, false);
-                Employee e10 = new Employee("Kaspars", "Ozols", d3, false);
+                
+                Employee e1 = new Employee("Karina", "Šķirmante", d1, "testa@epasts.lv", false);
+                Employee e2 = new Employee("Viktorija", "Stoļenkova", d2, "testa@epasts.lv", false);
+                Employee e3 = new Employee("Guna", "Kravale", d2, "testa@epasts.lv", false);
+                Employee e4 = new Employee("Anna", "Liepiņa", d1, "testa@epasts.lv", false);
+                Employee e5 = new Employee("Ieva", "Kozlova", d2, "testa@epasts.lv", false);
+                Employee e6 = new Employee("Vairis", "Caune", d4, "testa@epasts.lv", false);
+                Employee e7 = new Employee("Mārcis", "Donerblics", d1, "testa@epasts.lv", false);
+                Employee e8 = new Employee("Baiba", "Ziemele", d3, "testa@epasts.lv", false);
+                Employee e9 = new Employee("Jānis", "Kalniņš", d4, "testa@epasts.lv", false);
+                Employee e10 = new Employee("Kaspars", "Ozols", d3, "testa@epasts.lv", false);
                 employeeRepo.save(e1);
                 employeeRepo.save(e2);
                 employeeRepo.save(e3);
@@ -69,7 +69,7 @@ public class VacationCountingSystemApplication {
                 employeeRepo.save(e9);
                 employeeRepo.save(e10);
 
-                Employee e11 = new Employee("Andris", "Bērziņš", null, false);
+                Employee e11 = new Employee("Andris", "Bērziņš", null, "testa@epasts.lv", false);
                 e11.setPamataAmats("Vieslektors");
 
                 StructuralUnit sU1 = new StructuralUnit("ITF", false);
@@ -85,13 +85,19 @@ public class VacationCountingSystemApplication {
 
                 Project p1 = new Project("IVARS", "LZP-2022/1-0083", LocalDate.now(), LocalDate.now(), e5, false);
                 Project p2 = new Project("RADIOBLOCKS", "HORIZON-3411", LocalDate.now(), LocalDate.now(), e5, false);
+                Project p3 = new Project("PROJEKTS", "PIEM-2022/1-1111", LocalDate.now(), LocalDate.now(), e3, false);
                 projectRepo.save(p1);
                 projectRepo.save(p2);
+                projectRepo.save(p3);
 
                 ScienceBase sB1 = new ScienceBase("Lektors", sU1, e6, false);
                 ScienceBase sB2 = new ScienceBase("Pētnieks", sU2, e7, false);
+                ScienceBase sB3 = new ScienceBase("Pētniece", sU2, e3, false);
+				ScienceBase sB4 = new ScienceBase("Lektors", sU2, e3, false);
                 scienceBaseRepo.save(sB1);
                 scienceBaseRepo.save(sB2);
+                scienceBaseRepo.save(sB3);
+				scienceBaseRepo.save(sB4);
 
                 ScienceBaseElection sBE1 = new ScienceBaseElection(sB1, e1, LocalDate.now(), LocalDate.now(), false);
                 ScienceBaseElection sBE2 = new ScienceBaseElection(sB2, e2, LocalDate.now(), LocalDate.now(), false);
@@ -107,6 +113,8 @@ public class VacationCountingSystemApplication {
                 scienceBaseElectionRepo.save(sBE5);
                 scienceBaseElectionRepo.save(sBE6);
                 scienceBaseElectionRepo.save(sBE7);
+			
+				
 
                 ProjectEmployee pE1 = new ProjectEmployee(e1, p1, "Pētniece", LocalDate.now(), LocalDate.now(), false);
                 ProjectEmployee pE2 = new ProjectEmployee(e2, p2, "Analītiķis", LocalDate.now(), LocalDate.now(),
@@ -150,12 +158,12 @@ public class VacationCountingSystemApplication {
                 projectLeaveCalculationRepo.save(pLC7);
                 projectLeaveCalculationRepo.save(pLC8);
 
-                ProjectLeaveOrder pLO1 = new ProjectLeaveOrder("AB-123", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), pE1, false);
-                ProjectLeaveOrder pLO2 = new ProjectLeaveOrder("AB-999", LocalDate.now(), 2.0f, LocalDate.now(),
-                        LocalDate.now(), pE2, false);
-                projectLeaveOrderRepo.save(pLO1);
-                projectLeaveOrderRepo.save(pLO2);
+				ProjectLeaveOrder pLO1 = new ProjectLeaveOrder("AB-123", LocalDate.now(), 2.0f, LocalDate.now(),
+						LocalDate.now(), pE1, false);
+				ProjectLeaveOrder pLO2 = new ProjectLeaveOrder("AB-999", LocalDate.now(), 2.0f, LocalDate.now(),
+						LocalDate.now(), pE2, false);
+				projectLeaveOrderRepo.save(pLO1);
+				projectLeaveOrderRepo.save(pLO2);
 
                 SBLeaveCalculation sBLC1 = new SBLeaveCalculation(20.0f, 20.0f, sBE1, false);
                 SBLeaveCalculation sBLC2 = new SBLeaveCalculation(20.0f, 20.0f, sBE2, false);

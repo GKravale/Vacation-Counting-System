@@ -70,7 +70,7 @@ public class ICRUDProjectServiceImpl implements ICRUDProjectService {
 
 	    Employee leaveApprover = project.getLeaveApprover();
 	    if (leaveApprover != null && leaveApprover.isDeleted()) {
-	        Employee fakeEmp = new Employee("N/A", "N/A", null, false);
+	        Employee fakeEmp = new Employee("N/A", "N/A", null, "N/A", false);
 	        project.setLeaveApprover(fakeEmp);
 	    }
 

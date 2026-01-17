@@ -44,7 +44,7 @@ public class EmployeeCRUDController {
 
         try {
             Department dept = departmentService.retrieveById(departmentId);
-            employeeService.create(employee.getName(), employee.getSurname(), dept);
+            employeeService.create(employee.getName(), employee.getSurname(), dept, employee.getEpasts());
             return "redirect:/employee/CRUD/all";
 
         } catch (Exception e) {

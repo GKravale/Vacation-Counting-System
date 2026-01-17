@@ -38,10 +38,11 @@ public class SecurityConfig {
     public SecurityFilterChain configureUrlsSecurity(HttpSecurity http) throws Exception {
 
 		http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/").hasAnyAuthority("ADMIN", "USER")
-                .requestMatchers("/my/**").hasAnyAuthority("USER", "ADMIN")
-
-                .requestMatchers("/department/CRUD/all").hasAuthority("ADMIN")
+				.requestMatchers("/").hasAnyAuthority("ADMIN", "USER", "USER_ACCEPT", "USER_FILTER")
+				
+				.requestMatchers("/my/**").hasAnyAuthority("USER", "ADMIN", "USER_ACCEPT", "USER_FILTER")
+				
+				.requestMatchers("/department/CRUD/all").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/update/**").hasAuthority("ADMIN")
@@ -83,7 +84,7 @@ public class SecurityConfig {
 				.requestMatchers("/structuralUnit/CRUD/update/**").hasAuthority("ADMIN")
 				.requestMatchers("/structuralUnit/CRUD/delete/**").hasAuthority("ADMIN")
 
-				.requestMatchers("/application/approval/show/all").hasAuthority("ADMIN")
+				.requestMatchers("/application/approval/show/all").hasAnyAuthority("ADMIN", "USER_ACCEPT")
 				.requestMatchers("/application/approval/show/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/application/approval/remove/**").hasAuthority("ADMIN")
 				.requestMatchers("/application/approval/create").hasAuthority("ADMIN")
@@ -136,13 +137,20 @@ public class SecurityConfig {
                 .requestMatchers("/admin/calendarday/remove/**").hasAuthority("ADMIN")
                 .requestMatchers("/admin/calendarday/create").hasAuthority("ADMIN")
                 .requestMatchers("/admin/calendarday/update/**").hasAuthority("ADMIN")
+				
+				.requestMatchers("/email").hasAnyAuthority("USER_ACCEPT", "ADMIN")
+				.requestMatchers("/email/send").hasAnyAuthority("USER_ACCEPT", "ADMIN")
+				
+				.requestMatchers("/create/docx").hasAnyAuthority("USER_ACCEPT", "ADMIN")
 				);
 
         http.formLogin(auth -> auth.permitAll());
 
         http.csrf(auth -> auth.disable());
 
-        return http.build();
+		http.formLogin(auth -> auth.defaultSuccessUrl("/my/profile", true));
+
+		return http.build();
 
     }
 

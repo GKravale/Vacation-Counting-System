@@ -44,7 +44,7 @@ public class ICRUDScienceBaseServiceImpl implements ICRUDScienceBaseService {
                 sb.setStructuralUnit(new StructuralUnit("N/A", true));
             }
             if (sb.getApprover() != null && sb.getApprover().isDeleted()) {
-                sb.setApprover(new Employee("N/A", "N/A", null, false));
+                sb.setApprover(new Employee("N/A", "N/A", null, "N/A", false));
             }
         }
 		
@@ -68,7 +68,7 @@ public class ICRUDScienceBaseServiceImpl implements ICRUDScienceBaseService {
 	    }
 
 	    if (sb.getApprover() != null && sb.getApprover().isDeleted()) {
-	        sb.setApprover(new Employee("N/A", "N/A", null, false));
+	        sb.setApprover(new Employee("N/A", "N/A", null, "N/A", false));
 	    }
 
 	    return sb;

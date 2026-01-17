@@ -132,5 +132,15 @@
     </ul>
 </div>
 
+<div sec:authorize="hasAuthority('USER_FILTER')">
+    <h3>Filtration</h3>
+    <ul>
+        <li><a th:href="@{/employee/filter/surname}">Filter by surname</a></li>
+		<li><a th:href="@{/employee/filter/sciencebase}">Filter by science base</a></li>
+		<li><a th:href="@{/employee/filter/project}">Filter by project</a></li>
+		<li><a th:href="@{/employee/filter/department}">Filter by department</a></li>
+    </ul>
+</div>
+
 </body>
 </html>

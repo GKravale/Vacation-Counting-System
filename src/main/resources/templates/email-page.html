@@ -1,0 +1,12 @@
+<form action="/email/send" method="get">
+    <label>Izvēlies failu:</label>
+
+    <select name="filename">
+        <option th:each="f : ${files}"
+                th:value="${f}"
+                th:text="${f}">
+        </option>
+    </select>
+
+    <button type="submit">Sūtīt e-pastu</button>
+</form>
