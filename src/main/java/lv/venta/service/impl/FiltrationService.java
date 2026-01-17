@@ -55,12 +55,7 @@ public class FiltrationService implements IFiltrationService {
 
     @Override
     public Collection<Project> retrieveAllProjectsByEmployeeId(int idEmployee) throws Exception {
-        List<Project> projects = projectRepo.findByProjectEmployees_Employee_IdEmployee(idEmployee);
-
-        if (projects.isEmpty()) {
-            throw new Exception("Darbinieks ar ID (" + idEmployee + ") nav piesaistīts nevienam projektam.");
-        }
-        return projects;
+        return projectRepo.findByProjectEmployees_Employee_IdEmployee(idEmployee);
     }
 
     @Override
