@@ -1,7 +1,9 @@
 package lv.venta.repo;
 
+import lv.venta.model.Employee;
 import lv.venta.model.LeaveApplication;
 import lv.venta.model.LeaveApplicationApproval;
+import lv.venta.model.ProjectEmployee;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
@@ -19,4 +21,6 @@ public interface ILeaveApplicationApprovalRepo extends JpaRepository<LeaveApplic
     List<LeaveApplicationApproval> findByApprover_IdEmployeeAndApprovalDateIsNull(int approverId);
 
     boolean existsByLeaveApplicationAndApprovalDateIsNull(LeaveApplication leaveApplication);
+
+    boolean existsByLeaveApplicationAndApprover(LeaveApplication application, Employee approver);
 }
