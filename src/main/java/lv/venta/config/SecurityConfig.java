@@ -16,33 +16,32 @@ import lv.venta.service.impl.MyUserDetailsManagerServiceImpl;
 @EnableMethodSecurity
 @EnableWebSecurity
 public class SecurityConfig {
-	@Bean
-	public MyUserDetailsManagerServiceImpl loadMyUserDetailsManager() {
-		return new MyUserDetailsManagerServiceImpl();
-	}
+    @Bean
+    public MyUserDetailsManagerServiceImpl loadMyUserDetailsManager() {
+        return new MyUserDetailsManagerServiceImpl();
+    }
 
-	@Bean
-	public DaoAuthenticationProvider loadDaoAuthProvider() {
-		PasswordEncoder passEncoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
-		MyUserDetailsManagerServiceImpl service = loadMyUserDetailsManager();
+    @Bean
+    public DaoAuthenticationProvider loadDaoAuthProvider() {
+        PasswordEncoder passEncoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+        MyUserDetailsManagerServiceImpl service = loadMyUserDetailsManager();
 
-		DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-		provider.setPasswordEncoder(passEncoder);
-		provider.setUserDetailsService(service);
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+        provider.setPasswordEncoder(passEncoder);
+        provider.setUserDetailsService(service);
 
-		return provider;
+        return provider;
 
-	}
+    }
 
-	@Bean
-	public SecurityFilterChain configureUrlsSecurity(HttpSecurity http) throws Exception {
+    @Bean
+    public SecurityFilterChain configureUrlsSecurity(HttpSecurity http) throws Exception {
 
 		http.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/").hasAnyAuthority("ADMIN", "USER", "USER_ACCEPT", "USER_FILTER")
-				
-				.requestMatchers("/my/**").hasAnyAuthority("USER", "ADMIN")
-				
-				.requestMatchers("/department/CRUD/all").hasAuthority("ADMIN")
+                .requestMatchers("/").hasAnyAuthority("ADMIN", "USER")
+                .requestMatchers("/my/**").hasAnyAuthority("USER", "ADMIN")
+
+                .requestMatchers("/department/CRUD/all").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/create").hasAuthority("ADMIN")
 				.requestMatchers("/department/CRUD/update/**").hasAuthority("ADMIN")
@@ -93,10 +92,12 @@ public class SecurityConfig {
 				.requestMatchers("/application/show/all").hasAuthority("ADMIN")
 				.requestMatchers("/application/show/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/application/remove/**").hasAuthority("ADMIN")
-				.requestMatchers("/application/create").hasAnyAuthority("ADMIN", "USER")
+				.requestMatchers("/application/create").hasAuthority("ADMIN")
 				.requestMatchers("/application/update/**").hasAuthority("ADMIN")
+                .requestMatchers("/application/info/create").hasAnyAuthority("USER", "ADMIN")
+                .requestMatchers("/application/info/create/confirm").hasAnyAuthority("USER", "ADMIN")
 
-				.requestMatchers("/project/calculation/show/all").hasAuthority("ADMIN")
+                .requestMatchers("/project/calculation/show/all").hasAuthority("ADMIN")
 				.requestMatchers("/project/calculation/show/all/**").hasAuthority("ADMIN")
 				.requestMatchers("/project/calculation/remove/**").hasAuthority("ADMIN")
 				.requestMatchers("/project/calculation/create").hasAuthority("ADMIN")
@@ -127,16 +128,22 @@ public class SecurityConfig {
 				.requestMatchers("/sciencebase/order/update/**").hasAuthority("ADMIN")
 
 				.requestMatchers("/employee/filter/**").hasAnyAuthority("USER_FILTER", "ADMIN")
-				
+
 				.requestMatchers("/application/pending/**").hasAnyAuthority("USER_ACCEPT", "ADMIN")
+
+                .requestMatchers("/admin/calendarday/show/all").hasAuthority("ADMIN")
+                .requestMatchers("/admin/calendarday/show/all/**").hasAuthority("ADMIN")
+                .requestMatchers("/admin/calendarday/remove/**").hasAuthority("ADMIN")
+                .requestMatchers("/admin/calendarday/create").hasAuthority("ADMIN")
+                .requestMatchers("/admin/calendarday/update/**").hasAuthority("ADMIN")
 				);
 
-		http.formLogin(auth -> auth.permitAll());
+        http.formLogin(auth -> auth.permitAll());
 
-		http.csrf(auth -> auth.disable());
+        http.csrf(auth -> auth.disable());
 
-		return http.build();
+        return http.build();
 
-	}
+    }
 
 }

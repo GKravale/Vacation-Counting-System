@@ -89,7 +89,12 @@ public class Employee {
     @ToString.Exclude
     private MyUser user;
 
-	public Employee(String name, String surname, Department department, boolean deleted) {
+    @Column(name = "pamata_amats")
+    @Pattern(regexp = "^[A-Za-zĀČĒĢĪĶĻŅŠŪŽāčēģīķļņšūž /\\-]+$")
+    @Size(min = 3, max = 50)
+    private String pamataAmats;
+
+    public Employee(String name, String surname, Department department, boolean deleted) {
 		setName(name);
 		setSurname(surname);
 		setDepartment(department);

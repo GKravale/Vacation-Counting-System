@@ -18,6 +18,8 @@ import lv.venta.repo.ILeaveApplicationRepo;
 import lv.venta.service.ICRUDEmployeeService;
 import lv.venta.service.IEmployeeFilterService;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/employee/filter")
 public class EmployeeFilterController {
@@ -108,4 +110,21 @@ public class EmployeeFilterController {
 
 	}
 
+
+    @GetMapping("/elected")
+    public String filterEmployees(@RequestParam(defaultValue = "elected") String mode, Model model) {
+
+        List<Employee> employees;
+
+        if (mode.equals("non-elected")) {
+            employees = filterService.getNonElectedEmployeesToday();
+        } else {
+            employees = filterService.getElectedEmployeesToday();
+        }
+
+        model.addAttribute("employees", employees);
+        model.addAttribute("mode", mode);
+
+        return "employee-filter-election-page";
+    }
 }

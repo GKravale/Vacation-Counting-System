@@ -3,10 +3,7 @@ package lv.venta.controller;
 import jakarta.validation.Valid;
 import lv.venta.dto.PendingLeaveApprovalDTO;
 import lv.venta.model.*;
-import lv.venta.repo.ILeaveApplicationApprovalRepo;
-import lv.venta.repo.ILeaveApplicationRepo;
-import lv.venta.repo.IMyUserRepo;
-import lv.venta.repo.ISBLeaveApplicationApprovalRepo;
+import lv.venta.repo.*;
 import lv.venta.service.IFiltrationService;
 import lv.venta.service.ILeaveApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +35,9 @@ public class LeaveApplicationController {
 
     @Autowired
     private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
+
+    @Autowired
+    private IEmployeeRepo employeeRepo;
 
     private final String error = "error-page";
 
@@ -175,8 +175,9 @@ public class LeaveApplicationController {
         int idEmployee = getLoggedInEmployeeId(authentication);
 
         LeaveApplication app = new LeaveApplication();
-        Employee emp = new Employee();
-        emp.setIdEmployee(idEmployee);
+
+        Employee emp = employeeRepo.findById(idEmployee).orElseThrow(() -> new Exception("Darbinieks nav atrasts"));
+
         app.setEmployee(emp);
         app.setStatus(Status.SUBMITTED);
 
@@ -193,6 +194,7 @@ public class LeaveApplicationController {
 
     @PostMapping("/info/create")
     public String postCreateLeaveApplicationInfo(@Valid @ModelAttribute("createLeaveApplication") LeaveApplication leaveApplication, BindingResult result, Model model, Authentication authentication) {
+
         try {
             int employeeId = getLoggedInEmployeeId(authentication);
 
@@ -200,39 +202,63 @@ public class LeaveApplicationController {
             leaveApplication.setStatus(Status.SUBMITTED);
 
             if (result.hasErrors()) {
-                model.addAttribute("employeeName", filtrationService.retrieveEmployeeNameAndSurnameById(employeeId));
+                model.addAttribute("employeeName",
+                        filtrationService.retrieveEmployeeNameAndSurnameById(employeeId));
                 model.addAttribute("employeeId", employeeId);
-                model.addAttribute("projects", filtrationService.retrieveAllProjectsByEmployeeId(employeeId));
-                model.addAttribute("scienceBases", filtrationService.retrieveAllScienceBasesByEmployeeId(employeeId));
+                model.addAttribute("projects",
+                        filtrationService.retrieveAllProjectsByEmployeeId(employeeId));
+                model.addAttribute("scienceBases",
+                        filtrationService.retrieveAllScienceBasesByEmployeeId(employeeId));
                 model.addAttribute("totalRemainingDays",
                         filtrationService.retrieveAllRemainingLeaveDaysByEmployee(employeeId));
                 return "create-leave-application-info-page";
             }
 
-            long requestedDays = leaveApplication.getLeaveStartDate().until(leaveApplication.getLeaveEndDate(),
-                    ChronoUnit.DAYS) + 1;
-
-            if (requestedDays <= 0) {
-                throw new Exception("Beigu datums nevar būt agrāks par sākuma datumu.");
-            }
-
-            float allowedDays = filtrationService.retrieveAllRemainingLeaveDaysByEmployee(employeeId);
-
-            if (requestedDays > allowedDays) {
-                throw new Exception("Pieprasīts (" + requestedDays + ") dienas, bet pieejamas tikai (" + allowedDays + ") dienas.");
-            }
+            Employee employee = employeeRepo.findById(employeeId).orElseThrow(() -> new Exception("Darbinieks nav " +
+                    "atrasts"));
 
             leaveApplicationService.create(leaveApplication.getLeaveStartDate(), leaveApplication.getLeaveEndDate(),
-                    leaveApplication.getApplicationDate(), false, leaveApplication.getEmployee(), Status.SUBMITTED);
+                    leaveApplication.getApplicationDate(), employee, null);
 
             return "redirect:/application/show/all";
 
         } catch (Exception e) {
+
+            if (e.getMessage().contains("Nepieciešama lietotāja izvēle")) {
+
+                model.addAttribute("leaveStartDate", leaveApplication.getLeaveStartDate());
+                model.addAttribute("leaveEndDate", leaveApplication.getLeaveEndDate());
+                model.addAttribute("employeeId", leaveApplication.getEmployee().getIdEmployee());
+                model.addAttribute("applicationDate", leaveApplication.getApplicationDate());
+                model.addAttribute("message", e.getMessage());
+
+                return "confirm-moved-working-day-page";
+            }
+
             model.addAttribute("error", e.getMessage());
             return "error-page";
         }
     }
 
+
+    @PostMapping("/info/create/confirm")
+    public String postConfirmMovedWorkingDay(@RequestParam LocalDate leaveStartDate,
+                                             @RequestParam LocalDate leaveEndDate,
+                                             @RequestParam LocalDate applicationDate, @RequestParam int employeeId,
+                                             @RequestParam Boolean workOnMovedWorkingDays, Model model) {
+        try {
+            Employee employee = employeeRepo.findById(employeeId).orElseThrow(() -> new Exception("Darbinieks nav " +
+                    "atrasts"));
+
+            leaveApplicationService.create(leaveStartDate, leaveEndDate, applicationDate, employee,
+                    workOnMovedWorkingDays);
+
+            return "redirect:/application/show/all";
+        } catch (Exception e) {
+            model.addAttribute("error", e.getMessage());
+            return "error-page";
+        }
+    }
 
     @GetMapping("/pending")
     public String showPendingApprovals(Model model, Authentication authentication) throws Exception {
@@ -274,8 +300,8 @@ public class LeaveApplicationController {
 
     @PostMapping("/pending/{id}")
     public String submitApproval(@PathVariable int id, @RequestParam boolean approved,
-                                 @RequestParam(required = false) String rejectionReason, Authentication authentication) throws Exception {
-
+                                 @RequestParam(required = false) String rejectionReason,
+                                 Authentication authentication) throws Exception {
 
         int idApprover = getLoggedInEmployeeId(authentication);
 

@@ -7,6 +7,7 @@ import lv.venta.service.IFiltrationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -54,12 +55,7 @@ public class FiltrationService implements IFiltrationService {
 
     @Override
     public Collection<Project> retrieveAllProjectsByEmployeeId(int idEmployee) throws Exception {
-        List<Project> projects = projectRepo.findByProjectEmployees_Employee_IdEmployee(idEmployee);
-
-        if (projects.isEmpty()) {
-            throw new Exception("Darbinieks ar ID (" + idEmployee + ") nav piesaistīts nevienam projektam.");
-        }
-        return projects;
+        return projectRepo.findByProjectEmployees_Employee_IdEmployee(idEmployee);
     }
 
     @Override
@@ -116,16 +112,42 @@ public class FiltrationService implements IFiltrationService {
 
         List<PendingLeaveApprovalDTO> result = new ArrayList<>();
 
-        for (LeaveApplication leaveApplication : leaveApplicationRepo.findByIsApprovedByAllFalse()) {
+        for (LeaveApplicationApproval approval :
+                leaveApplicationApprovalRepo.findByApprover_IdEmployeeAndApprovalDateIsNull(approverId)) {
 
-            Employee employee = leaveApplication.getEmployee();
+            LeaveApplication leaveApplication = approval.getLeaveApplication();
 
-            result.add(new PendingLeaveApprovalDTO(leaveApplication.getIdLeaveApplication(), employee.getName(),
-                    employee.getSurname(), leaveApplication.getLeaveStartDate(), leaveApplication.getLeaveEndDate()));
+            if (isNotInResult(result, leaveApplication.getIdLeaveApplication())) {
+                Employee employee = leaveApplication.getEmployee();
+                result.add(new PendingLeaveApprovalDTO(leaveApplication.getIdLeaveApplication(), employee.getName(),
+                        employee.getSurname(), leaveApplication.getLeaveStartDate(),
+                        leaveApplication.getLeaveEndDate()));
+            }
+        }
+
+        for (SBLeaveApplicationApproval approval :
+                sbLeaveApplicationApprovalRepo.findByApprover_IdEmployeeAndApprovalDateIsNull(approverId)) {
+
+            LeaveApplication leaveApplication = approval.getLeaveApplication();
+
+            if (isNotInResult(result, leaveApplication.getIdLeaveApplication())) {
+                Employee employee = leaveApplication.getEmployee();
+                result.add(new PendingLeaveApprovalDTO(leaveApplication.getIdLeaveApplication(), employee.getName(),
+                        employee.getSurname(), leaveApplication.getLeaveStartDate(),
+                        leaveApplication.getLeaveEndDate()));
+            }
         }
 
         return result;
     }
 
+    private boolean isNotInResult(List<PendingLeaveApprovalDTO> result, int leaveApplicationId) {
+        for (PendingLeaveApprovalDTO dto : result) {
+            if (dto.getLeaveApplicationId() == leaveApplicationId) {
+                return false;
+            }
+        }
+        return true;
+    }
 
 }

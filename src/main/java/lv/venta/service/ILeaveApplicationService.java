@@ -1,16 +1,16 @@
 package lv.venta.service;
 
+import jakarta.transaction.Transactional;
 import lv.venta.model.Employee;
 import lv.venta.model.LeaveApplication;
-import lv.venta.model.Status;
 
 import java.time.LocalDate;
 import java.util.List;
 
 public interface ILeaveApplicationService {
 
-    void create(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
-                Boolean isApprovedByAll, Employee employee, Status status) throws Exception;
+    void create(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate, Employee employee,
+                Boolean workOnMovedWorkingDays) throws Exception;
 
     LeaveApplication retrieveById(int idLeaveApplication) throws Exception;
 
@@ -22,4 +22,8 @@ public interface ILeaveApplicationService {
 
     void approveLeaveApplication(int leaveApplicationId, int approverId, boolean approved,
                                  String rejectionReason) throws Exception;
+
+    @Transactional
+    void createLeaveOrdersFromApprovedApplication(int leaveApplicationId) throws Exception;
+
 }

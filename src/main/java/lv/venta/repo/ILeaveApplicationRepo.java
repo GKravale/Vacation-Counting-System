@@ -18,4 +18,6 @@ public interface ILeaveApplicationRepo extends JpaRepository<LeaveApplication, I
 
     List<LeaveApplication> findByEmployee(Employee employee);
 
+    List<LeaveApplication> findByEmployee_IdEmployeeAndDeletedFalse(int employeeId);
+
 }

@@ -80,7 +80,7 @@
 		<li><a th:href="@{/application/show/all/1}">View One Leave Application</a></li>
         <li><a th:href="@{/application/update/1}">Update Leave Application</a></li>
         <li><a th:href="@{/application/remove/1}">Delete Leave Application</a></li>
-		
+
 		<h3>Leave Application Approval</h3>
         <li><a th:href="@{/application/approval/create}">Create Leave Application Approval</a></li>
         <li><a th:href="@{/application/approval/show/all}">View All Leave Application Approvals</a></li>
@@ -128,7 +128,7 @@
 <div sec:authorize="hasAuthority('USER_ACCEPT')">
     <h3>Approvals</h3>
     <ul>
-        <li><a th:href="@{/application/approval/show/all}">Pending Leave Applications</a></li>
+        <li><a th:href="@{/application/pending}">Pending Leave Applications</a></li>
     </ul>
 </div>
 
