@@ -17,6 +17,7 @@
 <h2>Main Menu</h2>
 
 <ul>
+    <li><a th:href="@{/application/info/create}">Create a new application</a></li>
     <li><a th:href="@{/department/CRUD/all}">Departments</a></li>
     <li><a th:href="@{/employee/CRUD/all}">Employees</a></li>
     <li><a th:href="@{/project/CRUD/all}">Projects</a></li>
@@ -135,7 +136,7 @@
 <div sec:authorize="hasAuthority('USER_ACCEPT')">
     <h3>Approvals</h3>
     <ul>
-        <li><a th:href="@{/application/approval/show/all}">Pending Leave Applications</a></li>
+        <li><a th:href="@{/application/pending}">Pending Leave Applications</a></li>
     </ul>
 </div>
 
