@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Grāmatveža kalendārs</h2>
+
+<div th:if="${message}" style="color:red; font-weight:bold;" th:text="${message}"></div>
+
+<a th:href="@{/admin/calendarday/create}">Pievienot jaunu dienu</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Datums</th>
+        <th>Tips</th>
+        <th>Apraksts</th>
+    </tr>
+
+    <tr th:each="day : ${calendarDays}">
+        <td th:text="${day.idCalendarDay}"></td>
+        <td th:text="${day.date}"></td>
+        <td th:text="${day.type}"></td>
+        <td th:text="${day.description}"></td>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

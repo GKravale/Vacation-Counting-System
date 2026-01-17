@@ -35,7 +35,6 @@ public class LeaveApplication {
     @Column(name = "application_date")
     private LocalDate applicationDate;
 
-    @NotNull
     @Column(name = "is_approved_by_all")
     private boolean isApprovedByAll;
 
@@ -43,7 +42,6 @@ public class LeaveApplication {
     @JoinColumn(name = "id_employee")
     private Employee employee;
 
-    @NotNull
     @Column(name = "status")
     private Status status;
 
@@ -55,6 +53,9 @@ public class LeaveApplication {
     
     @Column(name = "is_deleted")
 	private boolean deleted = false;
+
+    @Column(nullable = true)
+    private Boolean workOnMovedWorkingDays;
 
     public LeaveApplication(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
                             boolean isApprovedByAll, Employee employee, Status status, boolean deleted) {

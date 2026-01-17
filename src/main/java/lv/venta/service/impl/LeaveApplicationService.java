@@ -3,6 +3,7 @@ package lv.venta.service.impl;
 import jakarta.transaction.Transactional;
 import lv.venta.model.*;
 import lv.venta.repo.*;
+import lv.venta.service.IAccountantCalendarDayService;
 import lv.venta.service.ILeaveApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -44,81 +45,59 @@ public class LeaveApplicationService implements ILeaveApplicationService {
     @Autowired
     private ISBLeaveOrderRepo sbLeaveOrderRepo;
 
+    @Autowired
+    private IAccountantCalendarDayService calendarDayService;
+
     @Override
     @Transactional
-    public void create(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
-                       Boolean isApprovedByAll, Employee employee, Status status) throws Exception {
+    public void create(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate, Employee employee
+            , Boolean workOnMovedWorkingDays) throws Exception {
 
-        if (leaveStartDate == null || leaveEndDate == null || applicationDate == null || isApprovedByAll == null) {
+        if (leaveStartDate == null || leaveEndDate == null || applicationDate == null) {
             throw new Exception("Ievades parametri nevar būt tukši.");
+        }
+
+        if (leaveStartDate.isAfter(leaveEndDate)) {
+            throw new Exception("Beigu datums nevar būt agrāks par sākuma datumu.");
         }
 
         if (hasOverlappingLeave(employee.getIdEmployee(), leaveStartDate, leaveEndDate)) {
             throw new Exception("Jaunais iesniegums pārklājas ar citu esošu iesniegumu.");
         }
 
-        validateYearlyLeaveLimit(employee, leaveStartDate, leaveEndDate);
+        float requestedLeaveDays = calculateFinalLeaveDays(leaveStartDate, leaveEndDate, workOnMovedWorkingDays);
 
-        if (!leaveApplicationRepo.existsByLeaveStartDateAndLeaveEndDateAndEmployee(leaveStartDate, leaveEndDate,
-                employee)) {
-
-            LeaveApplication newLeaveApplication = new LeaveApplication(leaveStartDate, leaveEndDate, applicationDate
-                    , false, employee, Status.SUBMITTED, false);
-
-            leaveApplicationRepo.save(newLeaveApplication);
-
-            List<ProjectEmployee> projectEmployees =
-                    projectEmployeeRepo.findByEmployee_IdEmployee(employee.getIdEmployee());
-
-            for (ProjectEmployee projectEmployee : projectEmployees) {
-
-                int approverId = projectEmployee.getProject().getLeaveApprover().getIdEmployee();
-
-                if (leaveApplicationApprovalRepo.findByLeaveApplication_IdLeaveApplicationAndApprover_IdEmployee(newLeaveApplication.getIdLeaveApplication(), approverId).isPresent()) {
-                    continue;
-                }
-
-                LeaveApplicationApproval approval = new LeaveApplicationApproval();
-                approval.setLeaveApplication(newLeaveApplication);
-                approval.setApprover(projectEmployee.getProject().getLeaveApprover());
-                approval.setProjectEmployee(projectEmployee);
-                approval.setApproved(false);
-                approval.setApprovalDate(null);
-                approval.setRejectionReason(null);
-
-                leaveApplicationApprovalRepo.save(approval);
-            }
-
-            List<ScienceBaseElection> elections =
-                    scienceBaseElectionRepo.findByEmployee_IdEmployee(employee.getIdEmployee());
-
-            for (ScienceBaseElection scienceBaseElection : elections) {
-
-                int approverId = scienceBaseElection.getScienceBase().getApprover().getIdEmployee();
-
-                if (sbLeaveApplicationApprovalRepo.findByLeaveApplication_IdLeaveApplicationAndApprover_IdEmployee(newLeaveApplication.getIdLeaveApplication(), approverId).isPresent()) {
-                    continue;
-                }
-
-                SBLeaveApplicationApproval approval = new SBLeaveApplicationApproval();
-                approval.setLeaveApplication(newLeaveApplication);
-                approval.setApprover(scienceBaseElection.getScienceBase().getApprover());
-                approval.setScienceBaseElection(scienceBaseElection);
-                approval.setApproved(false);
-                approval.setApprovalDate(null);
-                approval.setRejectionReason(null);
-
-                sbLeaveApplicationApprovalRepo.save(approval);
-            }
-
-            newLeaveApplication.setStatus(Status.PENDING_APPROVAL);
-            leaveApplicationRepo.save(newLeaveApplication);
-
-        } else {
-            throw new Exception("Šāds iesniegums jau eksistē.");
+        if (requestedLeaveDays <= 0) {
+            throw new Exception("Nederīgs atvaļinājuma dienu skaits.");
         }
-    }
 
+        validateSufficientLeaveDays(employee, requestedLeaveDays);
+        validateYearlyLeaveLimitCombined(employee, requestedLeaveDays, leaveStartDate);
+
+        if (Boolean.TRUE.equals(workOnMovedWorkingDays) && calendarDayService.hasWorkingDaysInRange(leaveStartDate,
+                leaveEndDate)) {
+
+            LocalDate movedDay = findFirstMovedWorkingDay(leaveStartDate, leaveEndDate);
+
+            if (movedDay == null) {
+                throw new Exception("Neizdevās atrast pārcelto darba dienu.");
+            }
+
+            if (leaveStartDate.isBefore(movedDay)) {
+                createSingleApplication(leaveStartDate, movedDay.minusDays(1), applicationDate, employee,
+                        workOnMovedWorkingDays);
+            }
+
+            if (leaveEndDate.isAfter(movedDay)) {
+                createSingleApplication(movedDay.plusDays(1), leaveEndDate, applicationDate, employee,
+                        workOnMovedWorkingDays);
+            }
+
+            return;
+        }
+
+        createSingleApplication(leaveStartDate, leaveEndDate, applicationDate, employee, workOnMovedWorkingDays);
+    }
 
     @Override
     public LeaveApplication retrieveById(int idLeaveApplication) throws Exception {
@@ -250,16 +229,7 @@ public class LeaveApplicationService implements ILeaveApplicationService {
         updateIsApprovedByAll(leaveApplication);
 
         if (leaveApplication.isApprovedByAll()) {
-
-            boolean projectOrdersExist =
-                    projectLeaveOrderRepo.existsByProjectEmployee_Employee_IdEmployee(leaveApplication.getEmployee().getIdEmployee());
-
-            boolean sbOrdersExist =
-                    sbLeaveOrderRepo.existsByScienceBaseElection_Employee_IdEmployee(leaveApplication.getEmployee().getIdEmployee());
-
-            if (!projectOrdersExist && !sbOrdersExist) {
-                createLeaveOrdersFromApprovedApplication(leaveApplicationId);
-            }
+            createLeaveOrdersFromApprovedApplication(leaveApplicationId);
         }
 
     }
@@ -293,13 +263,13 @@ public class LeaveApplicationService implements ILeaveApplicationService {
         return false;
     }
 
-
-    @Transactional
     @Override
+    @Transactional
     public void createLeaveOrdersFromApprovedApplication(int leaveApplicationId) throws Exception {
 
         LeaveApplication leaveApplication =
-                leaveApplicationRepo.findById(leaveApplicationId).orElseThrow(() -> new Exception("Iesniegums nav " + "atrasts"));
+                leaveApplicationRepo.findById(leaveApplicationId).orElseThrow(() -> new Exception("Iesniegums nav " +
+                        "atrasts"));
 
         if (!leaveApplication.isApprovedByAll()) {
             throw new Exception("Iesniegums nav pilnībā apstiprināts");
@@ -309,131 +279,256 @@ public class LeaveApplicationService implements ILeaveApplicationService {
         LocalDate leaveStartDate = leaveApplication.getLeaveStartDate();
         LocalDate leaveEndDate = leaveApplication.getLeaveEndDate();
 
-        float requestedLeaveDays = ChronoUnit.DAYS.between(leaveStartDate, leaveEndDate) + 1f;
+        int requestedDays = (int) Math.floor(calculateFinalLeaveDays(leaveStartDate, leaveEndDate,
+                leaveApplication.getWorkOnMovedWorkingDays()));
 
-        if (requestedLeaveDays <= 0) {
+        if (requestedDays <= 0) {
             throw new Exception("Nederīgs atvaļinājuma dienu skaits");
         }
-
-        int year = leaveStartDate.getYear();
-        LocalDate yearStart = LocalDate.of(year, 1, 1);
-        LocalDate yearEnd = LocalDate.of(year, 12, 31);
-
-        float usedProjectDays = 0f;
-        float usedScienceBaseDays = 0f;
-
-        List<ProjectLeaveOrder> projectOrdersThisYear =
-                projectLeaveOrderRepo.findByProjectEmployee_Employee_IdEmployeeAndDeletedFalseAndPeriodStartDateLessThanEqualAndPeriodEndDateGreaterThanEqual(employee.getIdEmployee(), yearEnd, yearStart);
-
-
-        for (ProjectLeaveOrder order : projectOrdersThisYear) {
-            usedProjectDays += order.getLeaveDays();
-        }
-
-        List<SBLeaveOrder> scienceBaseOrdersThisYear =
-                sbLeaveOrderRepo.findByScienceBaseElection_Employee_IdEmployeeAndDeletedFalseAndPeriodStartDateLessThanEqualAndPeriodEndDateGreaterThanEqual(employee.getIdEmployee(), yearEnd, yearStart);
-
-        for (SBLeaveOrder order : scienceBaseOrdersThisYear) {
-            usedScienceBaseDays += order.getLeaveDays();
-        }
-
-        float projectLeaveToDeduct = requestedLeaveDays;
 
         List<ProjectEmployee> projectEmployees =
                 projectEmployeeRepo.findByEmployee_IdEmployee(employee.getIdEmployee());
 
-        for (ProjectEmployee projectEmployee : projectEmployees) {
-            if (projectLeaveToDeduct <= 0) break;
-
-            ProjectLeaveCalculation projectLeaveCalculation =
-                    projectLeaveCalculationRepo.findByProjectEmployee(projectEmployee).orElseThrow(() -> new Exception("Projekta atvaļinājuma aprēķins nav atrasts"));
-
-            float available = projectLeaveCalculation.getRemainingLeaveDays();
-            float used = Math.min(available, projectLeaveToDeduct);
-
-            if (used > 0) {
-                projectLeaveOrderRepo.save(new ProjectLeaveOrder(generateOrderNr(), LocalDate.now(), used,
-                        leaveStartDate, leaveEndDate, projectEmployee, false));
-
-                projectLeaveCalculation.setRemainingLeaveDays(available - used);
-                projectLeaveCalculationRepo.save(projectLeaveCalculation);
-
-                projectLeaveToDeduct -= used;
-            }
-        }
-
-        float scienceBaseLeaveToDeduct = requestedLeaveDays;
-
         List<ScienceBaseElection> scienceBaseElections =
                 scienceBaseElectionRepo.findByEmployee_IdEmployee(employee.getIdEmployee());
 
-        for (ScienceBaseElection scienceBaseElection : scienceBaseElections) {
-            if (scienceBaseLeaveToDeduct <= 0) break;
-
-            SBLeaveCalculation sbLeaveCalculation =
-                    sbLeaveCalculationRepo.findByScienceBaseElection(scienceBaseElection).orElseThrow(() -> new Exception("Zinātnes bāzes atvaļinājuma aprēķins nav atrasts"));
-
-            float available = sbLeaveCalculation.getRemainingLeaveDays();
-            float used = Math.min(available, scienceBaseLeaveToDeduct);
-
-            if (used > 0) {
-                sbLeaveOrderRepo.save(new SBLeaveOrder(generateOrderNr(), LocalDate.now(), used, leaveStartDate,
-                        leaveEndDate, scienceBaseElection, false));
-
-                sbLeaveCalculation.setRemainingLeaveDays(available - used);
-                sbLeaveCalculationRepo.save(sbLeaveCalculation);
-
-                scienceBaseLeaveToDeduct -= used;
-            }
+        if (projectEmployees.isEmpty() && scienceBaseElections.isEmpty()) {
+            throw new Exception("Darbiniekam nav atvaļinājuma avotu");
         }
 
-        if (projectLeaveToDeduct > 0 && scienceBaseLeaveToDeduct > 0) {
-            throw new Exception("Nav pietiekami daudz atvaļinājuma dienu");
+        int remaining = requestedDays;
+
+        boolean hasProjects = !projectEmployees.isEmpty();
+        boolean hasScienceBase = !scienceBaseElections.isEmpty();
+
+        if (hasProjects && hasScienceBase) {
+
+            int half = requestedDays / 2;
+
+            int assignedProjects = assignFromProjects(projectEmployees, half, leaveStartDate, leaveEndDate);
+
+            int assignedScience = assignFromScienceBase(scienceBaseElections, requestedDays - half, leaveStartDate,
+                    leaveEndDate);
+
+            remaining = requestedDays - assignedProjects - assignedScience;
+        }
+
+        if (remaining > 0 && hasProjects) {
+            remaining -= assignFromProjects(projectEmployees, remaining, leaveStartDate, leaveEndDate);
+        }
+
+        if (remaining > 0 && hasScienceBase) {
+            remaining -= assignFromScienceBase(scienceBaseElections, remaining, leaveStartDate, leaveEndDate);
+        }
+
+        if (remaining > 0) {
+            throw new Exception(
+                    "Nepietiek atvaļinājuma dienu.");
         }
     }
 
     private String generateOrderNr() {
         Random random = new Random();
-        int number = random.nextInt(900000) + 100000; // 6 digits
+        int number = random.nextInt(900000) + 100000;
         return String.valueOf(number);
     }
 
-    private void validateYearlyLeaveLimit(Employee employee, LocalDate leaveStartDate, LocalDate leaveEndDate) throws Exception {
+    private void validateSufficientLeaveDays(Employee employee, float requestedLeaveDays) throws Exception {
 
-        float requestedLeaveDays = ChronoUnit.DAYS.between(leaveStartDate, leaveEndDate) + 1f;
+        float total = 0f;
 
-        if (requestedLeaveDays <= 0) {
-            throw new Exception("Nederīgs atvaļinājuma dienu skaits");
+        for (ProjectEmployee projectEmployee :
+                projectEmployeeRepo.findByEmployee_IdEmployee(employee.getIdEmployee())) {
+
+            ProjectLeaveCalculation projectLeaveCalculation =
+                    projectLeaveCalculationRepo.findByProjectEmployee(projectEmployee).orElseThrow(() -> new Exception("Projekta aprēķins nav atrasts"));
+            total += projectLeaveCalculation.getRemainingLeaveDays();
         }
 
-        int year = leaveStartDate.getYear();
+        for (ScienceBaseElection sbElection :
+                scienceBaseElectionRepo.findByEmployee_IdEmployee(employee.getIdEmployee())) {
+
+            SBLeaveCalculation sbCalculation =
+                    sbLeaveCalculationRepo.findByScienceBaseElection(sbElection).orElseThrow(() -> new Exception("Zin" +
+                            "ātnes bāzes aprēķins nav atrasts"));
+            total += sbCalculation.getRemainingLeaveDays();
+        }
+
+        if (total < requestedLeaveDays) {
+            throw new Exception("Nav pietiekami daudz atvaļinājuma dienu");
+        }
+    }
+
+    private void validateYearlyLeaveLimitCombined(Employee employee, float requestedLeaveDays,
+                                                  LocalDate referenceDate) throws Exception {
+
+        int year = referenceDate.getYear();
         LocalDate yearStart = LocalDate.of(year, 1, 1);
         LocalDate yearEnd = LocalDate.of(year, 12, 31);
 
-        float usedProjectDays = 0f;
-        float usedScienceBaseDays = 0f;
+        float used = 0f;
 
-        List<ProjectLeaveOrder> projectOrders =
-                projectLeaveOrderRepo.findByProjectEmployee_Employee_IdEmployeeAndDeletedFalseAndPeriodStartDateLessThanEqualAndPeriodEndDateGreaterThanEqual(employee.getIdEmployee(), yearEnd, yearStart);
-
-        for (ProjectLeaveOrder order : projectOrders) {
-            usedProjectDays += order.getLeaveDays();
+        for (ProjectLeaveOrder order :
+                projectLeaveOrderRepo.findByProjectEmployee_Employee_IdEmployeeAndDeletedFalseAndPeriodStartDateLessThanEqualAndPeriodEndDateGreaterThanEqual(employee.getIdEmployee(), yearEnd, yearStart)) {
+            used += order.getLeaveDays();
         }
 
-        List<SBLeaveOrder> sbOrders =
-                sbLeaveOrderRepo.findByScienceBaseElection_Employee_IdEmployeeAndDeletedFalseAndPeriodStartDateLessThanEqualAndPeriodEndDateGreaterThanEqual(employee.getIdEmployee(), yearEnd, yearStart);
-
-        for (SBLeaveOrder order : sbOrders) {
-            usedScienceBaseDays += order.getLeaveDays();
+        for (SBLeaveOrder order :
+                sbLeaveOrderRepo.findByScienceBaseElection_Employee_IdEmployeeAndDeletedFalseAndPeriodStartDateLessThanEqualAndPeriodEndDateGreaterThanEqual(employee.getIdEmployee(), yearEnd, yearStart)) {
+            used += order.getLeaveDays();
         }
 
-        boolean hasScienceBaseElection = scienceBaseElectionRepo.existsByEmployee_IdEmployee(employee.getIdEmployee());
+        boolean hasScienceBase = scienceBaseElectionRepo.existsByEmployee_IdEmployee(employee.getIdEmployee());
 
-        float maxAllowedDays = hasScienceBaseElection ? 56f : 28f;
+        float maxAllowed = hasScienceBase ? 56f : 28f;
 
-        if (usedProjectDays + usedScienceBaseDays + requestedLeaveDays > maxAllowedDays) {
+        if (used + requestedLeaveDays > maxAllowed) {
             throw new Exception("Pārsniegts maksimālais atvaļinājuma dienu limits gadā");
         }
+    }
+
+    private float calculateFinalLeaveDays(LocalDate start, LocalDate end, Boolean workOnMovedWorkingDays) throws Exception {
+
+        int calendarDays = (int) ChronoUnit.DAYS.between(start, end) + 1;
+
+        int freeDays = calendarDayService.countFreeDaysInRange(start, end);
+
+        int movedDays = calendarDayService.countWorkingDaysInRange(start, end);
+
+        if (movedDays > 0 && workOnMovedWorkingDays == null) {
+            throw new Exception("Atvaļinājuma periodā ir pārceltās darba dienas. Nepieciešama lietotāja izvēle.");
+        }
+
+        int vacationDays = calendarDays - freeDays;
+
+        if (movedDays > 0) {
+
+            if (workOnMovedWorkingDays) {
+                vacationDays -= movedDays;
+            } else {
+                vacationDays += movedDays;
+            }
+        }
+
+        return vacationDays;
+    }
+
+    private LocalDate findFirstMovedWorkingDay(LocalDate start, LocalDate end) {
+
+        List<AccountantCalendarDay> days = calendarDayService.getCalendarDaysInRange(start, end);
+
+        for (AccountantCalendarDay day : days) {
+            if (day.getType() == CalendarDayType.WORKING) {
+                return day.getDate();
+            }
+        }
+
+        return null;
+    }
+
+    private void createSingleApplication(LocalDate leaveStartDate, LocalDate leaveEndDate, LocalDate applicationDate,
+                                         Employee employee, Boolean workOnMovedWorkingDays) {
+
+        LeaveApplication application = new LeaveApplication(leaveStartDate, leaveEndDate, applicationDate, false,
+                employee, Status.SUBMITTED, false);
+
+        application.setWorkOnMovedWorkingDays(workOnMovedWorkingDays);
+
+        leaveApplicationRepo.save(application);
+
+        for (ProjectEmployee projectEmployee :
+                projectEmployeeRepo.findByEmployee_IdEmployee(employee.getIdEmployee())) {
+
+            Employee approver = projectEmployee.getProject().getLeaveApprover();
+
+            boolean exists = leaveApplicationApprovalRepo.existsByLeaveApplicationAndApprover(application, approver);
+
+            if (!exists) {
+                LeaveApplicationApproval approval = new LeaveApplicationApproval();
+                approval.setLeaveApplication(application);
+                approval.setApprover(approver);
+                approval.setApproved(false);
+
+                leaveApplicationApprovalRepo.save(approval);
+            }
+        }
+
+        for (ScienceBaseElection sbElection :
+                scienceBaseElectionRepo.findByEmployee_IdEmployee(employee.getIdEmployee())) {
+
+            Employee approver = sbElection.getScienceBase().getApprover();
+
+            boolean exists = sbLeaveApplicationApprovalRepo.existsByLeaveApplicationAndApprover(application, approver);
+
+            if (!exists) {
+                SBLeaveApplicationApproval approval = new SBLeaveApplicationApproval();
+                approval.setLeaveApplication(application);
+                approval.setApprover(approver);
+                approval.setApproved(false);
+
+                sbLeaveApplicationApprovalRepo.save(approval);
+            }
+        }
+
+        application.setStatus(Status.PENDING_APPROVAL);
+        leaveApplicationRepo.save(application);
+    }
+
+    private int assignFromProjects(List<ProjectEmployee> projectEmployees, int target, LocalDate start,
+                                   LocalDate end) throws Exception {
+
+        int assigned = 0;
+
+        for (ProjectEmployee projectEmployee : projectEmployees) {
+            if (assigned >= target) break;
+
+            ProjectLeaveCalculation projectCalculation =
+                    projectLeaveCalculationRepo.findByProjectEmployee(projectEmployee).orElseThrow(() -> new Exception("Projekta aprēķins nav atrasts"));
+
+            int available = (int) projectCalculation.getRemainingLeaveDays();
+            if (available <= 0) continue;
+
+            int used = Math.min(available, target - assigned);
+
+            projectLeaveOrderRepo.save(new ProjectLeaveOrder(generateOrderNr(), LocalDate.now(), used, start, end,
+                    projectEmployee, false));
+
+            projectCalculation.setRemainingLeaveDays((float) available - used);
+            projectLeaveCalculationRepo.save(projectCalculation);
+
+            assigned += used;
+        }
+
+        return assigned;
+    }
+
+    private int assignFromScienceBase(List<ScienceBaseElection> elections, int target, LocalDate start,
+                                      LocalDate end) throws Exception {
+
+        int assigned = 0;
+
+        for (ScienceBaseElection sbElection : elections) {
+            if (assigned >= target) break;
+
+            SBLeaveCalculation sbCalculation =
+                    sbLeaveCalculationRepo.findByScienceBaseElection(sbElection).orElseThrow(() -> new Exception("Zin" +
+                            "ātnes bāzes aprēķins nav atrasts"));
+
+            int available = (int) sbCalculation.getRemainingLeaveDays();
+            if (available <= 0) continue;
+
+            int used = Math.min(available, target - assigned);
+
+            sbLeaveOrderRepo.save(new SBLeaveOrder(generateOrderNr(), LocalDate.now(), used, start, end, sbElection,
+                    false));
+
+            sbCalculation.setRemainingLeaveDays(available - used);
+            sbLeaveCalculationRepo.save(sbCalculation);
+
+            assigned += used;
+        }
+
+        return assigned;
     }
 
 }

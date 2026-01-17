@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Uzmanību</h2>
+
+<p style="color:red; font-weight:bold;" th:text="${message}"></p>
+
+<p>
+    Atvaļinājuma periods:
+    <b th:text="${leaveStartDate}"></b>
+    līdz
+    <b th:text="${leaveEndDate}"></b>
+</p>
+
+<form th:action="@{/application/info/create/confirm}" method="post">
+
+    <input type="hidden" name="leaveStartDate" th:value="${leaveStartDate}"/>
+    <input type="hidden" name="leaveEndDate" th:value="${leaveEndDate}"/>
+    <input type="hidden" name="applicationDate" th:value="${applicationDate}"/>
+    <input type="hidden" name="employeeId" th:value="${employeeId}"/>
+
+    <p>
+        <input type="radio" name="workOnMovedWorkingDays" value="true" required/>
+        Es strādāšu pārceltajā darba dienā (atvaļinājums tiks sadalīts)
+    </p>
+
+    <p>
+        <input type="radio" name="workOnMovedWorkingDays" value="false" required/>
+        Es negribu strādāt (tiks noņemta papildu atvaļinājuma diena)
+    </p>
+
+    <button type="submit">Apstiprināt</button>
+    <a href="/application/info/create">Atcelt</a>
+
+</form>
+
+</body>
+</html>

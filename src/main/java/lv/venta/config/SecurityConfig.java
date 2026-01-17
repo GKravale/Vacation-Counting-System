@@ -93,6 +93,7 @@ public class SecurityConfig {
                 .requestMatchers("/application/update/**").hasAnyAuthority("USER", "ADMIN")
                 .requestMatchers("/application/info/create").hasAnyAuthority("USER", "ADMIN")
                 .requestMatchers("/application/pending/**").hasAnyAuthority( "ADMIN", "USER_ACCEPT")
+                .requestMatchers("/application/info/create/confirm").hasAnyAuthority("USER", "ADMIN")
 
                 .requestMatchers("/project/calculation/show/all").hasAnyAuthority("USER", "ADMIN")
                 .requestMatchers("/project/calculation/show/all/**").hasAnyAuthority("USER", "ADMIN")
@@ -125,6 +126,12 @@ public class SecurityConfig {
                 .requestMatchers("/sciencebase/order/update/**").hasAnyAuthority("USER", "ADMIN")
 
                 .requestMatchers("/employee/filter/**").hasAnyAuthority("USER", "ADMIN")
+
+                .requestMatchers("/admin/calendarday/show/all").hasAnyAuthority("USER", "ADMIN")
+                .requestMatchers("/admin/calendarday/show/all/**").hasAnyAuthority("USER", "ADMIN")
+                .requestMatchers("/admin/calendarday/remove/**").hasAnyAuthority("USER", "ADMIN")
+                .requestMatchers("/admin/calendarday/create").hasAnyAuthority("USER", "ADMIN")
+                .requestMatchers("/admin/calendarday/update/**").hasAnyAuthority("USER", "ADMIN")
         );
 
         http.formLogin(auth -> auth.permitAll());
