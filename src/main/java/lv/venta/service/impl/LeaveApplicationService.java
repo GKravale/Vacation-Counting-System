@@ -3,11 +3,13 @@ package lv.venta.service.impl;
 import jakarta.transaction.Transactional;
 import lv.venta.model.*;
 import lv.venta.repo.*;
+import lv.venta.service.DocumentService;
 import lv.venta.service.IAccountantCalendarDayService;
 import lv.venta.service.ILeaveApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.io.File;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -47,6 +49,12 @@ public class LeaveApplicationService implements ILeaveApplicationService {
 
     @Autowired
     private IAccountantCalendarDayService calendarDayService;
+    
+    @Autowired
+    private DocumentService documentService;
+
+	@Autowired
+	private EmailSendingServiceImpl emailService;
 
     @Override
     @Transactional
@@ -490,8 +498,26 @@ public class LeaveApplicationService implements ILeaveApplicationService {
 
             int used = Math.min(available, target - assigned);
 
-            projectLeaveOrderRepo.save(new ProjectLeaveOrder(generateOrderNr(), LocalDate.now(), used, start, end,
-                    projectEmployee, false));
+            /*projectLeaveOrderRepo.save(new ProjectLeaveOrder(generateOrderNr(), LocalDate.now(), used, start, end,
+                    projectEmployee, false));*/
+            
+            ProjectLeaveOrder savedOrder = projectLeaveOrderRepo.save(
+                    new ProjectLeaveOrder(generateOrderNr(), LocalDate.now(), used, start, end, projectEmployee, false)
+            );
+
+            String filePath = "documents/leave_orders/PROJECT_" + savedOrder.getOrderNr() + ".docx";
+            documentService.createProjectRikojumsDocx(savedOrder, filePath);
+            
+            Employee emp = projectEmployee.getEmployee();
+            String to = emp.getEpasts(); // pie Tevis tā ir
+
+            emailService.sendOrderWithAttachment(
+                    to,
+                    "Rīkojums par atvaļinājumu (projekts)",
+                    "Labdien!\n\nPielikumā rīkojums par atvaļinājumu.\n\nAr cieņu,\nSistēma",
+                    new File(filePath)
+            );
+
 
             projectCalculation.setRemainingLeaveDays((float) available - used);
             projectLeaveCalculationRepo.save(projectCalculation);
@@ -519,9 +545,27 @@ public class LeaveApplicationService implements ILeaveApplicationService {
 
             int used = Math.min(available, target - assigned);
 
-            sbLeaveOrderRepo.save(new SBLeaveOrder(generateOrderNr(), LocalDate.now(), used, start, end, sbElection,
-                    false));
+            /*sbLeaveOrderRepo.save(new SBLeaveOrder(generateOrderNr(), LocalDate.now(), used, start, end, sbElection,
+                    false));*/
+            
+            SBLeaveOrder savedOrder = sbLeaveOrderRepo.save(
+                    new SBLeaveOrder(generateOrderNr(), LocalDate.now(), used, start, end, sbElection, false)
+            );
 
+            String filePath = "documents/leave_orders/SCIENCEBASE_" + savedOrder.getOrderNr() + ".docx";
+            documentService.createScienceBaseRikojumsDocx(savedOrder, filePath);
+
+            Employee emp = sbElection.getEmployee();
+            String to = emp.getEpasts();
+
+            emailService.sendOrderWithAttachment(
+                    to,
+                    "Rīkojums par atvaļinājumu (zinātniskā bāze)",
+                    "Labdien!\n\nPielikumā rīkojums par atvaļinājumu.\n\nAr cieņu,\nSistēma",
+                    new File(filePath)
+            );
+            
+            
             sbCalculation.setRemainingLeaveDays(available - used);
             sbLeaveCalculationRepo.save(sbCalculation);
 

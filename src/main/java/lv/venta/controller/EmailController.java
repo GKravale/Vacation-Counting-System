@@ -45,7 +45,7 @@ public class EmailController {
 		
 	}*/
 	
-	@GetMapping("/email")
+	/*@GetMapping("/email")
 	public String showEmailPage(Model model) {
 
 	    File folder = new File("C:\\Users\\stole\\Desktop\\ProgInz\\VacationCountingSystem\\");
@@ -88,7 +88,7 @@ public class EmailController {
 	        model.addAttribute("package", e.getMessage());
 	        return "error-page";
 	    }
-	}
+	}*/
 
 
 }

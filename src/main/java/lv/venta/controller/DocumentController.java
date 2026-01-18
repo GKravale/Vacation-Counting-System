@@ -15,9 +15,9 @@ public class DocumentController {
         this.documentService = documentService;
     }
 
-    @GetMapping("/create/docx")
+    /*@GetMapping("/create/docx")
     public String generateDocx() throws IOException {
         documentService.createRikojumsDocx("piemers.docx");
         return "DOCX fails izveidots";
-    }
+    }**/
 }

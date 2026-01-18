@@ -12,28 +12,22 @@ import jakarta.mail.internet.MimeMessage;
 
 @Service
 public class EmailSendingServiceImpl {
-	
-	@Autowired
-	JavaMailSender mailSender;
-	
-	public void sendSimpleMsg(String from, String to, String subject, String text, File attachment) {
 
-		MimeMessage msg = mailSender.createMimeMessage();
-		
-		try {
-			MimeMessageHelper helper = new MimeMessageHelper(msg, true);
-			helper.setFrom(from);
-			
-			helper.setTo(to);
-			helper.setSubject(subject);
-			helper.setText(text);
-			
-			FileSystemResource file = new FileSystemResource(attachment);
-			helper.addAttachment(file.getFilename(), file);
-			
-			mailSender.send(msg);
-		} catch (Exception e) {
-			System.out.println(e.getMessage());
-		}
-	}
+    @Autowired
+    private JavaMailSender mailSender;
+
+    public void sendOrderWithAttachment(String to, String subject, String text, File attachment) throws Exception {
+
+        MimeMessage msg = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(msg, true, "UTF-8");
+
+        helper.setTo(to);
+        helper.setSubject(subject);
+        helper.setText(text);
+
+        FileSystemResource file = new FileSystemResource(attachment);
+        helper.addAttachment(file.getFilename(), file);
+
+        mailSender.send(msg);
+    }
 }
