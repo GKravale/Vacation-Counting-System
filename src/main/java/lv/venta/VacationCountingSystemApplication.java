@@ -202,7 +202,7 @@ public class VacationCountingSystemApplication {
                 authRepo.save(auth4);
 
                 MyUser u1 = new MyUser("karina", encoder.encode("password"), auth1, e1);
-                MyUser u2 = new MyUser("viktorija", encoder.encode("password"), auth2, e2);
+                MyUser u2 = new MyUser("viktorija", encoder.encode("password"), auth4, e2);
                 MyUser u3 = new MyUser("guna", encoder.encode("password"), auth2, e3);
                 MyUser u4 = new MyUser("anna", encoder.encode("password"), auth1, e4);
                 MyUser u5 = new MyUser("ieva", encoder.encode("password"), auth3, e5);
