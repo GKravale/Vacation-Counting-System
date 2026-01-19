@@ -138,10 +138,10 @@ public class SecurityConfig {
                 .requestMatchers("/admin/calendarday/create").hasAuthority("ADMIN")
                 .requestMatchers("/admin/calendarday/update/**").hasAuthority("ADMIN")
 				
-				.requestMatchers("/email").hasAnyAuthority("USER_ACCEPT", "ADMIN")
+				/*.requestMatchers("/email").hasAnyAuthority("USER_ACCEPT", "ADMIN")
 				.requestMatchers("/email/send").hasAnyAuthority("USER_ACCEPT", "ADMIN")
 				
-				.requestMatchers("/create/docx").hasAnyAuthority("USER_ACCEPT", "ADMIN")
+				.requestMatchers("/create/docx").hasAnyAuthority("USER_ACCEPT", "ADMIN")*/
 				);
 
         http.formLogin(auth -> auth.permitAll());
