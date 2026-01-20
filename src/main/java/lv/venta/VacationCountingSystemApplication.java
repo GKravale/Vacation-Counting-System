@@ -100,6 +100,7 @@ public class VacationCountingSystemApplication {
                 ScienceBaseElection sBE5 = new ScienceBaseElection(sB2, e9, LocalDate.now(), LocalDate.now(), false);
                 ScienceBaseElection sBE6 = new ScienceBaseElection(sB1, e10, LocalDate.now(), LocalDate.now(), false);
                 ScienceBaseElection sBE7 = new ScienceBaseElection(sB2, e10, LocalDate.now(), LocalDate.now(), false);
+                ScienceBaseElection sBE8 = new ScienceBaseElection(sB1, e6, LocalDate.now(), LocalDate.now(), false);
                 scienceBaseElectionRepo.save(sBE1);
                 scienceBaseElectionRepo.save(sBE2);
                 scienceBaseElectionRepo.save(sBE3);
@@ -107,6 +108,7 @@ public class VacationCountingSystemApplication {
                 scienceBaseElectionRepo.save(sBE5);
                 scienceBaseElectionRepo.save(sBE6);
                 scienceBaseElectionRepo.save(sBE7);
+                scienceBaseElectionRepo.save(sBE8);
 
                 ProjectEmployee pE1 = new ProjectEmployee(e1, p1, "Pētniece", LocalDate.now(), LocalDate.now(), false);
                 ProjectEmployee pE2 = new ProjectEmployee(e2, p2, "Analītiķis", LocalDate.now(), LocalDate.now(),
@@ -214,13 +216,58 @@ public class VacationCountingSystemApplication {
                 userRepo.save(u9);
                 userRepo.save(u10);
 
-                AccountantCalendarDay day1 = new AccountantCalendarDay(LocalDate.of(2026, 5, 1), CalendarDayType.FREE
-                        , "Darba svētki");
-                AccountantCalendarDay day2 = new AccountantCalendarDay(LocalDate.of(2026, 5, 9), CalendarDayType.WORKING
-                        , "Pārcelta darba diena no 1. maija Darba svētkiem");
 
+                AccountantCalendarDay day1 = new AccountantCalendarDay(LocalDate.of(2026, 1, 1), CalendarDayType.FREE
+                        , "Jaungada diena");
+                AccountantCalendarDay day2 = new AccountantCalendarDay(LocalDate.of(2026, 1, 2), CalendarDayType.FREE
+                        , "Valsts un pašvaldības iestādes nestrādā");
+                AccountantCalendarDay day3 = new AccountantCalendarDay(LocalDate.of(2026, 1, 17),
+                        CalendarDayType.WORKING, "Valsts un pašvaldības iestādes pārceļ darba dienu no 02.01.2026");
+                AccountantCalendarDay day4 = new AccountantCalendarDay(LocalDate.of(2026, 4, 3), CalendarDayType.FREE
+                        , "Lielā piektdiena");
+                AccountantCalendarDay day5 = new AccountantCalendarDay(LocalDate.of(2026, 4, 5), CalendarDayType.FREE
+                        , "Pirmās Lieldienas");
+                AccountantCalendarDay day6 = new AccountantCalendarDay(LocalDate.of(2026, 4, 6), CalendarDayType.FREE
+                        , "Otrās Lieldienas");
+                AccountantCalendarDay day7 = new AccountantCalendarDay(LocalDate.of(2026, 5, 1), CalendarDayType.FREE
+                        , "Darba svētki, Latvijas Republikas Satversmes sapulces sasaukšanas diena");
+                AccountantCalendarDay day8 = new AccountantCalendarDay(LocalDate.of(2026, 5, 4), CalendarDayType.FREE
+                        , "Latvijas Republikas Neatkarības deklarācijas pasludināšanas diena");
+                AccountantCalendarDay day9 = new AccountantCalendarDay(LocalDate.of(2026, 5, 24),
+                        CalendarDayType.FREE, "Vasarsvētki");
+                AccountantCalendarDay day10 = new AccountantCalendarDay(LocalDate.of(2026, 6, 23),
+                        CalendarDayType.FREE, "Līgo diena");
+                AccountantCalendarDay day11 = new AccountantCalendarDay(LocalDate.of(2026, 6, 24),
+                        CalendarDayType.FREE, "Jāņu diena");
+                AccountantCalendarDay day12 = new AccountantCalendarDay(LocalDate.of(2026, 6, 27),
+                        CalendarDayType.WORKING, "Valsts un pašvaldības iestādes pārceļ darba dienu no 22.06.2026");
+                AccountantCalendarDay day13 = new AccountantCalendarDay(LocalDate.of(2026, 11, 18),
+                        CalendarDayType.FREE, "Latvijas Republikas proklamēšanas diena");
+                AccountantCalendarDay day14 = new AccountantCalendarDay(LocalDate.of(2026, 12, 24),
+                        CalendarDayType.FREE, "Ziemassvētku vakars");
+                AccountantCalendarDay day15 = new AccountantCalendarDay(LocalDate.of(2026, 12, 25),
+                        CalendarDayType.FREE, "Pirmie Ziemassvētki");
+                AccountantCalendarDay day16 = new AccountantCalendarDay(LocalDate.of(2026, 12, 26),
+                        CalendarDayType.FREE, "Otrie Ziemassvētki");
+                AccountantCalendarDay day17 = new AccountantCalendarDay(LocalDate.of(2026, 12, 31),
+                        CalendarDayType.FREE, "Vecgada diena");
                 calendarDayRepo.save(day1);
                 calendarDayRepo.save(day2);
+                calendarDayRepo.save(day3);
+                calendarDayRepo.save(day4);
+                calendarDayRepo.save(day5);
+                calendarDayRepo.save(day6);
+                calendarDayRepo.save(day7);
+                calendarDayRepo.save(day8);
+                calendarDayRepo.save(day9);
+                calendarDayRepo.save(day10);
+                calendarDayRepo.save(day11);
+                calendarDayRepo.save(day12);
+                calendarDayRepo.save(day13);
+                calendarDayRepo.save(day14);
+                calendarDayRepo.save(day15);
+                calendarDayRepo.save(day16);
+                calendarDayRepo.save(day17);
             }
         };
     }
