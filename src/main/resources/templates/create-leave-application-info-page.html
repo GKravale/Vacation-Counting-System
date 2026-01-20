@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
 <body>
 
 <h2>Jauns atvaļinājuma iesniegums</h2>
 
-<p th:if="${error}" style="color:red;" th:text="${error}"></p>
+<p th:if="${error}" class="error" th:text="${error}"></p>
 
 <p>
     Darbinieks: <b th:text="${employeeName}"></b>

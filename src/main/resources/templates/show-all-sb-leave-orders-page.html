@@ -1,5 +1,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
-
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
 <body>
 <p>Rīkojumi zinātnes bāzei:</p>
 
@@ -12,7 +14,7 @@
         <td>Atvaļinājuma dienas</td>
         <td>Perioda sākums</td>
         <td>Perioda beigas</td>
-        <td>Zinātnes bāzes ievēlēšana</td>
+        <td>Zinātnes bāzes ievēlēts darbinieks</td>
     </tr>
 
     <tr th:each="order : ${allSBLeaveOrders}">
@@ -22,7 +24,7 @@
         <td th:text="${order.leaveDays}"></td>
         <td th:text="${order.periodStartDate}"></td>
         <td th:text="${order.periodEndDate}"></td>
-        <td th:text="${order.scienceBaseElection.idScienceBaseElection}"></td>
+        <td th:text="${order.scienceBaseElection.employee.name + ' ' + order.scienceBaseElection.employee.surname}"></td>
     </tr>
 
 </table>

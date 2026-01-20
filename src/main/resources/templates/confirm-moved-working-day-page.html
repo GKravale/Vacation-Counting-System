@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
 <body>
 
 <h2>Uzmanību</h2>
 
-<p style="color:red; font-weight:bold;" th:text="${message}"></p>
+<p th:if="${error}" class="error" th:text="${error}"></p>
 
 <p>
     Atvaļinājuma periods:
@@ -31,7 +34,7 @@
     </p>
 
     <button type="submit">Apstiprināt</button>
-    <a href="/application/info/create">Atcelt</a>
+    <a href="/application/info/create" class="btn-link">Atcelt</a>
 
 </form>
 
