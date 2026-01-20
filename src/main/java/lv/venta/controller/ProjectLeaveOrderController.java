@@ -3,7 +3,6 @@ package lv.venta.controller;
 import jakarta.validation.Valid;
 import lv.venta.model.ProjectLeaveOrder;
 import lv.venta.service.IProjectLeaveOrderService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -19,10 +18,13 @@ import java.util.List;
 @RequestMapping("project/order")
 public class ProjectLeaveOrderController {
 
-    @Autowired
-    private IProjectLeaveOrderService projectLeaveOrderService;
+    private final IProjectLeaveOrderService projectLeaveOrderService;
 
-    private final String error = "error-page";
+    public ProjectLeaveOrderController(IProjectLeaveOrderService projectLeaveOrderService) {
+        this.projectLeaveOrderService = projectLeaveOrderService;
+    }
+
+    private static final String ERROR = "error-page";
 
     @GetMapping("/show/all")
     public String getControllerShowAllProjectLeaveOrders(Model model) {
@@ -33,7 +35,7 @@ public class ProjectLeaveOrderController {
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
 
-            return error;
+            return ERROR;
         }
     }
 
@@ -45,7 +47,7 @@ public class ProjectLeaveOrderController {
             return "show-one-project-leave-order-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -57,7 +59,7 @@ public class ProjectLeaveOrderController {
             return "show-all-project-leave-orders-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -84,7 +86,7 @@ public class ProjectLeaveOrderController {
                 return "redirect:/project/order/show/all";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
 
@@ -99,7 +101,7 @@ public class ProjectLeaveOrderController {
             return "update-project-leave-order-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -109,7 +111,7 @@ public class ProjectLeaveOrderController {
                                                            @PathVariable(name = "id") int id, Model model) {
         if (projectLeaveOrder == null) {
             model.addAttribute("error", "Nav iegūts aizpildītais rīkojums.");
-            return error;
+            return ERROR;
         }
         if (result.hasErrors()) {
             try {
@@ -124,7 +126,7 @@ public class ProjectLeaveOrderController {
                 return "update-project-leave-order-page";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         } else {
             try {
@@ -133,7 +135,7 @@ public class ProjectLeaveOrderController {
                 return "redirect:/project/order/show/" + id;
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
     }

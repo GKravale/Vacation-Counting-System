@@ -3,7 +3,6 @@ package lv.venta.controller;
 import jakarta.validation.Valid;
 import lv.venta.model.ProjectLeaveCalculation;
 import lv.venta.service.IProjectLeaveCalculationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -18,10 +17,13 @@ import java.util.List;
 @RequestMapping("project/calculation")
 public class ProjectLeaveCalculationController {
 
-    @Autowired
-    private IProjectLeaveCalculationService projectLeaveCalculationService;
+    private final IProjectLeaveCalculationService projectLeaveCalculationService;
 
-    private final String error = "error-page";
+    public ProjectLeaveCalculationController(IProjectLeaveCalculationService projectLeaveCalculationService) {
+        this.projectLeaveCalculationService = projectLeaveCalculationService;
+    }
+
+    private static final String ERROR = "error-page";
 
     @GetMapping("/show/all")
     public String getControllerShowAllProjectLeaveCalculations(Model model) {
@@ -31,7 +33,7 @@ public class ProjectLeaveCalculationController {
             return "show-all-project-leave-calculations-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -43,7 +45,7 @@ public class ProjectLeaveCalculationController {
             return "show-one-project-leave-calculation-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -55,7 +57,7 @@ public class ProjectLeaveCalculationController {
             return "show-all-project-leave-calculations-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -72,7 +74,7 @@ public class ProjectLeaveCalculationController {
         if (projectLeaveCalculation == null) {
             model.addAttribute("error",
                     "Nav iegūts aizpildītais atvaļinājuma " + "apr" + "ēķins" + ".");
-            return error;
+            return ERROR;
         }
         if (result.hasErrors()) {
             System.out.println(result.getAllErrors());
@@ -84,7 +86,7 @@ public class ProjectLeaveCalculationController {
                 return "redirect:/project/calculation/show/all";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
     }
@@ -98,7 +100,7 @@ public class ProjectLeaveCalculationController {
             return "update-project-leave-calculation-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -107,7 +109,7 @@ public class ProjectLeaveCalculationController {
         if (projectLeaveCalculation == null) {
             model.addAttribute("error", "Nav iegūts aizpildītais iesnieguma " +
                     "apstiprinājums.");
-            return error;
+            return ERROR;
         }
         if (result.hasErrors()) {
             try {
@@ -119,7 +121,7 @@ public class ProjectLeaveCalculationController {
                 return "update-project-leave-calculation-page";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         } else {
             try {
@@ -128,7 +130,7 @@ public class ProjectLeaveCalculationController {
                 return "redirect:/project/calculation/show/all";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
     }

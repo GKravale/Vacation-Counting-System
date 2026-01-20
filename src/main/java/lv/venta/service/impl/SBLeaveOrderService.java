@@ -3,9 +3,7 @@ package lv.venta.service.impl;
 import lv.venta.model.SBLeaveOrder;
 import lv.venta.model.ScienceBaseElection;
 import lv.venta.repo.ISBLeaveOrderRepo;
-import lv.venta.repo.IScienceBaseElectionRepo;
 import lv.venta.service.ISBLeaveOrderService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -15,11 +13,13 @@ import java.util.List;
 @Service
 public class SBLeaveOrderService implements ISBLeaveOrderService {
 
-	@Autowired
-	private ISBLeaveOrderRepo sBLeaveOrderRepo;
+    private final ISBLeaveOrderRepo sBLeaveOrderRepo;
 
-	@Autowired
-	private IScienceBaseElectionRepo scienceBaseElectionRepo;
+    public SBLeaveOrderService(
+            ISBLeaveOrderRepo sbLeaveOrderRepo) {
+
+        this.sBLeaveOrderRepo = sbLeaveOrderRepo;
+    }
 
 	@Override
 	public void create(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,

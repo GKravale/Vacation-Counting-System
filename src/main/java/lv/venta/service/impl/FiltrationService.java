@@ -4,10 +4,8 @@ import lv.venta.dto.PendingLeaveApprovalDTO;
 import lv.venta.model.*;
 import lv.venta.repo.*;
 import lv.venta.service.IFiltrationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -15,35 +13,28 @@ import java.util.List;
 @Service
 public class FiltrationService implements IFiltrationService {
 
-    @Autowired
-    private IEmployeeRepo employeeRepo;
+    private final IEmployeeRepo employeeRepo;
+    private final IProjectLeaveCalculationRepo projectLeaveCalculationRepo;
+    private final ISBLeaveCalculationRepo sbLeaveCalculationRepo;
+    private final IProjectRepo projectRepo;
+    private final IScienceBaseRepo scienceBaseRepo;
+    private final ILeaveApplicationApprovalRepo leaveApplicationApprovalRepo;
+    private final ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
 
-    @Autowired
-    private IProjectEmployeeRepo projectEmployeeRepo;
+    public FiltrationService(IEmployeeRepo employeeRepo, IProjectLeaveCalculationRepo projectLeaveCalculationRepo,
+                             ISBLeaveCalculationRepo sbLeaveCalculationRepo, IProjectRepo projectRepo,
+                             IScienceBaseRepo scienceBaseRepo,
+                             ILeaveApplicationApprovalRepo leaveApplicationApprovalRepo,
+                             ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo) {
 
-    @Autowired
-    private IScienceBaseElectionRepo scienceBaseElectionRepo;
-
-    @Autowired
-    private IProjectLeaveCalculationRepo projectLeaveCalculationRepo;
-
-    @Autowired
-    private ISBLeaveCalculationRepo sbLeaveCalculationRepo;
-
-    @Autowired
-    private IProjectRepo projectRepo;
-
-    @Autowired
-    private IScienceBaseRepo scienceBaseRepo;
-
-    @Autowired
-    private ILeaveApplicationApprovalRepo leaveApplicationApprovalRepo;
-
-    @Autowired
-    private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
-
-    @Autowired
-    private ILeaveApplicationRepo leaveApplicationRepo;
+        this.employeeRepo = employeeRepo;
+        this.projectLeaveCalculationRepo = projectLeaveCalculationRepo;
+        this.sbLeaveCalculationRepo = sbLeaveCalculationRepo;
+        this.projectRepo = projectRepo;
+        this.scienceBaseRepo = scienceBaseRepo;
+        this.leaveApplicationApprovalRepo = leaveApplicationApprovalRepo;
+        this.sbLeaveApplicationApprovalRepo = sbLeaveApplicationApprovalRepo;
+    }
 
     @Override
     public String retrieveEmployeeNameAndSurnameById(int idEmployee) throws Exception {

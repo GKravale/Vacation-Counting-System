@@ -3,7 +3,6 @@ package lv.venta.controller;
 import jakarta.validation.Valid;
 import lv.venta.model.SBLeaveCalculation;
 import lv.venta.service.ISBLeaveCalculationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -18,10 +17,13 @@ import java.util.List;
 @RequestMapping("sciencebase/calculation")
 public class SBLeaveCalculationController {
 
-    @Autowired
-    private ISBLeaveCalculationService sbLeaveCalculationService;
+    private final ISBLeaveCalculationService sbLeaveCalculationService;
 
-    private final String error = "error-page";
+    public SBLeaveCalculationController(ISBLeaveCalculationService sbLeaveCalculationService) {
+        this.sbLeaveCalculationService = sbLeaveCalculationService;
+    }
+
+    private static final String ERROR = "error-page";
 
     @GetMapping("/show/all")
     public String getControllerShowAllSBLeaveCalculations(Model model) {
@@ -31,7 +33,7 @@ public class SBLeaveCalculationController {
             return "show-all-sb-leave-calculations-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -43,7 +45,7 @@ public class SBLeaveCalculationController {
             return "show-one-sb-leave-calculation-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -55,7 +57,7 @@ public class SBLeaveCalculationController {
             return "show-all-sb-leave-calculations-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -71,7 +73,7 @@ public class SBLeaveCalculationController {
                                                          BindingResult result, Model model) {
         if (sbLeaveCalculation == null) {
             model.addAttribute("error", "Nav iegūts aizpildītais atvaļinājuma aprēķins.");
-            return error;
+            return ERROR;
         }
         if (result.hasErrors()) {
             model.addAttribute("createSBLeaveCalculation", sbLeaveCalculation);
@@ -84,7 +86,7 @@ public class SBLeaveCalculationController {
                 return "redirect:/sciencebase/calculation/show/all";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
     }
@@ -98,7 +100,7 @@ public class SBLeaveCalculationController {
             return "update-sb-leave-calculation-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -109,7 +111,7 @@ public class SBLeaveCalculationController {
         if (sbLeaveCalculation == null) {
             model.addAttribute("error", "Nav iegūts aizpildītais iesnieguma " + "apstiprin" +
                     "ājums.");
-            return error;
+            return ERROR;
         }
         if (result.hasErrors()) {
             try {
@@ -121,7 +123,7 @@ public class SBLeaveCalculationController {
                 return "update-project-leave-calculation-page";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         } else {
             try {
@@ -130,7 +132,7 @@ public class SBLeaveCalculationController {
                 return "redirect:/sciencebase/calculation/show/" + id;
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
     }

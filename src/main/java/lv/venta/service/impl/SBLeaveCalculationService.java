@@ -4,7 +4,6 @@ import lv.venta.model.SBLeaveCalculation;
 import lv.venta.model.ScienceBaseElection;
 import lv.venta.repo.ISBLeaveCalculationRepo;
 import lv.venta.service.ISBLeaveCalculationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -13,8 +12,11 @@ import java.util.List;
 @Service
 public class SBLeaveCalculationService implements ISBLeaveCalculationService {
 
-	@Autowired
-	private ISBLeaveCalculationRepo sBLeaveCalculationRepo;
+    private final ISBLeaveCalculationRepo sBLeaveCalculationRepo;
+
+    public SBLeaveCalculationService(ISBLeaveCalculationRepo sbLeaveCalculationRepo) {
+        this.sBLeaveCalculationRepo = sbLeaveCalculationRepo;
+    }
 
 	@Override
 	public void create(float totalLeaveDays, float remainingLeaveDays, ScienceBaseElection scienceBaseElection)

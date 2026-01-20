@@ -6,7 +6,6 @@ import lv.venta.repo.*;
 import lv.venta.service.DocumentService;
 import lv.venta.service.IAccountantCalendarDayService;
 import lv.venta.service.ILeaveApplicationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
@@ -20,41 +19,46 @@ import java.util.Random;
 @Service
 public class LeaveApplicationService implements ILeaveApplicationService {
 
-    @Autowired
-    private ILeaveApplicationRepo leaveApplicationRepo;
+    private final ILeaveApplicationRepo leaveApplicationRepo;
+    private final ILeaveApplicationApprovalRepo leaveApplicationApprovalRepo;
+    private final ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
+    private final IProjectEmployeeRepo projectEmployeeRepo;
+    private final IScienceBaseElectionRepo scienceBaseElectionRepo;
+    private final IProjectLeaveCalculationRepo projectLeaveCalculationRepo;
+    private final ISBLeaveCalculationRepo sbLeaveCalculationRepo;
+    private final IProjectLeaveOrderRepo projectLeaveOrderRepo;
+    private final ISBLeaveOrderRepo sbLeaveOrderRepo;
+    private final IAccountantCalendarDayService calendarDayService;
+    private final DocumentService documentService;
+    private final EmailSendingServiceImpl emailService;
 
-    @Autowired
-    private ILeaveApplicationApprovalRepo leaveApplicationApprovalRepo;
+    public LeaveApplicationService(
+            ILeaveApplicationRepo leaveApplicationRepo,
+            ILeaveApplicationApprovalRepo leaveApplicationApprovalRepo,
+            ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo,
+            IProjectEmployeeRepo projectEmployeeRepo,
+            IScienceBaseElectionRepo scienceBaseElectionRepo,
+            IProjectLeaveCalculationRepo projectLeaveCalculationRepo,
+            ISBLeaveCalculationRepo sbLeaveCalculationRepo,
+            IProjectLeaveOrderRepo projectLeaveOrderRepo,
+            ISBLeaveOrderRepo sbLeaveOrderRepo,
+            IAccountantCalendarDayService calendarDayService,
+            DocumentService documentService,
+            EmailSendingServiceImpl emailService) {
 
-    @Autowired
-    private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
-
-    @Autowired
-    private IProjectEmployeeRepo projectEmployeeRepo;
-
-    @Autowired
-    private IScienceBaseElectionRepo scienceBaseElectionRepo;
-
-    @Autowired
-    private IProjectLeaveCalculationRepo projectLeaveCalculationRepo;
-
-    @Autowired
-    private ISBLeaveCalculationRepo sbLeaveCalculationRepo;
-
-    @Autowired
-    private IProjectLeaveOrderRepo projectLeaveOrderRepo;
-
-    @Autowired
-    private ISBLeaveOrderRepo sbLeaveOrderRepo;
-
-    @Autowired
-    private IAccountantCalendarDayService calendarDayService;
-    
-    @Autowired
-    private DocumentService documentService;
-
-	@Autowired
-	private EmailSendingServiceImpl emailService;
+        this.leaveApplicationRepo = leaveApplicationRepo;
+        this.leaveApplicationApprovalRepo = leaveApplicationApprovalRepo;
+        this.sbLeaveApplicationApprovalRepo = sbLeaveApplicationApprovalRepo;
+        this.projectEmployeeRepo = projectEmployeeRepo;
+        this.scienceBaseElectionRepo = scienceBaseElectionRepo;
+        this.projectLeaveCalculationRepo = projectLeaveCalculationRepo;
+        this.sbLeaveCalculationRepo = sbLeaveCalculationRepo;
+        this.projectLeaveOrderRepo = projectLeaveOrderRepo;
+        this.sbLeaveOrderRepo = sbLeaveOrderRepo;
+        this.calendarDayService = calendarDayService;
+        this.documentService = documentService;
+        this.emailService = emailService;
+    }
 
     @Override
     @Transactional

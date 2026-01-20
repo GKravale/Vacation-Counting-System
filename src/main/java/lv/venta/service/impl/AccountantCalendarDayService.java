@@ -4,7 +4,6 @@ import lv.venta.model.AccountantCalendarDay;
 import lv.venta.model.CalendarDayType;
 import lv.venta.repo.IAccountantCalendarDayRepo;
 import lv.venta.service.IAccountantCalendarDayService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -15,8 +14,11 @@ import java.util.Optional;
 @Service
 public class AccountantCalendarDayService implements IAccountantCalendarDayService {
 
-    @Autowired
-    private IAccountantCalendarDayRepo calendarDayRepo;
+    private final IAccountantCalendarDayRepo calendarDayRepo;
+
+    public AccountantCalendarDayService(IAccountantCalendarDayRepo calendarDayRepo) {
+        this.calendarDayRepo = calendarDayRepo;
+    }
 
     @Override
     public AccountantCalendarDay create(LocalDate date, CalendarDayType type, String description) throws Exception {

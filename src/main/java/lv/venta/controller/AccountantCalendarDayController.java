@@ -4,7 +4,6 @@ import jakarta.validation.Valid;
 import lv.venta.model.AccountantCalendarDay;
 import lv.venta.model.CalendarDayType;
 import lv.venta.service.IAccountantCalendarDayService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -17,8 +16,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("admin/calendarday")
 public class AccountantCalendarDayController {
 
-    @Autowired
-    private IAccountantCalendarDayService calendarDayService;
+    private final IAccountantCalendarDayService calendarDayService;
+
+    public AccountantCalendarDayController(IAccountantCalendarDayService calendarDayService) {
+        this.calendarDayService = calendarDayService;
+    }
 
     @GetMapping("/show/all")
     public String getControllerShowAllCalendarDays(Model model) {

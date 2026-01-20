@@ -3,7 +3,6 @@ package lv.venta.controller;
 import jakarta.validation.Valid;
 import lv.venta.model.SBLeaveApplicationApproval;
 import lv.venta.service.ISBLeaveAppApprovalService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -19,12 +18,13 @@ import java.util.List;
 @RequestMapping("sciencebase/application/approval")
 public class SBLeaveAppApprovalController {
 
-    //TODO nevajadzigs kontrolieris? ja nu vienigi prieks admin
+    private final ISBLeaveAppApprovalService sBLeaveAppApprovalService;
 
-    @Autowired
-    private ISBLeaveAppApprovalService sBLeaveAppApprovalService;
+    public SBLeaveAppApprovalController(ISBLeaveAppApprovalService sbLeaveAppApprovalService) {
+        this.sBLeaveAppApprovalService = sbLeaveAppApprovalService;
+    }
 
-    private final String error = "error-page";
+    private static final String ERROR = "error-page";
 
     @GetMapping("/show/all")
     public String getControllerShowAllSBLeaveAppApprovals(Model model) {
@@ -34,7 +34,7 @@ public class SBLeaveAppApprovalController {
             return "show-all-sb-leave-app-approvals-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -46,7 +46,7 @@ public class SBLeaveAppApprovalController {
             return "show-one-sb-leave-app-approval-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -58,7 +58,7 @@ public class SBLeaveAppApprovalController {
             return "show-all-sb-leave-app-approvals-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -86,7 +86,7 @@ public class SBLeaveAppApprovalController {
                 return "redirect:/sciencebase/application/approval/show/all";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
 
@@ -101,7 +101,7 @@ public class SBLeaveAppApprovalController {
             return "update-sb-leave-app-approval-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -109,7 +109,7 @@ public class SBLeaveAppApprovalController {
     public String postControllerUpdateSBLeaveAppApprovalById(@Valid SBLeaveApplicationApproval sBLeaveApplicationApproval, BindingResult result, @PathVariable(name = "id") int id, Model model) {
         if (sBLeaveApplicationApproval == null) {
             model.addAttribute("error", "Nav iegūts aizpildītais iesnieguma apstiprinājums.");
-            return error;
+            return ERROR;
         }
         if (result.hasErrors()) {
             try {
@@ -121,7 +121,7 @@ public class SBLeaveAppApprovalController {
                 return "update-leave-app-approval-page";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         } else {
             try {
@@ -130,7 +130,7 @@ public class SBLeaveAppApprovalController {
                 return "redirect:/sciencebase/application/approval/show/all";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
     }

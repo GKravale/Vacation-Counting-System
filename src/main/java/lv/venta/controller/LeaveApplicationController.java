@@ -21,28 +21,23 @@ import java.util.List;
 @RequestMapping("/application")
 public class LeaveApplicationController {
 
-    @Autowired
-    private ILeaveApplicationService leaveApplicationService;
+    private final ILeaveApplicationService leaveApplicationService;
+    private final IFiltrationService filtrationService;
+    private final IEmployeeRepo employeeRepo;
+    private final IMyUserRepo userRepo;
 
-    @Autowired
-    private IFiltrationService filtrationService;
 
-    @Autowired
-    private ILeaveApplicationRepo leaveApplicationRepo;
+    public LeaveApplicationController(ILeaveApplicationService leaveApplicationService,
+                                      IFiltrationService filtrationService, IEmployeeRepo employeeRepo,
+                                      IMyUserRepo userRepo) {
+        this.leaveApplicationService = leaveApplicationService;
+        this.filtrationService = filtrationService;
+        this.employeeRepo = employeeRepo;
+        this.userRepo = userRepo;
+    }
 
-    @Autowired
-    private ILeaveApplicationApprovalRepo leaveAppApprovalRepo;
-
-    @Autowired
-    private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
-
-    @Autowired
-    private IEmployeeRepo employeeRepo;
 
     private final String error = "error-page";
-
-    @Autowired
-    private IMyUserRepo userRepo;
 
     private int getLoggedInEmployeeId(Authentication authentication) throws Exception {
         String username = authentication.getName();
@@ -92,36 +87,6 @@ public class LeaveApplicationController {
             return error;
         }
     }
-
-//    @GetMapping("/create")
-//    public String getControllerCreateLeaveApplication(Model model) {
-//        LeaveApplication leaveApplication = new LeaveApplication();
-//        model.addAttribute("createLeaveApplication", leaveApplication);
-//        return "create-leave-application-page";
-//    }
-//
-//    @PostMapping("/create")
-//    public String postControllerCreateLeaveApplication(@Valid LeaveApplication leaveApplication, BindingResult result
-//            , Model model) {
-//        leaveApplication.setApplicationDate(LocalDate.now());
-//        if (result.hasErrors()) {
-//            model.addAttribute("createLeaveApplication", leaveApplication);
-//            System.out.println(result.getAllErrors());
-//            return "create-leave-application-page";
-//        } else {
-//            try {
-//                leaveApplicationService.create(leaveApplication.getLeaveStartDate(),
-//                        leaveApplication.getLeaveEndDate(), leaveApplication.getApplicationDate(),
-//                        leaveApplication.isApprovedByAll(), leaveApplication.getEmployee(),
-//                        leaveApplication.getStatus());
-//                return "redirect:/application/show/all";
-//            } catch (Exception e) {
-//                model.addAttribute("error", e.getMessage());
-//                return error;
-//            }
-//        }
-//
-//    }
 
     @GetMapping("/update/{id}")
     public String getControllerUpdateLeaveApplicationById(@PathVariable(name = "id") int id, Model model) {

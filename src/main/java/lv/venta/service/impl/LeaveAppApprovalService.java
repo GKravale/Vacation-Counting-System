@@ -1,12 +1,8 @@
 package lv.venta.service.impl;
 
 import lv.venta.model.*;
-import lv.venta.repo.IEmployeeRepo;
 import lv.venta.repo.ILeaveApplicationApprovalRepo;
-import lv.venta.repo.ILeaveApplicationRepo;
-import lv.venta.repo.IProjectEmployeeRepo;
 import lv.venta.service.ILeaveAppApprovalService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -16,17 +12,13 @@ import java.util.List;
 @Service
 public class LeaveAppApprovalService implements ILeaveAppApprovalService {
 
-	@Autowired
-	private ILeaveApplicationApprovalRepo leaveAppApprovalRepo;
+    private final ILeaveApplicationApprovalRepo leaveAppApprovalRepo;
 
-	@Autowired
-	private IEmployeeRepo employeeRepo;
+    public LeaveAppApprovalService(
+            ILeaveApplicationApprovalRepo leaveAppApprovalRepo) {
 
-	@Autowired
-	private IProjectEmployeeRepo projectEmployeeRepo;
-
-	@Autowired
-	private ILeaveApplicationRepo leaveApplicationRepo;
+        this.leaveAppApprovalRepo = leaveAppApprovalRepo;
+    }
 
 	@Override
 	public void create(LocalDate approvalDate, Boolean isApproved, Employee approver, LeaveApplication leaveApplication,

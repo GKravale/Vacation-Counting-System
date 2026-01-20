@@ -2,10 +2,8 @@ package lv.venta.service.impl;
 
 import lv.venta.model.ProjectEmployee;
 import lv.venta.model.ProjectLeaveOrder;
-import lv.venta.repo.IProjectEmployeeRepo;
 import lv.venta.repo.IProjectLeaveOrderRepo;
 import lv.venta.service.IProjectLeaveOrderService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -15,18 +13,18 @@ import java.util.List;
 @Service
 public class ProjectLeaveOrderService implements IProjectLeaveOrderService {
 
-    @Autowired
-    private IProjectLeaveOrderRepo projectLeaveOrderRepo;
+    private final IProjectLeaveOrderRepo projectLeaveOrderRepo;
 
-    @Autowired
-    private IProjectEmployeeRepo projectEmployeeRepo;
+    public ProjectLeaveOrderService(
+            IProjectLeaveOrderRepo projectLeaveOrderRepo) {
+
+        this.projectLeaveOrderRepo = projectLeaveOrderRepo;
+    }
 
     @Override
     public void create(String orderNr, LocalDate orderDate, float leaveDays, LocalDate periodStartDate,
                        LocalDate periodEndDate, ProjectEmployee projectEmployee) throws Exception {
 
-        //TODO leaveDays nevajadzētu aprēķināt pēc datumiem un manuāli nemaz nevajadzētu ievadīt
-        // aprekinat starpibu, ja pietiek laiks, aprekinat pec gramatveza kalendara
         if (orderDate == null || periodStartDate == null || periodEndDate == null || projectEmployee == null || orderNr == null || leaveDays < 3) {
             throw new Exception("Ievades parametri nav pareizi vai tie nevar būt tukši.");
         }

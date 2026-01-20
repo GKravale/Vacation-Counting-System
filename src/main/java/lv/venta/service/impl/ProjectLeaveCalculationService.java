@@ -2,10 +2,8 @@ package lv.venta.service.impl;
 
 import lv.venta.model.ProjectEmployee;
 import lv.venta.model.ProjectLeaveCalculation;
-import lv.venta.repo.IProjectEmployeeRepo;
 import lv.venta.repo.IProjectLeaveCalculationRepo;
 import lv.venta.service.IProjectLeaveCalculationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -14,11 +12,14 @@ import java.util.List;
 @Service
 public class ProjectLeaveCalculationService implements IProjectLeaveCalculationService {
 
-	@Autowired
-	private IProjectLeaveCalculationRepo projectLeaveCalculationRepo;
+    private final IProjectLeaveCalculationRepo projectLeaveCalculationRepo;
 
-	@Autowired
-	private IProjectEmployeeRepo projectEmployeeRepo;
+
+    public ProjectLeaveCalculationService(
+            IProjectLeaveCalculationRepo projectLeaveCalculationRepo) {
+
+        this.projectLeaveCalculationRepo = projectLeaveCalculationRepo;
+    }
 
 	@Override
 	public void create(float totalLeaveDays, float remainingLeaveDays, ProjectEmployee projectEmployee)

@@ -3,7 +3,6 @@ package lv.venta.controller;
 import jakarta.validation.Valid;
 import lv.venta.model.SBLeaveOrder;
 import lv.venta.service.ISBLeaveOrderService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -19,10 +18,13 @@ import java.util.List;
 @RequestMapping("sciencebase/order")
 public class SBLeaveOrderController {
 
-    @Autowired
-    private ISBLeaveOrderService sbLeaveOrderService;
+    private final ISBLeaveOrderService sbLeaveOrderService;
 
-    private final String error = "error-page";
+    public SBLeaveOrderController(ISBLeaveOrderService sbLeaveOrderService) {
+        this.sbLeaveOrderService = sbLeaveOrderService;
+    }
+
+    private static final String ERROR = "error-page";
 
     @GetMapping("/show/all")
     public String getControllerShowAllSBLeaveOrders(Model model) {
@@ -33,7 +35,7 @@ public class SBLeaveOrderController {
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
 
-            return error;
+            return ERROR;
         }
     }
 
@@ -45,7 +47,7 @@ public class SBLeaveOrderController {
             return "show-one-sb-leave-order-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -57,7 +59,7 @@ public class SBLeaveOrderController {
             return "show-all-sb-leave-orders-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -84,7 +86,7 @@ public class SBLeaveOrderController {
                 return "redirect:/sciencebase/order/show/all";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
     }
@@ -98,7 +100,7 @@ public class SBLeaveOrderController {
             return "update-sb-leave-order-page";
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return error;
+            return ERROR;
         }
     }
 
@@ -108,7 +110,7 @@ public class SBLeaveOrderController {
                                                             @PathVariable(name = "id") int id, Model model) {
         if (sbLeaveOrder == null) {
             model.addAttribute("error", "Nav iegūts aizpildītais rīkojums.");
-            return error;
+            return ERROR;
         }
         if (result.hasErrors()) {
             try {
@@ -121,7 +123,7 @@ public class SBLeaveOrderController {
                 return "update-sb-leave-order-page";
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         } else {
             try {
@@ -130,7 +132,7 @@ public class SBLeaveOrderController {
                 return "redirect:/sciencebase/order/show/" + id;
             } catch (Exception e) {
                 model.addAttribute("error", e.getMessage());
-                return error;
+                return ERROR;
             }
         }
     }

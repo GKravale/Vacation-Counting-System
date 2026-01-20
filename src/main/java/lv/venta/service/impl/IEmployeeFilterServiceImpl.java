@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import lv.venta.model.ScienceBaseElection;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import lv.venta.model.Employee;
@@ -15,11 +14,16 @@ import lv.venta.service.IEmployeeFilterService;
 @Service
 public class IEmployeeFilterServiceImpl implements IEmployeeFilterService {
 
-	@Autowired
-	private IEmployeeRepo employeeRepo;
+    private final IEmployeeRepo employeeRepo;
+    private final IScienceBaseElectionRepo scienceBaseElectionRepo;
 
-    @Autowired
-    private IScienceBaseElectionRepo scienceBaseElectionRepo;
+    public IEmployeeFilterServiceImpl(
+            IEmployeeRepo employeeRepo,
+            IScienceBaseElectionRepo scienceBaseElectionRepo) {
+
+        this.employeeRepo = employeeRepo;
+        this.scienceBaseElectionRepo = scienceBaseElectionRepo;
+    }
 
 	@Override
 	public List<Employee> filterBySurname(String surname) {
