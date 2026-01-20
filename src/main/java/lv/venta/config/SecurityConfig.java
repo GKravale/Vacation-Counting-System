@@ -132,6 +132,7 @@ public class SecurityConfig {
                 .requestMatchers("/admin/calendarday/remove/**").hasAnyAuthority("USER", "ADMIN")
                 .requestMatchers("/admin/calendarday/create").hasAnyAuthority("USER", "ADMIN")
                 .requestMatchers("/admin/calendarday/update/**").hasAnyAuthority("USER", "ADMIN")
+                .requestMatchers("/style.css").permitAll()
         );
 
         http.formLogin(auth -> auth.permitAll());
