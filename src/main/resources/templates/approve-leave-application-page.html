@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Iesnieguma apstiprināšana</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 
-<h2>Atvaļinājuma iesniegums</h2>
+<h2>Atvaļinājuma iesnieguma saskaņošana</h2>
 
 <p>
     Darbinieks:
@@ -19,7 +19,7 @@
     <b th:text="${approval.endDate}"></b>
 </p>
 
-<hr/>
+
 
 <form th:action="@{/application/pending/{id}(id=${approval.leaveApplicationId})}"
       method="post">
@@ -33,7 +33,7 @@
     </p>
 
     <p>
-        Noraidījuma iemesls (ja noraida):
+        Noraidījuma iemesls (ja tiek noraidīts):
         <input type="text" name="rejectionReason"/>
     </p>
 

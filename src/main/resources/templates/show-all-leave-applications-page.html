@@ -1,4 +1,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
 
 <body>
 <p>Atvaļinājuma iesniegumi:</p>
@@ -9,7 +12,7 @@
         <td>Sākuma datums</td>
         <td>Beigu datums</td>
         <td>Iesnieguma datums</td>
-        <td>Apstiprināts?</td>
+        <td>Statuss</td>
         <td>Darbinieks</td>
     </tr>
 
@@ -18,8 +21,14 @@
         <td th:text="${app.leaveStartDate}"></td>
         <td th:text="${app.leaveEndDate}"></td>
         <td th:text="${app.applicationDate}"></td>
-        <td th:text="${app.approvedByAll}"></td>
-        <td th:text="${app.employee.idEmployee}"></td>
+        <td>
+    <span th:text="${app.status.status}"
+          th:class="${app.status.name() == 'APPROVED' ? 'status-approved' :
+                     app.status.name() == 'REJECTED' ? 'status-rejected' :
+                     'status-pending'}">
+    </span>
+        </td>
+        <td th:text="${app.employee.name + ' ' + app.employee.surname}"></td>
     </tr>
 
 </table>

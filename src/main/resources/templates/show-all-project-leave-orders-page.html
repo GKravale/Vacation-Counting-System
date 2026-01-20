@@ -1,5 +1,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
-
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
 <body>
 <p>Rīkojumi projektiem:</p>
 
@@ -21,7 +23,7 @@
         <td th:text="${order.leaveDays}"></td>
         <td th:text="${order.periodStartDate}"></td>
         <td th:text="${order.periodEndDate}"></td>
-        <td th:text="${order.projectEmployee.idProjectEmployee}"></td>
+        <td th:text="${order.projectEmployee.employee.name + ' ' + order.projectEmployee.employee.surname}"></td>
     </tr>
 
 </table>

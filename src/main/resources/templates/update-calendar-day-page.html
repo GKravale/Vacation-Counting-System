@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
 <body>
 
 <h2>Labot kalendāra dienu</h2>
 
-<div th:if="${message}" style="color:red; font-weight:bold;" th:text="${message}"></div>
+<p th:if="${message}" class="error" th:text="${message}"></p>
 
 <form th:action="@{/admin/calendarday/update/{id}(id=${updateCalendarDay.idCalendarDay})}"
       method="post"
@@ -18,7 +21,7 @@
     <select th:field="*{type}">
         <option th:each="type : ${calendarDayTypes}"
                 th:value="${type}"
-                th:text="${type}">
+                th:text="${type.dayType}">
         </option>
     </select>
     <br/><br/>
@@ -28,9 +31,8 @@
     <br/><br/>
 
     <button type="submit">Labot</button>
+    <a th:href="@{/admin/calendarday/show/all}" class="btn-link">Atpakaļ</a>
 </form>
-
-<a th:href="@{/admin/calendarday/show/all}">Atpakaļ</a>
 
 </body>
 </html>

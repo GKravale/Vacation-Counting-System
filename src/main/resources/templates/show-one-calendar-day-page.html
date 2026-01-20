@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
 <body>
 
 <h2>Kalendāra diena</h2>
 
-<div th:if="${message}" style="color:red; font-weight:bold;" th:text="${message}"></div>
+<p th:if="${message}" class="error" th:text="${message}"></p>
 
 <div th:if="${calendarDay}">
     <p><b>ID:</b> <span th:text="${calendarDay.idCalendarDay}"></span></p>
     <p><b>Datums:</b> <span th:text="${calendarDay.date}"></span></p>
-    <p><b>Tips:</b> <span th:text="${calendarDay.type}"></span></p>
+    <p><b>Tips:</b> <span th:text="${calendarDay.type.dayType}"></span></p>
     <p><b>Apraksts:</b> <span th:text="${calendarDay.description}"></span></p>
 </div>
 
-<a th:href="@{/admin/calendarday/show/all}">Atpakaļ</a>
+<p style="text-align: center;">
+    <a th:href="@{/admin/calendarday/show/all}" class="btn-link">Atpakaļ</a>
+</p>
 
 </body>
 </html>

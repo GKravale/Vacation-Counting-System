@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
 <body>
-
 <h2>Grāmatveža kalendārs</h2>
 
-<div th:if="${message}" style="color:red; font-weight:bold;" th:text="${message}"></div>
+<p th:if="${error}" class="error" th:text="${error}"></p>
 
-<a th:href="@{/admin/calendarday/create}">Pievienot jaunu dienu</a>
+<p style="text-align: center;">
+    <a th:href="@{/admin/calendarday/create}" class="btn-link2">Pievienot jaunu dienu</a>
+</p>
 
-<table border="1">
+<table>
     <tr>
         <th>ID</th>
         <th>Datums</th>
@@ -19,11 +23,19 @@
     <tr th:each="day : ${calendarDays}">
         <td th:text="${day.idCalendarDay}"></td>
         <td th:text="${day.date}"></td>
-        <td th:text="${day.type}"></td>
+        <td th:text="${day.type.dayType}"></td>
         <td th:text="${day.description}"></td>
-        </td>
     </tr>
 </table>
-
+<script>
+    const tbody = document.querySelector('#calendarTable tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    rows.sort((a, b) => {
+        const dateA = new Date(a.cells[1].textContent);
+        const dateB = new Date(b.cells[1].textContent);
+        return dateA - dateB;
+    });
+    rows.forEach(row => tbody.appendChild(row));
+</script>
 </body>
 </html>
