@@ -1,10 +1,8 @@
 package lv.venta.service;
 
 import java.util.ArrayList;
-import java.util.Collection;
 
 import lv.venta.model.Department;
-import lv.venta.model.Employee;
 
 public interface ICRUDDepartmentService {
 	

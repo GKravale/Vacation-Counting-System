@@ -3,7 +3,6 @@ package lv.venta.service;
 import lv.venta.dto.PendingLeaveApprovalDTO;
 import lv.venta.model.Project;
 import lv.venta.model.ScienceBase;
-import lv.venta.model.ScienceBaseElection;
 
 import java.util.Collection;
 import java.util.List;

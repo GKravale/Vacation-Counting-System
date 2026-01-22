@@ -14,7 +14,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Controller
@@ -26,15 +25,6 @@ public class LeaveApplicationController {
 
     @Autowired
     private IFiltrationService filtrationService;
-
-    @Autowired
-    private ILeaveApplicationRepo leaveApplicationRepo;
-
-    @Autowired
-    private ILeaveApplicationApprovalRepo leaveAppApprovalRepo;
-
-    @Autowired
-    private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
 
     @Autowired
     private IEmployeeRepo employeeRepo;

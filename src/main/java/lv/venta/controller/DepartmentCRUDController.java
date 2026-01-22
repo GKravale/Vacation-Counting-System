@@ -2,8 +2,6 @@ package lv.venta.controller;
 
 import java.util.ArrayList;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -21,16 +19,19 @@ import lv.venta.service.ICRUDDepartmentService;
 @RequestMapping("department/CRUD") // localhost:8081/department/CRUD
 public class DepartmentCRUDController {
 
-	@Autowired
-	private ICRUDDepartmentService departmentService;
-	
-	
-	@GetMapping("/create")
-	public String getControllerCreateDepartment(Model model) {
-		Department department = new Department();
-		model.addAttribute("department", department);
-		return "create-department-page";
-	}
+	private static final String ATTR_DEPARTMENT = "department";
+
+    private final ICRUDDepartmentService departmentService;
+
+    public DepartmentCRUDController(ICRUDDepartmentService departmentService) {
+        this.departmentService = departmentService;
+    }
+
+    @GetMapping("/create")
+    public String getControllerCreateDepartment(Model model) {
+        model.addAttribute(ATTR_DEPARTMENT, new Department());
+        return "create-department-page";
+    }
 	
 	
 	@PostMapping("/create") // localhost:8081/department/CRUD/create
@@ -69,7 +70,7 @@ public class DepartmentCRUDController {
 	public String getControllerGetDepartmentById(@PathVariable(name = "id") int id, Model model) {
 		try {
 			Department departmentById = departmentService.retrieveById(id);
-			model.addAttribute("department", departmentById);
+			model.addAttribute(ATTR_DEPARTMENT, departmentById);
 			return "show-department-page";
 		} catch (Exception e) {
 			model.addAttribute("package", e.getMessage());
@@ -80,7 +81,7 @@ public class DepartmentCRUDController {
 	@GetMapping("/update/{id}")
 	public String getControllerUpdateDepartmentById(@PathVariable(name = "id") int id, Model model) {
 		try {
-			model.addAttribute("department", departmentService.retrieveById(id));
+			model.addAttribute(ATTR_DEPARTMENT, departmentService.retrieveById(id));
 			return "update-department-page";
 		} catch (Exception e) {
 			model.addAttribute("package", e.getMessage());
@@ -97,7 +98,7 @@ public class DepartmentCRUDController {
 
 		if (result.hasErrors()) {
 			department.setIdDepartment(id);
-			model.addAttribute("department", department);
+			model.addAttribute(ATTR_DEPARTMENT, department);
 			return "update-department-page";
 		}
 

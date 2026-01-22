@@ -1,10 +1,7 @@
 package lv.venta.controller;
 
 import jakarta.validation.Valid;
-import lv.venta.model.Employee;
-import lv.venta.model.LeaveApplication;
 import lv.venta.model.LeaveApplicationApproval;
-import lv.venta.model.ProjectEmployee;
 import lv.venta.service.ILeaveAppApprovalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;

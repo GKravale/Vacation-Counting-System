@@ -7,7 +7,6 @@ import lv.venta.service.IFiltrationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -17,12 +16,6 @@ public class FiltrationService implements IFiltrationService {
 
     @Autowired
     private IEmployeeRepo employeeRepo;
-
-    @Autowired
-    private IProjectEmployeeRepo projectEmployeeRepo;
-
-    @Autowired
-    private IScienceBaseElectionRepo scienceBaseElectionRepo;
 
     @Autowired
     private IProjectLeaveCalculationRepo projectLeaveCalculationRepo;
@@ -41,9 +34,6 @@ public class FiltrationService implements IFiltrationService {
 
     @Autowired
     private ISBLeaveApplicationApprovalRepo sbLeaveApplicationApprovalRepo;
-
-    @Autowired
-    private ILeaveApplicationRepo leaveApplicationRepo;
 
     @Override
     public String retrieveEmployeeNameAndSurnameById(int idEmployee) throws Exception {
